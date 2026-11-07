@@ -121,9 +121,9 @@ const articleSchema = {
             <hr class="rule" />
 
             <nav class="day-nav" aria-label="Neighbouring puzzles">
-                <a href={prevSlug} class="btn btn--ghost">← Wordle #{num - 1} · {shortDate(prevDate)}</a>
+                <a href={prevSlug} class="btn btn--ghost">Wordle #{num - 1} · {shortDate(prevDate)}</a>
                 <a href="/" class="btn btn--primary">Today's hint</a>
-                {showNext && <a href={nextSlug} class="btn btn--ghost">Wordle #{num + 1} · {shortDate(nextDate)} →</a>}
+                {showNext && <a href={nextSlug} class="btn btn--ghost">Wordle #{num + 1} · {shortDate(nextDate)}</a>}
             </nav>
         </div>
     </div>

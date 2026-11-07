@@ -108,9 +108,9 @@ const mm = (n: number) => String(n).padStart(2, "0");
         </div>
 
         <nav class="month-nav" aria-label="Neighbouring months">
-            {hasPrev && <a href={`/archive/${prevMonth.y}/${mm(prevMonth.m)}`} class="btn btn--ghost">← Previous month</a>}
+            {hasPrev && <a href={`/archive/${prevMonth.y}/${mm(prevMonth.m)}`} class="btn btn--ghost">Previous month</a>}
             <a href="/past-answers" class="btn btn--primary">All months</a>
-            {hasNext && <a href={`/archive/${nextMonth.y}/${mm(nextMonth.m)}`} class="btn btn--ghost">Next month →</a>}
+            {hasNext && <a href={`/archive/${nextMonth.y}/${mm(nextMonth.m)}`} class="btn btn--ghost">Next month</a>}
         </nav>
     </div>
 </Layout>

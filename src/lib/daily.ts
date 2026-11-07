@@ -51,8 +51,8 @@ export function shortDate(apiDate: string): string {
 /** Puzzle number for a date: days since launch (2021-06-19 = #0). */
 export function puzzleNumberForDate(apiDate: string): number {
     const launch = Date.UTC(2021, 5, 19);
-    const d = new Date(`${apiDate}T12:00:00Z`).getTime();
-    return Math.round((d - launch) / 86400000);
+    const [y, m, d] = apiDate.split("-").map(Number);
+    return Math.round((Date.UTC(y, m - 1, d) - launch) / 86400000);
 }
 
 export function datedSlug(number: number, apiDate: string): string {

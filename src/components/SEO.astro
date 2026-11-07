@@ -5,6 +5,9 @@ interface Props {
     canonical: string;
     image?: string;
     type?: "website" | "article";
+    publishedTime?: string;
+    modifiedTime?: string;
+    noindex?: boolean;
 }
 
 const {
@@ -12,31 +15,39 @@ const {
     description,
     canonical,
     image = "https://wordlehinttoday.online/logo.webp",
-    type = "website"
+    type = "website",
+    publishedTime,
+    modifiedTime,
+    noindex = false,
 } = Astro.props;
 
 const siteName = "Wordle Hint Today";
-
-// FRESHNESS SIGNAL: Google aur AI bots ko batane ke liye ke content fresh hai
-const datePublished = new Date().toISOString();
+const absoluteCanonical = canonical.startsWith("http")
+    ? canonical
+    : `https://wordlehinttoday.online${canonical}`;
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow, max-image-preview:large" />
-<link rel="canonical" href={canonical} />
+<meta
+    name="robots"
+    content={noindex
+        ? "noindex, follow"
+        : "index, follow, max-image-preview:large, max-snippet:-1"}
+/>
+<link rel="canonical" href={absoluteCanonical} />
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
+<meta property="og:url" content={absoluteCanonical} />
 <meta property="og:site_name" content={siteName} />
 <meta property="og:image" content={image} />
+<meta property="og:locale" content="en_US" />
 
-<!-- Article & Author Signals (Generative Engine Optimization) -->
-<meta property="article:published_time" content={datePublished} />
-<meta property="article:author" content={siteName} />
+{publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 <meta name="author" content={siteName} />
 
 <!-- Twitter -->
@@ -46,4 +57,4 @@ const datePublished = new Date().toISOString();
 <meta name="twitter:image" content={image} />
 
 <!-- Mobile Theme -->
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" content="#FAF8F3" />

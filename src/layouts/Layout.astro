@@ -1,24 +1,45 @@
 ---
-import '../styles/global.css';
-import SEO from '../components/SEO.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import "../styles/global.css";
+import SEO from "../components/SEO.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { displayDate, getToday } from "../lib/daily";
 
 interface Props {
     title: string;
     description?: string;
+    type?: "website" | "article";
+    publishedTime?: string;
+    modifiedTime?: string;
+    noindex?: boolean;
 }
 
 const {
     title,
-    description = "Daily Wordle hints, clues and answers."
+    description = "Daily Wordle hints, clues and answers — progressive, spoiler-free help for today's puzzle, plus a solver and the full past-answers archive.",
+    type = "website",
+    publishedTime,
+    modifiedTime,
+    noindex = false,
 } = Astro.props;
 
-// Automatic Canonical URL
 const canonical = new URL(
     Astro.url.pathname,
     Astro.site ?? "https://wordlehinttoday.online"
 ).href;
+
+// Masthead meta: today's date + puzzle number (spoiler-safe facts).
+let puzzleNumber: number | undefined;
+let dateLabel: string | undefined;
+try {
+    const today = await getToday();
+    if (today) {
+        puzzleNumber = today.data.days_since_launch;
+        dateLabel = displayDate(today.apiDate, false);
+    }
+} catch {
+    // Masthead renders without meta if the data layer is unavailable.
+}
 
 const websiteSchema = {
     "@context": "https://schema.org",
@@ -26,76 +47,60 @@ const websiteSchema = {
         {
             "@type": "Organization",
             "@id": "https://wordlehinttoday.online/#organization",
-            "name": "Wordle Hint Today",
-            "url": "https://wordlehinttoday.online",
-            "logo": {
+            name: "Wordle Hint Today",
+            url: "https://wordlehinttoday.online",
+            logo: {
                 "@type": "ImageObject",
-                "url": "https://wordlehinttoday.online/logo.webp"
-            }
+                url: "https://wordlehinttoday.online/logo.webp",
+            },
         },
         {
             "@type": "WebSite",
             "@id": "https://wordlehinttoday.online/#website",
-            "url": "https://wordlehinttoday.online",
-            "name": "Wordle Hint Today",
-            "description": "Daily Wordle hints, clues, answers and solving guides.",
-            "publisher": {
-                "@id": "https://wordlehinttoday.online/#organization"
-            },
-            "potentialAction": {
-                "@type": "SearchAction",
-                "target": {
-                    "@type": "EntryPoint",
-                    "urlTemplate": "https://wordlehinttoday.online/search?q={search_term_string}"
-                },
-                "query-input": "required name=search_term_string"
-            }
-        }
-    ]
+            url: "https://wordlehinttoday.online",
+            name: "Wordle Hint Today",
+            description:
+                "Daily Wordle hints, clues, answers and solving guides.",
+            publisher: { "@id": "https://wordlehinttoday.online/#organization" },
+            inLanguage: "en-US",
+        },
+    ],
 };
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <SEO title={title} description={description} canonical={canonical} />
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- is:inline added for SEO bots -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+        <SEO
+            title={title}
+            description={description}
+            canonical={canonical}
+            type={type}
+            publishedTime={publishedTime}
+            modifiedTime={modifiedTime}
+            noindex={noindex}
+        />
 
-    <link rel="icon" type="image/webp" href="/logo.webp" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Karnak:wght@400;700&display=swap" rel="stylesheet" />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
 
-    <style>
-        body {
-            font-family: 'Open Sans', sans-serif;
-            color: #1a1a1b;
-            background: white;
-            -webkit-font-smoothing: antialiased;
-        }
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" type="image/webp" href="/logo.webp" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
 
-        .nyt-title {
-            font-family: 'Karnak', Georgia, serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-    </style>
-</head>
-
-<body class="min-h-screen flex flex-col">
-    <Header />
-    
-    <main class="flex-grow">
-        <slot />
-    </main>
-
-    <Footer />
-</body>
+    <body class="min-h-screen flex flex-col">
+        <Header puzzleNumber={puzzleNumber} dateLabel={dateLabel} />
+        <main class="flex-grow">
+            <slot />
+        </main>
+        <Footer />
+    </body>
 </html>

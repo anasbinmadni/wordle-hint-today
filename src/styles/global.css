@@ -1,1 +1,476 @@
 @import "tailwindcss";
+
+@theme {
+    --color-paper: #FAF8F3;
+    --color-ink: #1A1A1B;
+    --color-pine: #2F5D34;
+    --color-tile: #538D4E;
+    --color-gold: #B59A3B;
+    --color-stone: #787C7E;
+    --color-hairline: #E5E0D2;
+    --color-card: #FFFFFF;
+
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ---------- Base ---------- */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+}
+
+::selection {
+    background: #2F5D34;
+    color: #FAF8F3;
+}
+
+a {
+    color: var(--color-pine);
+}
+
+/* ---------- Layout helpers ---------- */
+
+.wrap {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}
+
+.reading {
+    max-width: 68ch;
+}
+
+.section {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.rule {
+    border: 0;
+    border-top: 1px solid var(--color-hairline);
+    margin: 0;
+}
+
+.kicker {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+}
+
+.lede {
+    font-size: 1.16rem;
+    line-height: 1.7;
+    color: #3d3d3f;
+}
+
+/* ---------- Tiles (brand motif) ---------- */
+
+.tiles {
+    display: inline-flex;
+    gap: 5px;
+}
+
+.tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 6px;
+    border: 2px solid #c9c2ae;
+    background: #fff;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-ink);
+}
+
+.tile--green {
+    background: var(--color-tile);
+    border-color: var(--color-tile);
+    color: #fff;
+}
+
+.tile--gold {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: #fff;
+}
+
+.tile--grey {
+    background: var(--color-stone);
+    border-color: var(--color-stone);
+    color: #fff;
+}
+
+.tile--sm {
+    width: 1.55rem;
+    height: 1.55rem;
+    font-size: 0.82rem;
+    border-width: 1.5px;
+    border-radius: 4px;
+}
+
+.tile--lg {
+    width: 3.4rem;
+    height: 3.4rem;
+    font-size: 1.8rem;
+}
+
+.tile--blank {
+    color: transparent;
+}
+
+@keyframes tileFlip {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(-90deg); }
+    100% { transform: rotateX(0deg); }
+}
+
+.tile--flip {
+    animation: tileFlip 300ms ease-in-out;
+}
+
+/* ---------- Cards & buttons ---------- */
+
+.card {
+    background: var(--color-card);
+    border: 1px solid var(--color-hairline);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(26, 26, 27, 0.04);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.65rem 1.3rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    text-decoration: none;
+    transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn--primary {
+    background: var(--color-pine);
+    color: #fff;
+}
+
+.btn--primary:hover {
+    background: #264c2b;
+    color: #fff;
+}
+
+.btn--ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+}
+
+.btn--ink:hover {
+    background: #333334;
+    color: var(--color-paper);
+}
+
+.btn--ghost {
+    background: transparent;
+    border-color: #c9c2ae;
+    color: var(--color-ink);
+}
+
+.btn--ghost:hover {
+    border-color: var(--color-ink);
+}
+
+/* ---------- Clue ladder ---------- */
+
+.ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.clue {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.05rem 1.25rem;
+}
+
+.clue__num {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    line-height: 1;
+}
+
+.clue__label {
+    font-weight: 600;
+    font-size: 1.02rem;
+}
+
+.clue__hint {
+    color: var(--color-stone);
+    font-size: 0.9rem;
+    margin-top: 0.1rem;
+}
+
+.clue__body {
+    grid-column: 2 / -1;
+    display: none;
+    padding-top: 0.35rem;
+}
+
+.clue.is-open .clue__body {
+    display: block;
+}
+
+.clue__text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.clue--answer {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+}
+
+.clue--answer .clue__label { color: var(--color-paper); }
+.clue--answer .clue__hint { color: #b9b4a4; }
+.clue--answer .clue__num { color: var(--color-gold); }
+
+.reveal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid #c9c2ae;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 160ms ease, background 160ms ease;
+}
+
+.reveal-btn:hover { border-color: var(--color-ink); }
+.reveal-btn svg { width: 14px; height: 14px; flex: none; }
+.clue--answer .reveal-btn { background: transparent; color: var(--color-paper); border-color: #57534a; }
+.clue--answer .reveal-btn:hover { border-color: var(--color-paper); }
+.reveal-btn[disabled] { opacity: 0.55; cursor: wait; }
+
+/* ---------- Difficulty meter ---------- */
+
+.meter {
+    display: flex;
+    gap: 4px;
+}
+
+.meter span {
+    height: 8px;
+    flex: 1;
+    border-radius: 2px;
+    background: #e9e4d4;
+}
+
+.meter span.on {
+    background: var(--color-gold);
+}
+
+.meter--green span.on {
+    background: var(--color-tile);
+}
+
+/* ---------- FAQ ---------- */
+
+.faq-item {
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 0.25rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.05rem;
+    list-style: none;
+    min-height: 44px;
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary svg {
+    width: 16px; height: 16px; flex: none;
+    transition: transform 200ms ease;
+    color: var(--color-stone);
+}
+
+.faq-item[open ] summary svg { transform: rotate(45deg); }
+
+.faq-item .faq-a {
+    padding: 0 0.25rem 1.25rem;
+    color: #3d3d3f;
+    line-height: 1.7;
+    max-width: 68ch;
+}
+
+/* ---------- Article / prose ---------- */
+
+.prose p {
+    margin-bottom: 1.35rem;
+    line-height: 1.75;
+    color: #2b2b2d;
+}
+
+.prose h2 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    font-weight: 600;
+    margin: 2.6rem 0 1rem;
+}
+
+.prose h3 {
+    font-size: 1.28rem;
+    line-height: 1.35;
+    font-weight: 600;
+    margin: 2rem 0 0.7rem;
+}
+
+.prose ul, .prose ol {
+    margin: 0 0 1.35rem 1.2rem;
+    line-height: 1.75;
+    color: #2b2b2d;
+}
+
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { margin-bottom: 0.45rem; }
+.prose a { text-decoration: underline; text-underline-offset: 3px; }
+.prose strong { color: var(--color-ink); }
+
+.prose blockquote {
+    border-left: 3px solid var(--color-gold);
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    margin: 2rem 0;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+}
+
+.prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0 2rem;
+    font-size: 0.98rem;
+}
+
+.prose th {
+    text-align: left;
+    font-weight: 600;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 2px solid var(--color-ink);
+}
+
+.prose td {
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+/* ---------- Data tables (archive / stats) ---------- */
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.99rem;
+}
+
+.data-table th {
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-stone);
+    padding: 0.6rem 0.8rem;
+    border-bottom: 2px solid var(--color-ink);
+}
+
+.data-table td {
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--color-hairline);
+    vertical-align: middle;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+    animation: fadeUp 450ms ease both;
+}
+
+.ladder .clue {
+    animation: fadeUp 450ms ease both;
+}
+.ladder .clue:nth-child(2) { animation-delay: 40ms; }
+.ladder .clue:nth-child(3) { animation-delay: 80ms; }
+.ladder .clue:nth-child(4) { animation-delay: 120ms; }
+.ladder .clue:nth-child(5) { animation-delay: 160ms; }
+.ladder .clue:nth-child(6) { animation-delay: 200ms; }
+.ladder .clue:nth-child(7) { animation-delay: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+}
+
+@media (max-width: 640px) {
+    .clue {
+        grid-template-columns: 2.2rem 1fr;
+        padding: 1rem;
+    }
+    .clue__action {
+        grid-column: 2;
+    }
+    .tile--lg { width: 3rem; height: 3rem; font-size: 1.55rem; }
+}

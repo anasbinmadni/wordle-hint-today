@@ -1,0 +1,29 @@
+---
+interface TileSpec {
+    letter: string;
+    state?: "green" | "gold" | "grey" | "blank" | "plain";
+}
+
+interface Props {
+    /** A plain word renders as green tiles (answer contexts only). */
+    word?: string;
+    tiles?: TileSpec[];
+    size?: "sm" | "md" | "lg";
+    label?: string;
+}
+
+const { word, tiles, size = "md", label } = Astro.props;
+
+const specs: TileSpec[] = tiles ??
+    (word ? word.toUpperCase().split("").map((letter) => ({ letter, state: "green" as const })) : []);
+
+const sizeClass = size === "sm" ? "tile--sm" : size === "lg" ? "tile--lg" : "";
+---
+
+<span class="tiles" role="img" aria-label={label ?? (word ? `The word ${word.toUpperCase()}` : "Letter tiles")}>
+    {specs.map((t) => (
+        <span class:list={["tile", sizeClass, t.state === "green" && "tile--green", t.state === "gold" && "tile--gold", t.state === "grey" && "tile--grey", t.state === "blank" && "tile--blank"]}>
+            {t.state === "blank" ? "·" : t.letter}
+        </span>
+    ))}
+</span>

@@ -1,0 +1,38 @@
+import type { APIRoute } from "astro";
+import { getConnections } from "../../lib/connections";
+import { displayDate, todayApiDate } from "../../lib/daily";
+
+export const prerender = false;
+
+/**
+ * Connections groups for /connections-hint. Category titles and words
+ * are the spoilers, so none of them are in that page's HTML — they are
+ * fetched from here, one tap at a time.
+ */
+export const GET: APIRoute = async () => {
+    const apiDate = todayApiDate();
+    const data = await getConnections(apiDate);
+
+    if (!data) {
+        return new Response(JSON.stringify({ error: "Today's Connections puzzle is not available yet." }), {
+            status: 503,
+            headers: { "Content-Type": "application/json" },
+        });
+    }
+
+    return new Response(
+        JSON.stringify({
+            puzzleId: data.id,
+            date: displayDate(apiDate),
+            apiDate,
+            editor: data.editor,
+            categories: data.categories,
+        }),
+        {
+            headers: {
+                "Content-Type": "application/json",
+                "Cache-Control": "public, max-age=120",
+            },
+        }
+    );
+};

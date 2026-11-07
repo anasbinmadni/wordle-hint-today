@@ -1,0 +1,19 @@
+---
+interface Props {
+    score: number; // 1-10
+    label: string;
+    green?: boolean;
+}
+
+const { score, label, green = false } = Astro.props;
+const segments = Array.from({ length: 10 }, (_, i) => i < score);
+---
+
+<div>
+    <div class:list={["meter", green && "meter--green"]} role="img" aria-label={`Difficulty ${score} out of 10`}>
+        {segments.map((on) => <span class={on ? "on" : ""}></span>)}
+    </div>
+    <p style="margin-top:0.5rem;font-size:0.92rem;color:var(--color-stone)">
+        <strong style="color:var(--color-ink)">{label}</strong> — {score}/10 on our letter-pattern rating
+    </p>
+</div>

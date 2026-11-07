@@ -1,0 +1,208 @@
+---
+import Tiles from "./Tiles.astro";
+import type { Clue } from "../lib/daily";
+
+/**
+ * The progressive clue ladder — the site's main tool.
+ *
+ * Spoiler integrity: only clues marked delivery:"ssr" arrive with their
+ * content in the HTML. Every later clue is an empty shell here; its
+ * content is fetched from `apiUrl` (e.g. /api/today) the first time a
+ * reader taps a reveal button. The answer step asks for a second,
+ * confirming tap before it even fetches.
+ */
+interface ApiClueMeta {
+    n: number;
+    label: string;
+    hint: string;
+    kind: "text" | "tiles" | "answer";
+}
+
+interface Props {
+    ssrClues: Clue[];
+    apiClues: ApiClueMeta[];
+    apiUrl: string;
+    id?: string;
+}
+
+const { ssrClues, apiClues, apiUrl, id = "ladder" } = Astro.props;
+const total = ssrClues.length + apiClues.length;
+
+const plusSvg = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+---
+
+<div class="ladder" data-ladder id={id} data-api-url={apiUrl} data-total={total}>
+    {ssrClues.map((clue) => (
+        <article class="clue card" data-clue={clue.n}>
+            <div class="clue__num" aria-hidden="true">{clue.n}</div>
+            <div>
+                <p class="clue__label">{clue.label}</p>
+                <p class="clue__hint">{clue.hint}</p>
+            </div>
+            <div class="clue__action">
+                <button type="button" class="reveal-btn" data-reveal aria-expanded="false">
+                    <span set:html={plusSvg} /> Reveal clue
+                </button>
+            </div>
+            <div class="clue__body">
+                <p class="clue__text">{clue.text}</p>
+                {clue.tiles && (
+                    <p style="margin-top:0.7rem">
+                        <Tiles tiles={clue.tiles} label={`Clue ${clue.n} letters`} />
+                    </p>
+                )}
+            </div>
+        </article>
+    ))}
+
+    {apiClues.map((clue) => (
+        <article
+            class:list={["clue", "card", clue.kind === "answer" && "clue--answer"]}
+            data-clue={clue.n}
+            data-kind={clue.kind}
+            data-api="1"
+        >
+            <div class="clue__num" aria-hidden="true">{clue.n}</div>
+            <div>
+                <p class="clue__label">{clue.label}</p>
+                <p class="clue__hint">{clue.hint}</p>
+            </div>
+            <div class="clue__action">
+                <button type="button" class="reveal-btn" data-reveal aria-expanded="false">
+                    <span set:html={plusSvg} /> {clue.kind === "answer" ? "Reveal the answer" : "Reveal clue"}
+                </button>
+            </div>
+            <div class="clue__body" data-clue-body></div>
+        </article>
+    ))}
+
+    <p class="ladder-progress" data-progress aria-live="polite">
+        0 of {total} clues revealed — each clue makes the next guess easier, and nothing is spoiled until you ask.
+    </p>
+</div>
+
+<style>
+    .ladder-progress {
+        font-size: 0.92rem;
+        color: var(--color-stone);
+        padding: 0.25rem 0.25rem 0;
+    }
+</style>
+
+<script>
+    function tileSpan(tile: { letter: string; state?: string }): HTMLElement {
+        const span = document.createElement("span");
+        span.className = "tile";
+        if (tile.state === "green") span.classList.add("tile--green");
+        if (tile.state === "gold") span.classList.add("tile--gold");
+        if (tile.state === "grey") span.classList.add("tile--grey");
+        if (tile.state === "blank") {
+            span.classList.add("tile--blank");
+            span.textContent = "·";
+        } else {
+            span.textContent = tile.letter;
+        }
+        span.classList.add("tile--flip");
+        return span;
+    }
+
+    document.querySelectorAll<HTMLElement>("[data-ladder]").forEach((ladder) => {
+        const total = Number(ladder.dataset.total || "0");
+        const apiUrl = ladder.dataset.apiUrl || "";
+        const progress = ladder.querySelector<HTMLElement>("[data-progress]");
+        const opened = new Set<string>();
+        let payloadPromise: Promise<any> | null = null;
+
+        function updateProgress() {
+            if (progress) {
+                progress.textContent =
+                    opened.size === 0
+                        ? `0 of ${total} clues revealed — each clue makes the next guess easier, and nothing is spoiled until you ask.`
+                        : `${opened.size} of ${total} clues revealed.`;
+            }
+        }
+
+        function fetchPayload(): Promise<any> {
+            if (!payloadPromise) {
+                payloadPromise = fetch(apiUrl, { headers: { Accept: "application/json" } }).then((r) => {
+                    if (!r.ok) throw new Error("fetch failed");
+                    return r.json();
+                });
+            }
+            return payloadPromise;
+        }
+
+        function populate(clueData: any, body: HTMLElement) {
+            body.replaceChildren();
+            const p = document.createElement("p");
+            p.className = "clue__text";
+            p.textContent = clueData.text;
+            body.appendChild(p);
+            if (Array.isArray(clueData.tiles) && clueData.tiles.length) {
+                const wrap = document.createElement("p");
+                wrap.style.marginTop = "0.7rem";
+                const tiles = document.createElement("span");
+                tiles.className = "tiles";
+                clueData.tiles.forEach((t: any) => tiles.appendChild(tileSpan(t)));
+                wrap.appendChild(tiles);
+                body.appendChild(wrap);
+            }
+            body.dataset.populated = "1";
+        }
+
+        ladder.querySelectorAll<HTMLElement>("[data-clue]").forEach((card) => {
+            const btn = card.querySelector<HTMLButtonElement>("[data-reveal]");
+            if (!btn) return;
+            const body = card.querySelector<HTMLElement>(".clue__body");
+            const clueNum = card.dataset.clue || "";
+            const isAnswer = card.dataset.kind === "answer";
+            let armed = false;
+
+            btn.addEventListener("click", async () => {
+                if (card.classList.contains("is-open")) {
+                    card.classList.remove("is-open");
+                    btn.setAttribute("aria-expanded", "false");
+                    opened.delete(clueNum);
+                    updateProgress();
+                    return;
+                }
+
+                // The answer step needs a second, deliberate tap.
+                if (isAnswer && !armed) {
+                    armed = true;
+                    btn.lastChild!.textContent = " Are you sure? Show it";
+                    return;
+                }
+
+                if (body && card.dataset.api === "1" && !body.dataset.populated) {
+                    const original = btn.innerHTML;
+                    btn.disabled = true;
+                    btn.lastChild!.textContent = " Loading…";
+                    try {
+                        const payload = await fetchPayload();
+                        const clueData = (payload.clues || []).find(
+                            (c: any) => String(c.n) === clueNum
+                        );
+                        if (!clueData) throw new Error("clue missing");
+                        populate(clueData, body);
+                    } catch {
+                        btn.disabled = false;
+                        btn.innerHTML = original;
+                        armed = false;
+                        if (progress) progress.textContent = "That clue could not be loaded. Check your connection and try again.";
+                        return;
+                    }
+                    btn.disabled = false;
+                }
+
+                card.classList.add("is-open");
+                btn.setAttribute("aria-expanded", "true");
+                btn.childNodes.forEach((node) => {
+                    if (node.nodeType === Node.TEXT_NODE) node.textContent = " Hide";
+                });
+                opened.add(clueNum);
+                updateProgress();
+            });
+        });
+    });
+</script>

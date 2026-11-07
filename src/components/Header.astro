@@ -1,68 +1,145 @@
 ---
+interface Props {
+    puzzleNumber?: number;
+    dateLabel?: string;
+}
+
+const { puzzleNumber, dateLabel } = Astro.props;
+
+const nav = [
+    { href: "/", label: "Today's Hint" },
+    { href: "/today-wordle-answer", label: "Answer" },
+    { href: "/today-wordle-clue", label: "Clue" },
+    { href: "/wordle-solver", label: "Solver" },
+    { href: "/past-answers", label: "Past Answers" },
+    { href: "/today-wordle-difficulty", label: "Difficulty" },
+    { href: "/blog", label: "Guides" },
+];
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+    href === "/" ? path === "/" : path.startsWith(href);
 ---
 
-<header class="sticky top-0 z-50 bg-white border-b border-[#d3d6da] shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        
-        <!-- Mobile Menu Icon -->
-        <button 
-            id="mobile-menu-btn"
-            class="md:hidden flex items-center justify-center w-10 h-10 rounded hover:bg-gray-100 transition"
-            aria-label="Toggle menu"
-            aria-expanded="false"
-        >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <path d="M3 6h18M3 12h18M3 18h18" stroke="#1a1a1b" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-        </button>
-
-        <!-- Logo -->
-        <a href="/" class="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex items-center gap-2">
-            <img 
-                src="/logo.webp"
-                alt="Wordle Hint Today Logo"
-                width="40"
-                height="40"
-                class="w-9 h-9 md:w-10 md:h-10 rounded shadow-sm"
-                loading="eager"
-            />
-            <span class="font-bold text-xl md:text-2xl tracking-tight text-[#1a1a1b]">
-                Wordle Hint
+<header class="masthead">
+    <div class="wrap masthead__inner">
+        <a href="/" class="wordmark" aria-label="Wordle Hint Today — home">
+            <span class="tiles tiles--mini" aria-hidden="true">
+                <span class="tile tile--sm tile--green">W</span>
+                <span class="tile tile--sm tile--gold">H</span>
+                <span class="tile tile--sm tile--grey">T</span>
             </span>
+            <span class="wordmark__text">Wordle Hint <em>Today</em></span>
         </a>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex ml-auto items-center gap-6 text-sm font-semibold">
-            <a href="/" class="text-gray-600 hover:text-[#6aaa64] transition">Today's Hint</a>
-            <a href="/past-answers" class="text-gray-600 hover:text-[#6aaa64] transition">Past Answers</a>
-            <a href="/blog/how-to-play-wordle" class="text-gray-600 hover:text-[#6aaa64] transition">How To Play</a>
-        </nav>
+        {(dateLabel || puzzleNumber) && (
+            <p class="masthead__meta">
+                {dateLabel}
+                {puzzleNumber ? <span class="masthead__dot" aria-hidden="true">·</span> : null}
+                {puzzleNumber ? `Puzzle #${puzzleNumber}` : null}
+            </p>
+        )}
     </div>
-
-    <!-- Mobile Dropdown Menu (Hidden by default) -->
-    <nav id="mobile-menu" class="hidden md:hidden absolute top-16 left-0 w-full bg-white border-b border-[#d3d6da] flex-col shadow-lg z-40">
-        <a href="/" class="block px-6 py-4 text-gray-800 font-semibold border-b border-gray-100 hover:bg-gray-50">Today's Hint</a>
-        <a href="/past-answers" class="block px-6 py-4 text-gray-800 font-semibold border-b border-gray-100 hover:bg-gray-50">Past Answers</a>
-        <a href="/blog/how-to-play-wordle" class="block px-6 py-4 text-gray-800 font-semibold hover:bg-gray-50">How To Play</a>
+    <nav class="wrap masthead__nav" aria-label="Main">
+        {nav.map((item) => (
+            <a href={item.href} class:list={["navlink", isActive(item.href) && "navlink--active"]} aria-current={isActive(item.href) ? "page" : undefined}>
+                {item.label}
+            </a>
+        ))}
     </nav>
 </header>
 
-<script is:inline>
-    document.addEventListener("DOMContentLoaded", () => {
-        const btn = document.getElementById("mobile-menu-btn");
-        const menu = document.getElementById("mobile-menu");
+<style>
+    .masthead {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--color-paper);
+        border-bottom: 1px solid var(--color-hairline);
+    }
 
-        btn?.addEventListener("click", () => {
-            const isHidden = menu.classList.contains("hidden");
-            if (isHidden) {
-                menu.classList.remove("hidden");
-                menu.classList.add("flex");
-                btn.setAttribute("aria-expanded", "true");
-            } else {
-                menu.classList.add("hidden");
-                menu.classList.remove("flex");
-                btn.setAttribute("aria-expanded", "false");
-            }
-        });
-    });
-</script>
+    .masthead__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 0.85rem;
+        padding-bottom: 0.85rem;
+    }
+
+    .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        text-decoration: none;
+        color: var(--color-ink);
+    }
+
+    .tiles--mini .tile {
+        width: 1.5rem;
+        height: 1.5rem;
+        font-size: 0.8rem;
+    }
+
+    .wordmark__text {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.45rem;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+    }
+
+    .wordmark__text em {
+        font-style: italic;
+        color: var(--color-pine);
+    }
+
+    .masthead__meta {
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--color-stone);
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .masthead__dot { margin: 0 0.4rem; color: var(--color-gold); }
+
+    .masthead__nav {
+        display: flex;
+        gap: 0.25rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+        border-top: 1px solid var(--color-hairline);
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+    }
+
+    .masthead__nav::-webkit-scrollbar { display: none; }
+
+    .navlink {
+        padding: 0.45rem 0.8rem;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #3d3d3f;
+        text-decoration: none;
+        white-space: nowrap;
+        border-bottom: 2px solid transparent;
+    }
+
+    .navlink:hover { color: var(--color-ink); }
+
+    .navlink--active {
+        color: var(--color-pine);
+        border-bottom-color: var(--color-gold);
+        font-weight: 600;
+    }
+
+    @media (max-width: 560px) {
+        .wordmark__text { font-size: 1.2rem; }
+        .masthead__meta { display: none; }
+    }
+</style>

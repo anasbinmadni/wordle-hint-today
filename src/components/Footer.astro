@@ -1,118 +1,127 @@
 ---
 const currentYear = new Date().getFullYear();
+
+const daily = [
+    { href: "/", label: "Today's Wordle Hint" },
+    { href: "/today-wordle-answer", label: "Today's Wordle Answer" },
+    { href: "/today-wordle-clue", label: "Today's Wordle Clue" },
+    { href: "/today-wordle-difficulty", label: "Today's Difficulty" },
+    { href: "/wordle-solver", label: "Wordle Solver" },
+    { href: "/connections-hint", label: "Connections Hint" },
+];
+
+const archive = [
+    { href: "/past-answers", label: "Past Wordle Answers" },
+    { href: "/wordle-archive", label: "Wordle Archive" },
+    { href: "/wordle-stats", label: "Wordle Answer Statistics" },
+    { href: "/blog", label: "Guides & Strategy" },
+    { href: "/blog/best-wordle-starting-words", label: "Best Starting Words" },
+    { href: "/blog/wordle-strategy-guide", label: "Wordle Strategy Guide" },
+];
+
+const site = [
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
+    { href: "/privacy-policy", label: "Privacy Policy" },
+    { href: "/terms-of-service", label: "Terms of Service" },
+];
 ---
 
-<footer class="border-t border-[#d3d6da] bg-white mt-16">
-    <div class="max-w-6xl mx-auto px-4 py-12">
-        <!-- Footer Top -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-
-            <!-- Brand -->
-            <div>
-                <a 
-                    href="/"
-                    class="flex items-center gap-2 mb-4"
-                >
-                    <img
-                        src="/logo.webp"
-                        alt="Wordle Hint Today"
-                        width="32"
-                        height="32"
-                        class="w-8 h-8 rounded"
-                    />
-                    <span class="font-bold text-lg text-[#1a1a1b]">
-                        Wordle Hint Today
-                    </span>
-                </a>
-                <p class="text-sm text-gray-600 leading-6">
-                    Get daily Wordle hints, clues, answers, and puzzle analysis.
-                    Our goal is to help players solve Wordle with smart progressive hints.
-                </p>
-            </div>
-
-            <!-- Quick Links -->
-            <div>
-                <h2 class="font-bold text-[#1a1a1b] mb-4">
-                    Explore
-                </h2>
-                <ul class="space-y-3 text-sm text-gray-600">
-                    <li>
-                        <a 
-                            href="/"
-                            class="hover:text-black transition"
-                        >
-                            Today's Wordle Hint
-                        </a>
-                    </li>
-                    <li>
-                        <a 
-                            href="/past-answers"
-                            class="hover:text-black transition"
-                        >
-                            Past Wordle Answers
-                        </a>
-                    </li>
-                    <li>
-                        <!-- 🚨 CRITICAL FIX: Added /blog/ to the URL to fix the 404 error 🚨 -->
-                        <a 
-                            href="/blog/how-to-play-wordle"
-                            class="hover:text-black transition"
-                        >
-                            How To Play Wordle
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Legal -->
-            <div>
-                <h2 class="font-bold text-[#1a1a1b] mb-4">
-                    Information
-                </h2>
-                <ul class="space-y-3 text-sm text-gray-600">
-                    <li>
-                        <a 
-                            href="/about"
-                            class="hover:text-black transition"
-                        >
-                            About Us
-                        </a>
-                    </li>
-                    <li>
-                        <a 
-                            href="/contact"
-                            class="hover:text-black transition"
-                        >
-                            Contact
-                        </a>
-                    </li>
-                    <li>
-                        <a 
-                            href="/privacy-policy"
-                            class="hover:text-black transition"
-                        >
-                            Privacy Policy
-                        </a>
-                    </li>
-                    <li>
-                        <a 
-                            href="/terms-of-service"
-                            class="hover:text-black transition"
-                        >
-                            Terms
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Disclaimer -->
-        <div class="border-t border-gray-200 mt-10 pt-6">
-            <p class="text-xs text-gray-500 leading-5 text-center max-w-3xl mx-auto">
-                © {currentYear} WordleHintToday.online.
-                We are an independent Wordle resource and are not affiliated with,
-                sponsored by, or endorsed by The New York Times Company.
+<footer class="footer">
+    <div class="wrap footer__grid">
+        <div class="footer__brand">
+            <p class="footer__wordmark">Wordle Hint <em>Today</em></p>
+            <p class="footer__blurb">
+                A daily Wordle companion: progressive hints that keep the
+                puzzle yours, a spoiler-free clue page, a solver for when
+                you are stuck, and a complete archive of past answers.
             </p>
         </div>
+        <nav aria-label="Daily tools">
+            <h2 class="footer__h">Daily</h2>
+            <ul>{daily.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+        <nav aria-label="Archive and guides">
+            <h2 class="footer__h">Archive & Guides</h2>
+            <ul>{archive.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+        <nav aria-label="Site information">
+            <h2 class="footer__h">Site</h2>
+            <ul>{site.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+    </div>
+    <div class="wrap footer__base">
+        <p>© {currentYear} WordleHintToday.online — an independent Wordle resource, not affiliated with, sponsored by, or endorsed by The New York Times Company. Wordle is a trademark of The New York Times Company.</p>
     </div>
 </footer>
+
+<style>
+    .footer {
+        background: var(--color-ink);
+        color: #d8d3c3;
+        margin-top: 5rem;
+    }
+
+    .footer__grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 2.5rem;
+        padding-top: 3.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .footer__wordmark {
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: var(--color-paper);
+        margin-bottom: 0.9rem;
+    }
+
+    .footer__wordmark em { font-style: italic; color: #a7c4a9; }
+
+    .footer__blurb {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: #b9b4a4;
+        max-width: 38ch;
+    }
+
+    .footer__h {
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-gold);
+        margin-bottom: 1rem;
+    }
+
+    .footer ul { list-style: none; }
+    .footer li { margin-bottom: 0.55rem; }
+
+    .footer a {
+        color: #d8d3c3;
+        text-decoration: none;
+        font-size: 0.95rem;
+    }
+
+    .footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+    .footer__base {
+        border-top: 1px solid #34332e;
+        padding-top: 1.5rem;
+        padding-bottom: 2rem;
+        font-size: 0.82rem;
+        line-height: 1.6;
+        color: #97917f;
+    }
+
+    @media (max-width: 860px) {
+        .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 520px) {
+        .footer__grid { grid-template-columns: 1fr; gap: 1.8rem; }
+    }
+</style>

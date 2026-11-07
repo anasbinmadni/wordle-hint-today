@@ -1,127 +1,121 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import SEO from "../../components/SEO.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 
-const blogSchema = {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    "name": "Wordle Hint Today Blog",
-    "description": "Read the latest guides, tips, strategies, and comparisons for Wordle players.",
-    "url": "https://wordlehinttoday.online/blog"
-};
+export const prerender = false;
 
-const breadcrumbSchema = {
+const posts = [
+    {
+        slug: "/blog/wordle-strategy-guide",
+        title: "The Wordle Strategy Guide",
+        excerpt: "The full method: the opener system, the coverage guess, elimination order, pattern thinking and how to survive the endgame.",
+        tag: "Strategy",
+    },
+    {
+        slug: "/blog/how-to-play-wordle",
+        title: "How to Play Wordle: A Beginner's Guide",
+        excerpt: "The rules, what the green, yellow and grey tiles mean, and the strategies that turn a first game into a first win.",
+        tag: "Beginners",
+    },
+    {
+        slug: "/blog/best-wordle-starting-words",
+        title: "Best Wordle Starting Words",
+        excerpt: "Openers ranked by letter coverage — vowel-heavy words, consonant coverage, and the first guesses to avoid.",
+        tag: "Strategy",
+    },
+    {
+        slug: "/blog/wordle-tips-and-tricks",
+        title: "Wordle Tips and Tricks to Improve Your Score",
+        excerpt: "Six plain habits that separate long streaks from lucky ones, plus the mistakes that end them.",
+        tag: "Tips",
+    },
+    {
+        slug: "/blog/wordle-vs-connections",
+        title: "Wordle vs Connections: What's the Difference?",
+        excerpt: "Two daily games, two opposite skills. How each works, how the guessing systems differ, and which you will find harder.",
+        tag: "Games",
+    },
+];
+
+const itemListSchema = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://wordlehinttoday.online"
-        },
-        {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Blog"
-        }
-    ]
+    "@type": "ItemList",
+    name: "Wordle Guides",
+    itemListElement: posts.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: p.title,
+        url: `https://wordlehinttoday.online${p.slug}`,
+    })),
 };
 ---
 
 <Layout
-    title="Wordle Blog - Tips, Strategies & Guides"
-    description="Explore the best Wordle strategies, starting words, and gameplay tips on the official Wordle Hint Today blog."
+    title="Wordle Guides & Strategy — Wordle Hint Today Blog"
+    description="Wordle guides and strategy from Wordle Hint Today: how to play, the best starting words, tips and tricks, the full strategy guide, and Wordle vs Connections."
 >
-    <SEO
-        title="Wordle Blog - Tips, Strategies & Guides"
-        description="Explore the best Wordle strategies, starting words, and gameplay tips on the official Wordle Hint Today blog."
-        canonical="https://wordlehinttoday.online/blog"
-    />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
 
-    <!-- is:inline strictly added for SEO bots -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(blogSchema)} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <div class="wrap" style="padding-top:2.25rem">
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Guides" }]} />
 
-    <main class="blog-hub">
-        <nav class="breadcrumb">
-            <a href="/">Home</a>
-            <span>/</span>
-            <strong>Blog</strong>
-        </nav>
-
-        <header class="hero">
-            <h1>Wordle Hint Today Blog</h1>
-            <p>
-                Master the game with our expert guides, best starting words, and winning strategies. Whether you are a beginner or a seasoned pro, we have something for you.
+        <header class="fade-up">
+            <p class="kicker">Guides</p>
+            <h1 class="title">Wordle Guides &amp; Strategy</h1>
+            <p class="lede" style="max-width:62ch">
+                Short, practical reading for the daily player — no padding, no promises,
+                just the methods and facts that help.
             </p>
         </header>
 
-        <section class="articles-grid">
-            <!-- Article 1 -->
-            <a href="/blog/how-to-play-wordle" class="article-card">
-                <span class="category">Beginner Guide</span>
-                <h2>How To Play Wordle: Complete Beginner Guide</h2>
-                <p>Learn the rules, understand the colored tiles, and discover simple strategies to solve your daily puzzle.</p>
-                <span class="read-more">Read Article →</span>
-            </a>
+        <div class="post-list">
+            {posts.map((p) => (
+                <a href={p.slug} class="post-row">
+                    <span class="post-tag">{p.tag}</span>
+                    <span class="post-main">
+                        <strong>{p.title}</strong>
+                        <span>{p.excerpt}</span>
+                    </span>
+                    <span class="post-arrow" aria-hidden="true">→</span>
+                </a>
+            ))}
+        </div>
 
-            <!-- Article 2 -->
-            <a href="/blog/best-wordle-starting-words" class="article-card">
-                <span class="category">Strategy</span>
-                <h2>Best Wordle Starting Words To Win More Games</h2>
-                <p>Discover which opening words reveal the most useful letters and how to choose a strong first guess for Wordle.</p>
-                <span class="read-more">Read Article →</span>
-            </a>
-
-            <!-- Article 3 -->
-            <a href="/blog/wordle-tips-and-tricks" class="article-card">
-                <span class="category">Advanced Tips</span>
-                <h2>Wordle Tips And Tricks To Improve Your Score</h2>
-                <p>Use smarter guesses, understand letter patterns, and improve your daily Wordle solving strategy.</p>
-                <span class="read-more">Read Article →</span>
-            </a>
-
-            <!-- Article 4 -->
-            <a href="/blog/wordle-vs-connections" class="article-card">
-                <span class="category">Game Comparison</span>
-                <h2>Wordle vs Connections: What's The Difference?</h2>
-                <p>Compare two popular daily word games and learn how their rules, strategies, and solving methods are different.</p>
-                <span class="read-more">Read Article →</span>
-            </a>
-        </section>
-    </main>
+        <div class="reading">
+            <section class="section" style="padding-top:2.5rem">
+                <h2 class="h2">Start with today's puzzle</h2>
+                <p class="body-text">
+                    Guides are for the quiet minutes; the game is the thing. Head to
+                    <a href="/"> today's hint</a>, and come back here when a pattern
+                    beats you — the answer to most puzzles is a habit, not a word.
+                </p>
+            </section>
+        </div>
+    </div>
 </Layout>
 
 <style>
-    .blog-hub { max-width: 1000px; margin: auto; padding: 2rem 1rem 5rem; }
-    
-    .breadcrumb { display: flex; gap: 0.5rem; font-size: 0.9rem; color: #666; margin-bottom: 2rem; flex-wrap: wrap; }
-    .breadcrumb a { color: #1a1a1b; font-weight: 700; text-decoration: none; }
-    .breadcrumb a:hover { color: #6aaa64; text-decoration: underline; }
-    
-    .hero { text-align: center; margin-bottom: 4rem; padding: 2rem 0; }
-    .hero h1 { font-family: Georgia, serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; color: #1a1a1b; margin-bottom: 1rem; }
-    .hero p { font-size: 1.2rem; color: #666; max-width: 700px; margin: auto; line-height: 1.8; }
-    
-    .articles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
-    
-    .article-card { background: white; border: 1px solid #d3d6da; border-radius: 20px; padding: 2rem; display: flex; flex-direction: column; text-decoration: none; transition: 0.3s ease; }
-    .article-card:hover { transform: translateY(-5px); border-color: #6aaa64; box-shadow: 0 15px 35px rgba(106, 170, 100, 0.1); }
-    
-    .category { display: inline-block; background: #f3f3f3; color: #555; padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; align-self: flex-start; margin-bottom: 1rem; transition: 0.3s ease; }
-    .article-card:hover .category { background: #6aaa64; color: white; }
-    
-    .article-card h2 { font-family: Georgia, serif; font-size: 1.8rem; font-weight: 900; color: #1a1a1b; margin-bottom: 1rem; line-height: 1.3; }
-    .article-card p { color: #666; line-height: 1.8; margin-bottom: 2rem; flex-grow: 1; }
-    
-    .read-more { font-weight: 900; color: #1a1a1b; transition: 0.2s ease; }
-    .article-card:hover .read-more { color: #6aaa64; }
-
-    @media (max-width: 768px) {
-        .articles-grid { grid-template-columns: 1fr; }
-        .hero h1 { font-size: 2.5rem; }
-        .article-card { padding: 1.5rem; }
-        .article-card h2 { font-size: 1.5rem; }
+    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
+    .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
+    .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
+    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
+    .post-list { margin-top: 2.2rem; border-top: 1px solid var(--color-hairline); }
+    .post-row {
+        display: grid; grid-template-columns: 110px 1fr 28px; gap: 1.2rem; align-items: baseline;
+        padding: 1.35rem 0.4rem; border-bottom: 1px solid var(--color-hairline);
+        text-decoration: none; color: var(--color-ink);
+    }
+    .post-row:hover .post-main strong { color: var(--color-pine); }
+    .post-tag {
+        font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-gold);
+    }
+    .post-main { display: flex; flex-direction: column; gap: 0.3rem; }
+    .post-main strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
+    .post-main span { color: #4a4a4c; line-height: 1.6; max-width: 62ch; }
+    .post-arrow { color: var(--color-stone); font-size: 1.2rem; }
+    @media (max-width: 640px) {
+        .title { font-size: 2.05rem; }
+        .post-row { grid-template-columns: 1fr 24px; }
+        .post-tag { grid-column: 1 / -1; }
     }
 </style>

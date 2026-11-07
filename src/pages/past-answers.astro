@@ -1,162 +1,137 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FAQ from "../components/FAQ.astro";
-import SEO from "../components/SEO.astro";
+import { todayApiDate } from "../lib/daily";
 
 export const prerender = false;
 
-// STRICT EST TIMEZONE FIX
-const estTimeString = new Date().toLocaleString("en-US", { timeZone: "America/New_York" });
-const today = new Date(estTimeString);
-
-const currentYear = today.getFullYear();
-const currentMonth = today.getMonth() + 1;
-
-// Wordle started in June 2021
+const [ty, tm] = todayApiDate().split("-").map(Number);
 const startYear = 2021;
 const startMonth = 6;
 
-const archiveTree = [];
+interface MonthLink { name: string; url: string; year: number; month: number }
+const archiveTree: { year: number; months: MonthLink[] }[] = [];
+const allMonths: MonthLink[] = [];
 
-for (let y = currentYear; y >= startYear; y--) {
-    const months = [];
-    const lastMonth = (y === currentYear) ? currentMonth : 12;
-    const firstMonth = (y === startYear) ? startMonth : 1;
-
+for (let y = ty; y >= startYear; y--) {
+    const months: MonthLink[] = [];
+    const lastMonth = y === ty ? tm : 12;
+    const firstMonth = y === startYear ? startMonth : 1;
     for (let m = lastMonth; m >= firstMonth; m--) {
-        const monthName = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "long" });
-        const monthStr = String(m).padStart(2, "0");
-        months.push({
-            name: monthName,
-            url: `/archive/${y}/${monthStr}`
-        });
+        const name = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "long" });
+        const link = { name, url: `/archive/${y}/${String(m).padStart(2, "0")}`, year: y, month: m };
+        months.push(link);
+        allMonths.push(link);
     }
-    
-    archiveTree.push({
-        year: y,
-        months: months
-    });
+    archiveTree.push({ year: y, months });
 }
 
-const schema = {
+const itemListSchema = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Wordle Past Answers Archive Hub",
-    "description": "Browse previous Wordle answers by year and month. Find complete historical data from 2021 to present.",
-    "url": "https://wordlehinttoday.online/past-answers"
+    "@type": "ItemList",
+    name: "Wordle Past Answers by Month",
+    itemListElement: allMonths.slice(0, 60).map((m, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `Wordle Answers — ${m.name} ${m.year}`,
+        url: `https://wordlehinttoday.online${m.url}`,
+    })),
 };
+
+const faqItems = [
+    {
+        q: "How far back does the Wordle archive go?",
+        a: "To the very first puzzle, #0, published on June 19, 2021. Every month since then has its own page listing each day's answer, puzzle number and difficulty rating.",
+    },
+    {
+        q: "Can I find the answer for a specific puzzle number?",
+        a: "Yes. Open the month the puzzle was published in and find its number, or follow the pattern of the dated pages — each puzzle has its own page with its clues, analysis and answer.",
+    },
+    {
+        q: "Why do players check past Wordle answers?",
+        a: "Mostly to settle an argument, check whether a word has already been used, or study the patterns — vowel counts, repeated letters, common endings — that the game keeps coming back to.",
+    },
+    {
+        q: "Does Wordle repeat answers?",
+        a: "The game's answers are drawn from a set list, and a word that has been an answer is not expected to return as one. The statistics page tracks every answer so far.",
+    },
+];
 ---
 
 <Layout
-    title="Wordle Past Answers Archive - Complete History"
-    description="Browse all previous Wordle answers organized by year and month. Find any historical Wordle solution from 2021 to today."
+    title="Past Wordle Answers — Complete Archive by Month (2021–Today)"
+    description="All past Wordle answers in one archive: browse every month from June 2021 to today, with each day's answer, puzzle number and difficulty rating."
 >
-    <SEO
-        title="Wordle Past Answers Archive - Complete History"
-        description="Browse all previous Wordle answers organized by year and month. Find any historical Wordle solution from 2021 to today."
-        canonical="/past-answers"
-    />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <div class="wrap" style="padding-top:2.25rem">
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Past Wordle Answers" }]} />
 
-    <main class="archive-container fade-in-up">
-        <section class="hero">
-            <h1>Wordle Archive Directory</h1>
-            <p>
-                Explore our complete Wordle database. Select a year and month below to view all daily solutions, difficulty ratings, and word statistics for that period.
+        <header class="fade-up">
+            <p class="kicker">The archive · June 2021 — today</p>
+            <h1 class="title">Past Wordle Answers</h1>
+            <p class="lede" style="max-width:62ch">
+                Every answer the game has published, organised by month. Open a month
+                to see each day's word with its puzzle number and difficulty rating,
+                or jump to a single day for its full clue ladder.
             </p>
-        </section>
+        </header>
 
-        <section class="years-grid">
-            {archiveTree.map((yearData) => (
-                <div class="year-block">
-                    <h2 class="year-heading">{yearData.year} Archive</h2>
-                    <div class="months-grid">
-                        {yearData.months.map((month) => (
-                            <a href={month.url} class="month-card">
-                                <h3>{month.name}</h3>
-                                <span>View Puzzles →</span>
-                            </a>
-                        ))}
-                    </div>
+        {archiveTree.map((yearData) => (
+            <section class="year-block" aria-label={`Wordle answers in ${yearData.year}`}>
+                <h2 class="year-h">{yearData.year}</h2>
+                <div class="month-grid">
+                    {yearData.months.map((m) => (
+                        <a href={m.url} class="month-link">
+                            <span class="month-name">{m.name}</span>
+                            <span class="month-sub">Answers & ratings</span>
+                        </a>
+                    ))}
                 </div>
-            ))}
-        </section>
+            </section>
+        ))}
 
-        <section class="archive-help">
-            <div class="help-content">
-                <h2>Why Use Our Structured Archive?</h2>
-                <div class="help-grid">
-                    <div class="help-card">
-                        <h3>⚡ Lightning Fast</h3>
-                        <p>Our organized folders mean you never have to wait for thousands of puzzles to load.</p>
-                    </div>
-                    <div class="help-card">
-                        <h3>📊 Complete History</h3>
-                        <p>Access every single Wordle answer ever played since the game launched in June 2021.</p>
-                    </div>
-                    <div class="help-card">
-                        <h3>🏆 Improve Guesses</h3>
-                        <p>Study past months to find seasonal word trends and frequently used letter patterns.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <FAQ />
-    </main>
+        <div class="reading">
+            <section class="section" style="padding-top:2.5rem">
+                <h2 class="h2">Reading the archive</h2>
+                <p class="body-text">
+                    The archive is more than a list of old words. Players use it to check
+                    whether a favourite opener has already been an answer, to see how
+                    often answers repeat a letter, and to get a feel for the game's taste
+                    in words before tomorrow's puzzle. The patterns in full — letter
+                    frequency, difficulty spread, the most common starting letters — are
+                    gathered on the <a href="/wordle-stats">Wordle statistics page</a>, and
+                    the most recent month is also listed day by day on the
+                    <a href="/wordle-archive"> archive page</a>.
+                </p>
+            </section>
+            <hr class="rule" />
+            <FAQ items={faqItems} />
+        </div>
+    </div>
 </Layout>
 
 <style>
-    @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
+    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
+    .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
+    .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
+    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
+    .year-block { margin-top: 2.5rem; }
+    .year-h { font-size: 1.5rem; font-weight: 600; border-bottom: 2px solid var(--color-ink); padding-bottom: 0.5rem; margin-bottom: 1rem; }
+    .month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+    .month-link {
+        display: flex; flex-direction: column; gap: 0.2rem;
+        background: #fff; border: 1px solid var(--color-hairline); border-radius: 8px;
+        padding: 1rem 1.1rem; text-decoration: none; color: var(--color-ink);
+        transition: border-color 160ms ease;
     }
-
-    .fade-in-up {
-        animation: fadeInUp 0.5s ease-out forwards;
-    }
-
-    .archive-container { 
-        max-width: 1000px; 
-        margin: auto; 
-        padding: 2rem 1rem; 
-        font-family: 'Open Sans', sans-serif;
-    }
-
-    .hero { text-align: center; padding: 2rem 0 3rem; }
-    .hero h1 { font-family: 'Georgia', serif; font-size: clamp(2.5rem, 5vw, 3.8rem); font-weight: 900; color: #1a1a1b; margin-bottom: 1rem; }
-    .hero p { max-width: 700px; margin: 0 auto; color: #555; line-height: 1.8; font-size: 1.1rem; }
-    
-    .years-grid { margin: 2rem 0 4rem; display: flex; flex-direction: column; gap: 3rem; }
-    
-    .year-block { background: #ffffff; border: 1px solid #eaeced; border-radius: 24px; padding: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
-    .year-heading { font-family: 'Georgia', serif; font-size: 2rem; font-weight: 900; color: #1a1a1b; border-bottom: 2px solid #f3f4f6; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-    
-    .months-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-    
-    .month-card { background: #fdfbfc; border: 1px solid #e3e6e8; border-radius: 16px; padding: 1.5rem; text-decoration: none; transition: all 0.25s ease; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-    .month-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-color: #6aaa64; background: #ffffff; }
-    .month-card h3 { font-family: 'Georgia', serif; font-size: 1.3rem; font-weight: 800; color: #1a1a1b; margin-bottom: 0.5rem; }
-    .month-card span { font-size: 0.9rem; font-weight: 700; color: #6aaa64; }
-
-    /* Help Section */
-    .archive-help { background: #1a1a1b; border-radius: 24px; padding: 4rem 3rem; color: white; margin: 5rem 0; }
-    .archive-help h2 { font-family: 'Georgia', serif; font-size: 2.5rem; font-weight: 900; margin-bottom: 2.5rem; text-align: center; }
-    .help-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-    .help-card { padding: 2rem; border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
-    .help-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 1rem; color: #fff; }
-    .help-card p { color: #a0a5aa; line-height: 1.7; margin: 0; }
-
-    @media (max-width: 900px) {
-        .months-grid { grid-template-columns: repeat(3, 1fr); }
-        .help-grid { grid-template-columns: 1fr; }
-        .archive-help { padding: 3rem 1.5rem; }
-    }
-
-    @media (max-width: 600px) {
-        .months-grid { grid-template-columns: repeat(2, 1fr); }
-        .year-block { padding: 1.5rem; }
-        .hero h1 { font-size: 2.5rem; }
+    .month-link:hover { border-color: var(--color-pine); }
+    .month-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; }
+    .month-sub { font-size: 0.82rem; color: var(--color-stone); }
+    @media (max-width: 860px) { .month-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) {
+        .title { font-size: 2.05rem; }
+        .month-grid { grid-template-columns: repeat(2, 1fr); }
     }
 </style>

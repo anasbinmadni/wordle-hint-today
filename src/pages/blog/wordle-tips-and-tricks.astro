@@ -1,294 +1,90 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import SEO from "../../components/SEO.astro";
+import Article from "../../layouts/Article.astro";
 
-const publishedDate = "September 2026";
-const modifiedDate = "September 2026";
-
-const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Wordle Tips And Tricks To Improve Your Score",
-    "description": "Learn the best Wordle tips and tricks, solving strategies, and techniques to improve your daily puzzle results.",
-    "author": {
-        "@type": "Organization",
-        "name": "Wordle Hint Today"
-    },
-    "publisher": {
-        "@type": "Organization",
-        "name": "Wordle Hint Today"
-    },
-    "datePublished": publishedDate,
-    "dateModified": modifiedDate,
-    "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://wordlehinttoday.online/blog/wordle-tips-and-tricks"
-    }
-};
-
-const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-        {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://wordlehinttoday.online"
-        },
-        {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Blog",
-            "item": "https://wordlehinttoday.online/blog"
-        },
-        {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Wordle Tips And Tricks"
-        }
-    ]
-};
-
-const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "How can I improve my Wordle score?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Players can improve their Wordle score by using strong starting words, tracking letter positions, and making guesses based on available clues."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "What is the best Wordle strategy?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "A good Wordle strategy combines useful opening words, careful clue analysis, and avoiding unnecessary guesses."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Should I use hard mode in Wordle?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Hard mode can improve strategic thinking because players must use revealed clues in future guesses."
-            }
-        }
-    ]
-};
+export const prerender = false;
 ---
 
-<Layout
-    title="Wordle Tips And Tricks To Improve Your Score"
-    description="Learn Wordle tips and tricks, solving strategies, and simple techniques to improve your daily puzzle results."
+<Article
+    title="Wordle Tips and Tricks: Habits That Improve Your Score"
+    headline="Wordle Tips and Tricks to Improve Your Score"
+    description="Practical Wordle tips and tricks: strong openers, reading yellow letters properly, pattern thinking, avoiding random guesses and using hard mode well."
+    standfirst="Nobody solves Wordle on vocabulary alone. The players with long streaks share a handful of plain habits — here they are, in the order they matter during a game."
+    slug="/blog/wordle-tips-and-tricks"
+    published="2026-09-01"
+    modified="2026-11-07"
+    displayDate="September 2026"
+    toc={[
+        { id: "why-strategy", label: "Why strategy matters" },
+        { id: "tips", label: "Six habits that work" },
+        { id: "mistakes", label: "Mistakes to avoid" },
+    ]}
+    faqHeading="Frequently Asked Questions About Wordle Tips"
+    faqItems={[
+        { q: "How can I improve my Wordle score?", a: "Players can improve their Wordle score by using strong starting words, tracking letter positions, and making guesses based on available clues." },
+        { q: "What is the best Wordle strategy?", a: "A good Wordle strategy combines useful opening words, careful clue analysis, and avoiding unnecessary guesses." },
+        { q: "Should I use hard mode in Wordle?", a: "Hard mode can improve strategic thinking because players must use revealed clues in future guesses." },
+    ]}
+    related={[
+        { href: "/blog/wordle-strategy-guide", label: "The Wordle Strategy Guide", blurb: "The complete method, from opener to endgame." },
+        { href: "/blog/best-wordle-starting-words", label: "Best Wordle Starting Words", blurb: "Openers ranked by letter coverage." },
+        { href: "/wordle-solver", label: "Wordle Solver", blurb: "Filter candidates by your green, yellow and grey tiles." },
+    ]}
 >
-    <SEO
-        title="Wordle Tips And Tricks To Improve Your Score"
-        description="Discover the best Wordle tips, strategies, and tricks to solve puzzles faster and improve your results."
-        canonical="https://wordlehinttoday.online/blog/wordle-tips-and-tricks"
-    />
+    <h2 id="why-strategy">Why Wordle Strategy Matters</h2>
+    <p>
+        Six guesses sounds generous until the board fills with near-misses. Strategy is what
+        turns each guess into information: the difference between players is rarely the words
+        they know, it is how carefully they spend the guesses they have.
+    </p>
 
-    <!-- is:inline added for SEO bots -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <h2 id="tips">Six Habits That Work</h2>
+    <h3>1. Choose a strong starting word</h3>
+    <p>
+        Open with common letters and several vowels (see the
+        <a href="/blog/best-wordle-starting-words"> starting words guide</a>). Use the same
+        opener daily so its feedback becomes second nature.
+    </p>
+    <h3>2. Pay attention to every letter clue</h3>
+    <p>
+        Before typing a guess, restate the board: greens fixed, yellows owed a new home, greys
+        banned. A guess that contradicts one tile wastes the turn.
+    </p>
+    <h3>3. Do not ignore yellow letters</h3>
+    <p>
+        A yellow letter is a promise: it is in the word, somewhere else. Leaving it out of your
+        next guess throws away a confirmed fact — the most common unforced error in the game.
+    </p>
+    <h3>4. Think about common letter patterns</h3>
+    <p>
+        English five-letter words lean on familiar shapes: TH, CH and SH openings; -ER, -LY,
+        -EST and -ING flavours at the end; ER and RE pairs in the middle. When two candidates
+        remain, pick the one whose pattern you have seen in answers before — the
+        <a href="/past-answers"> archive</a> is a good teacher.
+    </p>
+    <h3>5. Avoid random guessing</h3>
+    <p>
+        A guess should always be a word that could be the answer given the board, except when
+        you deliberately spend a guess on letter coverage early. Random words teach you
+        nothing you can use.
+    </p>
+    <h3>6. Use hard mode strategically</h3>
+    <p>
+        Hard mode forces you to reuse revealed hints, which bans coverage guesses but sharpens
+        reading. Many players find it improves their normal game within a week — and it makes
+        streaks mean more.
+    </p>
 
-    <main class="article">
-        <nav class="breadcrumb">
-            <a href="/">Home</a>
-            <span>/</span>
-            <a href="/blog">Blog</a>
-            <span>/</span>
-            <strong>Wordle Tips And Tricks</strong>
-        </nav>
-
-        <header>
-            <h1>Wordle Tips And Tricks To Improve Your Score</h1>
-            <p class="intro">
-                Use smarter guesses, understand letter patterns, and improve your daily Wordle solving strategy.
-            </p>
-            <div class="author-box">
-                <strong>Wordle Hint Today Team</strong>
-                <span>Updated {modifiedDate}</span>
-            </div>
-        </header>
-
-        <section class="quick-answer">
-            <h2>Quick Answer</h2>
-            <p>
-                The best way to improve at Wordle is to use strong opening words, study letter patterns, avoid repeated mistakes, and make every guess provide useful information.
-            </p>
-        </section>
-
-        <section>
-            <h2>Why Wordle Strategy Matters</h2>
-            <p>
-                Wordle may look like a simple guessing game, but successful players rely on strategy rather than luck. Every guess should provide useful information about the hidden word. A thoughtful approach helps reduce possible answers and increases your chances of solving the puzzle.
-            </p>
-            <p>
-                Good Wordle players focus on letter patterns, word frequency, and position clues instead of making random guesses.
-            </p>
-        </section>
-
-        <section>
-            <h2>1. Choose A Strong Starting Word</h2>
-            <p>
-                Your first guess sets up the rest of the puzzle. A strong opening word should test common letters and useful vowels. Words containing letters like E, A, R, S, T, L, and N can reveal valuable information early.
-            </p>
-            <p>
-                Avoid starting with unusual words that contain rare letters because they may not provide enough clues.
-            </p>
-        </section>
-
-        <section>
-            <h2>2. Pay Attention To Every Letter Clue</h2>
-            <p>
-                Each colored tile gives important information. Green letters confirm the correct position, yellow letters show misplaced letters, and gray letters eliminate possibilities.
-            </p>
-            <ul>
-                <li>Keep green letters in the same position.</li>
-                <li>Move yellow letters to new positions.</li>
-                <li>Avoid using gray letters again.</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>3. Do Not Ignore Yellow Letters</h2>
-            <p>
-                Yellow letters are valuable because they confirm that a letter exists in the answer. Many beginners lose guesses by forgetting yellow clues or placing confirmed letters in the same incorrect position.
-            </p>
-            <p>
-                Use yellow letters to create new possibilities instead of treating them as mistakes.
-            </p>
-        </section>
-
-        <section>
-            <h2>4. Think About Common Letter Patterns</h2>
-            <p>English words often follow common patterns. Understanding combinations such as:</p>
-            <ul>
-                <li>Common vowel placements.</li>
-                <li>Frequent letter pairs (like CH, TH, SH).</li>
-                <li>Typical word endings (like ED, ER, LY).</li>
-                <li>Common consonant combinations.</li>
-            </ul>
-            <p>can help you narrow down possible solutions faster.</p>
-        </section>
-
-        <section>
-            <h2>5. Avoid Random Guessing</h2>
-            <p>
-                One of the biggest Wordle mistakes is guessing without a purpose. A good guess should either test new letters or confirm a possible answer.
-            </p>
-            <p>
-                Even when you do not know the answer, use your remaining attempts to gather information.
-            </p>
-        </section>
-
-        <section>
-            <h2>6. Use Hard Mode Strategically</h2>
-            <p>
-                Wordle Hard Mode requires players to use revealed clues in every future guess. This can make the game more challenging but also encourages better decision-making.
-            </p>
-            <p>
-                Players who enjoy a stronger challenge can use Hard Mode to improve their solving habits.
-            </p>
-        </section>
-
-        <section>
-            <h2>Common Wordle Mistakes To Avoid</h2>
-            <ul>
-                <li>Using the same incorrect letters repeatedly.</li>
-                <li>Ignoring confirmed yellow letters.</li>
-                <li>Choosing weak opening guesses.</li>
-                <li>Trying random words without analyzing clues.</li>
-                <li>Revealing answers before using available hints.</li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>Need Help With Today's Wordle?</h2>
-            <p>
-                If you are stuck, our progressive Wordle hints help you get clues step-by-step without immediately showing the answer.
-            </p>
-            <a href="/today-wordle-hint">Get Today's Wordle Hint →</a>
-        </section>
-
-        <section>
-            <h2>Explore More Wordle Resources</h2>
-            <div class="related-links">
-                <a href="/blog/how-to-play-wordle">How To Play Wordle</a>
-                <a href="/blog/best-wordle-starting-words">Best Starting Words</a>
-                <a href="/wordle-solver">Wordle Solver</a>
-                <a href="/past-answers">Past Answers Archive</a>
-            </div>
-        </section>
-
-        <section class="faq-section">
-            <h2>Frequently Asked Questions About Wordle Tips</h2>
-            <div class="faq-list">
-                <details>
-                    <summary>How can I get better at Wordle?</summary>
-                    <p>You can improve at Wordle by using stronger starting words, studying letter patterns, analyzing every clue, and avoiding random guesses.</p>
-                </details>
-                <details>
-                    <summary>What is the best Wordle strategy?</summary>
-                    <p>The best Wordle strategy is to use every guess to collect information. Test common letters, track positions, and eliminate impossible answers.</p>
-                </details>
-                <details>
-                    <summary>Should I use Hard Mode in Wordle?</summary>
-                    <p>Hard Mode can help improve your strategy because it requires you to use confirmed clues in future guesses.</p>
-                </details>
-                <details>
-                    <summary>How do Wordle experts solve puzzles faster?</summary>
-                    <p>Experienced players focus on letter frequency, common word patterns, and efficient guesses instead of relying only on luck.</p>
-                </details>
-            </div>
-        </section>
-    </main>
-</Layout>
-
-<style>
-    .article { max-width: 850px; margin: auto; padding: 2rem 1rem; }
-    
-    .breadcrumb { display: flex; gap: 0.5rem; flex-wrap: wrap; font-size: 0.9rem; color: #666; margin-bottom: 2rem; }
-    .breadcrumb a { font-weight: 700; color: #1a1a1b; text-decoration: none; }
-    .breadcrumb a:hover { text-decoration: underline; color: #6aaa64; }
-    
-    header { text-align: center; margin-bottom: 3rem; }
-    h1 { font-family: Georgia, serif; font-size: clamp(2.3rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.15; color: #1a1a1b; }
-    
-    .intro { max-width: 700px; margin: 1rem auto; font-size: 1.2rem; line-height: 1.8; color: #666; }
-    .author-box { display: flex; justify-content: center; gap: 1rem; font-size: 0.9rem; color: #666; margin-top: 1.5rem; }
-    
-    .quick-answer { background: #f8f8f8; border-left: 5px solid #6aaa64; border-radius: 12px; padding: 1.5rem; margin-bottom: 3.5rem; }
-    
-    section { margin-bottom: 3.5rem; }
-    h2 { font-family: Georgia, serif; font-size: 2rem; font-weight: 900; margin-bottom: 1rem; color: #1a1a1b; }
-    h3 { font-size: 1.35rem; font-weight: 900; color: #1a1a1b; margin-top: 2rem; margin-bottom: 0.5rem; }
-    p { font-size: 1.05rem; line-height: 1.9; color: #444; margin-bottom: 1rem; }
-    li { line-height: 1.8; margin-bottom: 0.7rem; color: #444; }
-
-    .related-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.5rem; }
-    .related-links a { border: 1px solid #ddd; padding: 1.2rem; border-radius: 14px; font-weight: 900; color: #1a1a1b; text-decoration: none; transition: 0.25s ease; background: #fff; }
-    .related-links a:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-color: #6aaa64; color: #6aaa64; }
-
-    .faq-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
-    .faq-list details { border: 1px solid #ddd; background: white; border-radius: 16px; padding: 1.2rem; transition: 0.25s ease; }
-    .faq-list details:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-    .faq-list summary { font-weight: 900; cursor: pointer; color: #1a1a1b; font-size: 1.1rem; }
-    .faq-list p { margin-top: 1rem; margin-bottom: 0; }
-
-    a { font-weight: 900; color: #1a1a1b; text-decoration: none; }
-    a:hover { color: #6aaa64; text-decoration: underline; }
-
-    @media (max-width: 700px) {
-        .related-links { grid-template-columns: 1fr; }
-        .author-box { flex-direction: column; align-items: center; }
-        h1 { font-size: 2.3rem; }
-        h2 { font-size: 1.7rem; }
-    }
-</style>
+    <h2 id="mistakes">Common Mistakes to Avoid</h2>
+    <ul>
+        <li>Forgetting a letter can repeat — when only double-letter words fit, believe the board.</li>
+        <li>Anchoring on your first idea of the answer and forcing guesses around it.</li>
+        <li>Testing a letter in the same yellow position twice.</li>
+        <li>Panicking on guess five and naming a word that ignores an earlier clue.</li>
+    </ul>
+    <p>
+        For the full method — openers, elimination order and how to close out the endgame —
+        read the <a href="/blog/wordle-strategy-guide">Wordle strategy guide</a>. And when a
+        puzzle has you cornered mid-game, <a href="/">today's hint ladder</a> will nudge you
+        one clue at a time.
+    </p>
+</Article>

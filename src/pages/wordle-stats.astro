@@ -1,0 +1,275 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Tiles from "../components/Tiles.astro";
+import answersData from "../lib/answers.json";
+import { analyzeWord, shortDate } from "../lib/daily";
+
+export const prerender = false;
+
+interface AnswerRow { date: string; number: number; solution: string; editor: string }
+const answers = answersData as AnswerRow[];
+const total = answers.length;
+const first = answers[0];
+const last = answers[answers.length - 1];
+const solutions = answers.map((a) => a.solution);
+
+// Letter frequency overall
+const letterCounts = new Map<string, number>();
+for (const s of solutions) for (const ch of s) letterCounts.set(ch, (letterCounts.get(ch) ?? 0) + 1);
+const totalLetters = total * 5;
+const letterFreq = [...letterCounts.entries()]
+    .map(([letter, count]) => ({ letter, count, pct: (count / totalLetters) * 100 }))
+    .sort((x, y) => y.count - x.count);
+
+// First-letter frequency
+const firstCounts = new Map<string, number>();
+for (const s of solutions) firstCounts.set(s[0], (firstCounts.get(s[0]) ?? 0) + 1);
+const firstFreq = [...firstCounts.entries()]
+    .map(([letter, count]) => ({ letter, count, pct: (count / total) * 100 }))
+    .sort((x, y) => y.count - x.count)
+    .slice(0, 10);
+
+// Per-position frequency (top letter per position)
+const positions = [0, 1, 2, 3, 4].map((pos) => {
+    const counts = new Map<string, number>();
+    for (const s of solutions) counts.set(s[pos], (counts.get(s[pos]) ?? 0) + 1);
+    const top = [...counts.entries()]
+        .map(([letter, count]) => ({ letter, count, pct: (count / total) * 100 }))
+        .sort((x, y) => y.count - x.count)
+        .slice(0, 5);
+    return { pos: pos + 1, top };
+});
+
+// Difficulty distribution via the site's rating
+const analyses = solutions.map((s) => analyzeWord(s));
+const diffBuckets = { Easy: 0, Moderate: 0, Hard: 0 };
+for (const an of analyses) diffBuckets[an.difficultyLabel as keyof typeof diffBuckets]++;
+const diffRows = (Object.keys(diffBuckets) as (keyof typeof diffBuckets)[]).map((label) => ({
+    label,
+    count: diffBuckets[label],
+    pct: (diffBuckets[label] / total) * 100,
+}));
+
+const repeatCount = analyses.filter((an) => an.hasRepeating).length;
+const repeatPct = (repeatCount / total) * 100;
+const vowelTotal = analyses.reduce((sum, an) => sum + an.vowels, 0);
+const avgVowels = vowelTotal / total;
+const maxVowelRow = answers[analyses.findIndex((an) => an.vowels === Math.max(...analyses.map((x) => x.vowels)))];
+const hardest = answers
+    .map((row, i) => ({ row, score: analyses[i].difficultyScore }))
+    .sort((x, y) => y.score - x.score || x.row.number - y.row.number)
+    .slice(0, 5);
+
+const statsSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Wordle Statistics: Letter Frequency & Difficulty Across Every Answer",
+    description: `Statistics computed from all ${total} Wordle answers from ${shortDate(first.date)} to ${shortDate(last.date)}: letter frequency, first letters, difficulty distribution and repeated letters.`,
+    mainEntity: {
+        "@type": "Dataset",
+        name: "Wordle answers archive",
+        description: `Every Wordle solution from puzzle #${first.number} (${first.date}) to #${last.number} (${last.date}), as published by The New York Times Wordle API.`,
+        temporalCoverage: `${first.date}/${last.date}`,
+    },
+};
+---
+
+<Layout
+    title="Wordle Statistics: Letter Frequency & Difficulty of Every Answer"
+    description={`Wordle statistics from all ${total} answers so far: the most common letters overall and by position, starting letters, the difficulty distribution and how often letters repeat.`}
+>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(statsSchema)} />
+
+    <div class="wrap" style="padding-top:2.25rem">
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Wordle Statistics" }]} />
+
+        <header class="fade-up">
+            <p class="kicker">Wordle statistics · {total.toLocaleString()} puzzles</p>
+            <h1 class="title">Every Wordle Answer, Counted</h1>
+            <p class="lede" style="max-width:64ch">
+                These figures are computed from the complete run of answers — puzzle
+                #{first.number} on {shortDate(first.date)} through puzzle #{last.number} on
+                {shortDate(last.date)} — taken from the game's own published data. They
+                update as new answers join the <a href="/past-answers">archive</a>.
+            </p>
+        </header>
+
+        <div class="stat-band">
+            <div class="stat">
+                <span class="stat__num">{total.toLocaleString()}</span>
+                <span class="stat__label">Answers analysed</span>
+            </div>
+            <div class="stat">
+                <span class="stat__num">{letterFreq[0].letter}</span>
+                <span class="stat__label">Most common letter ({letterFreq[0].pct.toFixed(1)}% of all letters)</span>
+            </div>
+            <div class="stat">
+                <span class="stat__num">{repeatPct.toFixed(0)}%</span>
+                <span class="stat__label">Answers with a repeated letter</span>
+            </div>
+            <div class="stat">
+                <span class="stat__num">{avgVowels.toFixed(2)}</span>
+                <span class="stat__label">Average vowels per answer</span>
+            </div>
+        </div>
+
+        <div class="reading">
+            <section class="section">
+                <h2 class="h2">Letter frequency across all answers</h2>
+                <p class="body-text">
+                    Counted over all {totalLetters.toLocaleString()} letters in the archive.
+                    This is the table behind every "best starting word" debate: E stands
+                    alone at the top, followed by A and R — which is why openers built from
+                    those letters reveal so much (see the
+                    <a href="/blog/best-wordle-starting-words"> starting words guide</a>).
+                </p>
+                <div class="freq-grid">
+                    {letterFreq.map((l) => (
+                        <div class="freq-row">
+                            <span class="freq-letter">{l.letter}</span>
+                            <span class="freq-bar"><span style={`width:${(l.pct / letterFreq[0].pct) * 100}%`}></span></span>
+                            <span class="freq-val">{l.pct.toFixed(1)}%</span>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <hr class="rule" />
+
+            <section class="section">
+                <h2 class="h2">First letters</h2>
+                <p class="body-text">
+                    S opens more answers than any other letter by a wide margin —
+                    {firstFreq[0].count} of {total.toLocaleString()} puzzles
+                    ({firstFreq[0].pct.toFixed(1)}%).
+                </p>
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead><tr><th>First letter</th><th>Answers</th><th>Share</th></tr></thead>
+                        <tbody>
+                            {firstFreq.map((f) => (
+                                <tr><td><strong>{f.letter}</strong></td><td>{f.count}</td><td>{f.pct.toFixed(1)}%</td></tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <hr class="rule" />
+
+            <section class="section">
+                <h2 class="h2">The most common letter in each position</h2>
+                <div class="pos-grid">
+                    {positions.map((p) => (
+                        <div class="pos-card">
+                            <span class="glance__label">Position {p.pos}</span>
+                            {p.top.map((t) => (
+                                <p class="pos-row"><strong>{t.letter}</strong><span>{t.pct.toFixed(1)}%</span></p>
+                            ))}
+                        </div>
+                    ))}
+                </div>
+                <p class="body-text" style="margin-top:1.2rem">
+                    Position matters in Wordle: a letter can be common overall yet rare in
+                    the slot you are testing. E, for instance, lives at the end of words
+                    far more often than at the start.
+                </p>
+            </section>
+
+            <hr class="rule" />
+
+            <section class="section">
+                <h2 class="h2">Difficulty distribution</h2>
+                <p class="body-text">
+                    Rated with this site's letter-pattern score (repeated letters, uncommon
+                    letters and vowel count — the same rating shown on
+                    <a href="/today-wordle-difficulty"> today's difficulty page</a>):
+                </p>
+                <div class="diff-bars">
+                    {diffRows.map((d) => (
+                        <div class="diff-bar-row">
+                            <span class="diff-bar-label">{d.label}</span>
+                            <span class="freq-bar"><span style={`width:${d.pct}%`}></span></span>
+                            <span class="freq-val">{d.count.toLocaleString()} · {d.pct.toFixed(1)}%</span>
+                        </div>
+                    ))}
+                </div>
+                <p class="body-text" style="margin-top:1.4rem">
+                    The five highest-rated answers so far:
+                </p>
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead><tr><th>Puzzle</th><th>Date</th><th>Answer</th><th>Rating</th></tr></thead>
+                        <tbody>
+                            {hardest.map((h) => (
+                                <tr>
+                                    <td>#{h.row.number}</td>
+                                    <td>{shortDate(h.row.date)}</td>
+                                    <td><Tiles word={h.row.solution} size="sm" /></td>
+                                    <td>{h.score}/10</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <hr class="rule" />
+
+            <section class="section">
+                <h2 class="h2">Repeated letters and vowels</h2>
+                <p class="body-text">
+                    {repeatCount} of the {total.toLocaleString()} answers —
+                    {repeatPct.toFixed(1)}% — contain a repeated letter, which is why
+                    "no doubles" thinking ends so many streaks. The average answer holds
+                    {avgVowels.toFixed(2)} vowels, and the most vowel-rich answer so far is
+                    puzzle #{maxVowelRow.number} ({shortDate(maxVowelRow.date)}) with
+                    {Math.max(...analyses.map((x) => x.vowels))} vowels.
+                </p>
+                <p class="body-text">
+                    Method: every figure on this page is computed directly from the
+                    archive of published answers, with no sampling and no estimates. The
+                    difficulty rating is this site's own measure and is labelled as such
+                    wherever it appears.
+                </p>
+            </section>
+        </div>
+    </div>
+</Layout>
+
+<style>
+    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
+    .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
+    .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
+    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
+    .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-stone); display: block; margin-bottom: 0.5rem; }
+    .stat-band {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+        margin-top: 2.2rem; border-top: 2px solid var(--color-ink); border-bottom: 1px solid var(--color-hairline);
+        padding: 1.4rem 0;
+    }
+    .stat { display: flex; flex-direction: column; gap: 0.25rem; }
+    .stat__num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; }
+    .stat__label { font-size: 0.86rem; color: var(--color-stone); line-height: 1.45; }
+    .freq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 2.5rem; }
+    .freq-row, .diff-bar-row { display: grid; grid-template-columns: 30px 1fr 86px; align-items: center; gap: 0.7rem; }
+    .freq-letter { font-weight: 700; font-family: var(--font-display); font-size: 1.05rem; }
+    .freq-bar { display: block; height: 8px; background: #fff; border: 1px solid var(--color-hairline); border-radius: 99px; overflow: hidden; }
+    .freq-bar > span { display: block; height: 100%; background: var(--color-pine); }
+    .freq-val { font-size: 0.88rem; color: #3d3d3f; font-variant-numeric: tabular-nums; }
+    .table-scroll { overflow-x: auto; }
+    .pos-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.85rem; }
+    .pos-card { background: #fff; border: 1px solid var(--color-hairline); border-radius: 8px; padding: 1rem; }
+    .pos-row { display: flex; justify-content: space-between; padding: 0.22rem 0; border-bottom: 1px solid var(--color-hairline); font-size: 0.94rem; }
+    .pos-row:last-child { border-bottom: none; }
+    .pos-row span { color: var(--color-stone); font-variant-numeric: tabular-nums; }
+    .diff-bars { display: flex; flex-direction: column; gap: 0.6rem; }
+    .diff-bar-label { font-weight: 600; }
+    @media (max-width: 860px) {
+        .stat-band { grid-template-columns: repeat(2, 1fr); }
+        .pos-grid { grid-template-columns: repeat(2, 1fr); }
+        .freq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) { .title { font-size: 2.05rem; } }
+</style>

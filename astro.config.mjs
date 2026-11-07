@@ -13,6 +13,11 @@ site:"https://wordlehinttoday.online",
 
 output:"server",
 
+redirects:{
+"/today-wordle-hint":"/",
+"/SolverTool":"/wordle-solver"
+},
+
 adapter:cloudflare({
 
 platformProxy:{

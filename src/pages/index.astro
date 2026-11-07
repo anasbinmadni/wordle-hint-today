@@ -1,579 +1,324 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Hero from "../components/Hero.astro";
-import HintCards from "../components/HintCards.astro";
-import AnswerReveal from "../components/AnswerReveal.astro";
+import ClueLadder from "../components/ClueLadder.astro";
+import DifficultyMeter from "../components/DifficultyMeter.astro";
 import FAQ from "../components/FAQ.astro";
-import { getCachedWordle } from "../lib/cache";
+import Tiles from "../components/Tiles.astro";
+import {
+    buildClues,
+    datedSlug,
+    displayDate,
+    getDaily,
+    getToday,
+    shiftApiDate,
+    shortDate,
+} from "../lib/daily";
 
 export const prerender = false;
 
-// STRICT EST TIMEZONE FIX
-const estTimeString = new Date().toLocaleString("en-US", { timeZone: "America/New_York" });
-const today = new Date(estTimeString);
+const today = await getToday();
+const yesterday = today ? await getDaily(shiftApiDate(today.apiDate, -1)) : null;
 
-const year = today.getFullYear();
-const month = String(today.getMonth() + 1).padStart(2, "0");
-const day = String(today.getDate()).padStart(2, "0");
+const ssrClues = today ? buildClues(today.analysis).filter((c) => c.delivery === "ssr") : [];
+const apiClues = today
+    ? buildClues(today.analysis)
+          .filter((c) => c.delivery === "api")
+          .map(({ n, label, hint, kind }) => ({ n, label, hint, kind }))
+    : [];
 
-const apiDate = `${year}-${month}-${day}`;
+const dateLabel = today ? displayDate(today.apiDate) : "";
+const num = today?.data.days_since_launch;
 
-const currentDate = today.toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric"
-});
-
-let answer = "SLATE";
-let puzzleNumber = 0;
-
-try {
-    const data = await getCachedWordle(apiDate);
-    if (data) {
-        answer = data.solution;
-        puzzleNumber = data.days_since_launch;
-    }
-} catch (error) {
-    console.error("Wordle Fetch Error:", error);
-}
-
-const word = answer.toLowerCase();
-
-const vowels = word
-    .split("")
-    .filter((letter) => ["a", "e", "i", "o", "u"].includes(letter)).length;
-
-const consonants = 5 - vowels;
-const startingLetter = answer.charAt(0);
-const endingLetter = answer.charAt(4);
-const hasRepeating = new Set(answer.split("")).size !== 5;
-
-// CALCULATE DIFFICULTY FOR WIDGET
-const lettersArr = word.split("");
-const rareLettersCount = lettersArr.filter((letter) => ["q", "z", "j", "x", "v", "k", "w"].includes(letter)).length;
-
-let difficultyScore = 4;
-if (hasRepeating) difficultyScore += 2;
-difficultyScore += rareLettersCount;
-if (vowels <= 1) difficultyScore += 1;
-if (vowels >= 3) difficultyScore -= 1;
-
-difficultyScore = Math.min(10, Math.max(1, difficultyScore));
-
-let difficultyName = "Medium";
-let difficultyColorClass = "diff-medium";
-
-if (difficultyScore >= 7) {
-    difficultyName = "Hard";
-    difficultyColorClass = "diff-hard";
-}
-if (difficultyScore <= 4) {
-    difficultyName = "Easy";
-    difficultyColorClass = "diff-easy";
-}
-
-// FAQ SCHEMA FOR RICH SNIPPETS
-const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "What is the Wordle answer today?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": `Today's Wordle answer for puzzle #${puzzleNumber} can be revealed safely using our interactive spoiler-free tool on the homepage.`
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "How does the Wordle Hint system work?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Our system provides progressive clues like vowel count, starting letters, and difficulty rating so you can solve the puzzle yourself without seeing the full answer right away."
-            }
-        },
-        {
-            "@type": "Question",
-            "name": "Is today's Wordle hard?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": `Based on our algorithm, today's puzzle is rated as ${difficultyName} difficulty (${difficultyScore}/10).`
-            }
-        }
-    ]
-};
+const faqItems = today
+    ? [
+          {
+              q: "What is today's Wordle hint?",
+              a: `Today's Wordle hint for puzzle #${num} (${dateLabel}): the answer starts with ${today.analysis.firstLetter}, contains ${today.analysis.vowels} vowel${today.analysis.vowels === 1 ? "" : "s"}, and is rated ${today.analysis.difficultyLabel} (${today.analysis.difficultyScore}/10). Work through the clue ladder above for more, one step at a time.`,
+          },
+          {
+              q: "What is the Wordle hint for today on Mashable, Forbes or Newsweek?",
+              a: "Those sites publish their own daily hint write-ups; the facts are the same for everyone — one five-letter answer per day. This page gives you the same help in progressive form: vowels and first letter first, the answer only when you ask for it, so a stray glance never spoils your game.",
+          },
+          {
+              q: "How can I get a Wordle hint without spoilers?",
+              a: "Use the clues in order and stop as soon as you have enough. The first two clues (difficulty, vowels, first letter) are gentle; later clues and the answer load only when you tap to reveal them — they are not printed on the page.",
+          },
+          {
+              q: "What time does the new Wordle puzzle come out?",
+              a: "A new Wordle puzzle appears at midnight in your local time zone. This page updates with the new puzzle's clues as soon as the day turns over in New York.",
+          },
+          {
+              q: "Where can I find previous Wordle answers?",
+              a: "Every past answer is in our archive, organised by month back to the game's first puzzle in June 2021. See Past Answers in the menu.",
+          },
+          {
+              q: "Is today's Wordle hard?",
+              a: `Puzzle #${num} is rated ${today.analysis.difficultyLabel} (${today.analysis.difficultyScore}/10) by our letter-pattern rating, which weighs repeated letters, uncommon letters and vowel count. The difficulty page breaks the rating down.`,
+          },
+      ]
+    : [];
 ---
 
 <Layout
-    title={`Wordle Hint Today ${currentDate} - Daily Clues & Answer`}
-    description="Get today's Wordle hint, progressive clues, answer reveal, and solving strategies. Use spoiler-free Wordle hints before checking the final answer."
+    title={today ? `Wordle Hint Today — ${shortDate(today.apiDate)} | Puzzle #${num} Clues` : "Wordle Hint Today — Daily Clues & Hints"}
+    description="Today's Wordle hint in six progressive clues: vowels, first letter, pattern and — only if you ask — the answer. Spoiler-free by design, updated daily."
 >
-    <!-- Inject FAQ Schema -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-
-    <main class="homepage fade-in-up">
-        <Hero date={currentDate} puzzleNumber={puzzleNumber} />
-
-        <!-- NEW DIFFICULTY WIDGET -->
-        <div class="difficulty-widget-wrapper">
-            <div class={`difficulty-widget ${difficultyColorClass}`}>
-                <div class="widget-content">
-                    <span class="widget-label">Today's Difficulty</span>
-                    <strong class="widget-value">{difficultyName} ({difficultyScore}/10)</strong>
-                </div>
-                <a href="/today-wordle-difficulty" class="widget-btn">View Detailed Analysis →</a>
-            </div>
-        </div>
-
-        <div class="interactive-section">
-            <HintCards
-                vowels={vowels}
-                consonants={consonants}
-                startingLetter={startingLetter}
-                endingLetter={endingLetter}
-                hasRepeating={hasRepeating}
-            />
-        </div>
-
-        <!-- NEW COMBINED PREVIEW & REVEAL COMPONENT -->
-        <AnswerReveal answer={answer} puzzleNumber={puzzleNumber} />
-
-        <section class="seo-content">
-            <div class="seo-header">
-                <h2>What is Wordle Hint Today?</h2>
-                <p class="lead-text">
-                    Wordle Hint Today helps players solve the daily Wordle puzzle without immediately revealing the solution.
-                    Our progressive clues provide helpful information including vowel count, starting letters, ending letters, and word patterns.
-                </p>
-            </div>
-
-            <!-- SEO ADDITION: COMPETITOR COMPARISON TABLE -->
-            <div class="competitor-table-box">
-                <h2>Wordle Hint Today vs Mashable, Forbes & NYT</h2>
-                <p>Many players search for hints on massive news sites, but a dedicated tool offers a much better experience. Here is how we compare:</p>
-                <div class="comp-table-wrapper">
-                    <table class="comp-table">
-                        <thead>
-                            <tr>
-                                <th>Feature</th>
-                                <th>Wordle Hint Today</th>
-                                <th>Mashable / Forbes / NYT</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Spoiler-Free</strong></td>
-                                <td>
-                                    <span class="check-box">
-                                        <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-                                        Interactive Hide/Reveal
-                                    </span>
-                                </td>
-                                <td>
-                                    <span class="cross-box">
-                                        <svg class="cross-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-                                        Answer is often visible in text
-                                    </span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td><strong>First Letter Clue</strong></td>
-                                <td>
-                                    <span class="check-box">
-                                        <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-                                        Yes
-                                    </span>
-                                </td>
-                                <td>
-                                    <span class="check-box">
-                                        <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-                                        Yes
-                                    </span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td><strong>Difficulty Rating</strong></td>
-                                <td>
-                                    <span class="check-box">
-                                        <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-                                        Custom Algorithm
-                                    </span>
-                                </td>
-                                <td>
-                                    <span class="cross-box">
-                                        <svg class="cross-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-                                        Rare
-                                    </span>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td><strong>Past Archives</strong></td>
-                                <td>
-                                    <span class="check-box">
-                                        <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-                                        2000+ Puzzles Database
-                                    </span>
-                                </td>
-                                <td>
-                                    <span class="cross-box">
-                                        <svg class="cross-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-                                        Limited to recent articles
-                                    </span>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <h2>How Does Our Wordle Hint System Work?</h2>
-            <div class="steps-container">
-                <div class="step-card">
-                    <div class="step-icon">1</div>
-                    <h3>Start With Small Clues</h3>
-                    <p>Check simple hints like vowels and first letters to jumpstart your brain.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-icon">2</div>
-                    <h3>Analyze The Pattern</h3>
-                    <p>Use letter positions and word structure to narrow your possibilities.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-icon">3</div>
-                    <h3>Reveal When Needed</h3>
-                    <p>See the exact answer only if you are out of guesses or truly stuck.</p>
-                </div>
-            </div>
-
-            <h2>Why Use Wordle Hint Today?</h2>
-            <div class="features-container">
-                <div class="feature-card">
-                    <div class="feature-icon green">📅</div>
-                    <h3>Daily Updated</h3>
-                    <p>Fresh, accurate hints prepared instantly for every new Wordle puzzle.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon yellow">🛡️</div>
-                    <h3>Spoiler Free</h3>
-                    <p>Control your own experience with safe, progressive, and hidden clues.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon dark">📚</div>
-                    <h3>Wordle History</h3>
-                    <p>Explore previous answers and deep puzzle information in our archive.</p>
-                </div>
-            </div>
-
-            <div class="strategy-box">
-                <h2>Wordle Strategy Tips</h2>
-                <ul class="strategy-list">
-                    <li><strong>Start Strong:</strong> Use opening words with common vowels (e.g., AUDIO, SLATE).</li>
-                    <li><strong>Watch For Doubles:</strong> Pay attention to repeated letters, they catch many off-guard.</li>
-                    <li><strong>Process of Elimination:</strong> Avoid guessing gray letters that are already eliminated.</li>
-                    <li><strong>Study The Past:</strong> Practice with previous Wordle puzzles to learn common patterns.</li>
-                </ul>
-            </div>
-
-            <section class="links-section">
-                <h2>Explore More Wordle Tools</h2>
-                <div class="links-grid">
-                    <!-- SEO ADDITION: DIFFICULTY PAGE LINK -->
-                    <a href="/today-wordle-difficulty" class="tool-link">
-                        <span class="tool-title">Today's Difficulty Score</span>
-                        <span class="tool-arrow">→</span>
-                    </a>
-                    <a href="/wordle-solver" class="tool-link">
-                        <span class="tool-title">Wordle Solver</span>
-                        <span class="tool-arrow">→</span>
-                    </a>
-                    <a href="/past-answers" class="tool-link">
-                        <span class="tool-title">Past Answers Archive</span>
-                        <span class="tool-arrow">→</span>
-                    </a>
-                    <a href="/blog/best-wordle-starting-words" class="tool-link">
-                        <span class="tool-title">Best Starting Words</span>
-                        <span class="tool-arrow">→</span>
-                    </a>
-                    <a href="/blog/wordle-tips-and-tricks" class="tool-link">
-                        <span class="tool-title">Pro Tips & Tricks</span>
-                        <span class="tool-arrow">→</span>
-                    </a>
-                </div>
-            </section>
+    <div class="wrap">
+        <!-- Masthead story head -->
+        <section class="head fade-up">
+            <p class="kicker">The daily Wordle hint · {dateLabel}</p>
+            <h1 class="head__title">Wordle Hint Today</h1>
+            <p class="lede head__lede">
+                Six clues for today's puzzle, in the order you would want them.
+                Start at the top, stop the moment you have enough — the answer
+                stays hidden until the last step, and only if you ask.
+            </p>
         </section>
 
-        <FAQ />
-    </main>
+        {today ? (
+            <>
+                <!-- At a glance: spoiler-safe direct answers -->
+                <section class="glance card" aria-label="Today's Wordle at a glance">
+                    <div class="glance__item">
+                        <span class="glance__label">Puzzle</span>
+                        <strong>#{num}</strong>
+                    </div>
+                    <div class="glance__item">
+                        <span class="glance__label">Date</span>
+                        <strong>{shortDate(today.apiDate)}</strong>
+                    </div>
+                    <div class="glance__item">
+                        <span class="glance__label">Starts with</span>
+                        <Tiles tiles={[{ letter: today.analysis.firstLetter, state: "green" }]} size="sm" label={`Today's answer starts with ${today.analysis.firstLetter}`} />
+                    </div>
+                    <div class="glance__item">
+                        <span class="glance__label">Vowels</span>
+                        <strong>{today.analysis.vowels} of 5 letters</strong>
+                    </div>
+                    <div class="glance__item glance__item--meter">
+                        <span class="glance__label">Difficulty</span>
+                        <DifficultyMeter score={today.analysis.difficultyScore} label={today.analysis.difficultyLabel} />
+                    </div>
+                </section>
+
+                <!-- The tool, above the fold -->
+                <section aria-label="Today's clue ladder" style="margin-top:1.5rem">
+                    <ClueLadder ssrClues={ssrClues} apiClues={apiClues} apiUrl="/api/today" />
+                    <p class="ladder-links">
+                        Want clues only, never the answer? Use the <a href="/today-wordle-clue">clue-only page</a>.
+                        Already out of guesses? Go straight to <a href="/today-wordle-answer">today's Wordle answer</a>.
+                    </p>
+                </section>
+
+                <div class="cols">
+                    <div class="cols__main">
+                        <section class="section" style="padding-top:2.5rem">
+                            <h2 class="h2">How the clue ladder works</h2>
+                            <p class="body-text">
+                                Every day there is one answer, and most of us need less help than a full
+                                reveal. The ladder gives out information in the order that preserves the
+                                game: how hard the puzzle is and how many vowels it holds, then the first
+                                letter, the last letter, the pattern of the word, and finally — behind a
+                                second confirmation — the answer itself. Nothing past clue two is printed
+                                on this page; later clues load only when you tap for them.
+                            </p>
+                            <p class="body-text">
+                                If you are mid-game with letters already on the board, the
+                                <a href="/wordle-solver"> Wordle solver</a> is the better tool: enter your
+                                green, yellow and grey letters and it lists every word that still fits.
+                            </p>
+                        </section>
+
+                        <hr class="rule" />
+
+                        <section class="section">
+                            <h2 class="h2">Wordle Hint Today vs Mashable, Forbes &amp; Newsweek</h2>
+                            <p class="body-text">
+                                Many players search for the Mashable Wordle hint today, the Forbes hint
+                                or the Newsweek hint. Those are fine write-ups, but they put the whole
+                                day's help — often including the answer — on one long page, where a
+                                careless scroll can end your streak. This page is built differently:
+                            </p>
+                            <div class="table-scroll">
+                                <table class="data-table compare">
+                                    <thead>
+                                        <tr><th>Feature</th><th>Wordle Hint Today</th><th>Mashable / Forbes / NYT</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Clue format</strong></td>
+                                            <td>Six progressive clues, revealed one at a time</td>
+                                            <td>One long article, everything on a single page</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Spoiler control</strong></td>
+                                            <td>The answer is not in the page until you confirm you want it</td>
+                                            <td>The answer is usually printed in the article text</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>First letter &amp; vowels</strong></td>
+                                            <td>Yes — the first two clues</td>
+                                            <td>Yes, inside the article</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Difficulty rating</strong></td>
+                                            <td>Yes — a 1–10 letter-pattern rating, every day</td>
+                                            <td>Rarely</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Past answers</strong></td>
+                                            <td>Full archive back to June 2021</td>
+                                            <td>Limited to recent articles</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <hr class="rule" />
+
+                        <section class="section">
+                            <h2 class="h2">Questions players ask today</h2>
+                            <div class="qa">
+                                <h3>What is today's Wordle hint?</h3>
+                                <p>
+                                    For puzzle #{num} ({dateLabel}): the answer starts with
+                                    {today.analysis.firstLetter}, contains {today.analysis.vowels}
+                                    vowel{today.analysis.vowels === 1 ? "" : "s"}, and is rated
+                                    {today.analysis.difficultyLabel} ({today.analysis.difficultyScore}/10).
+                                    The ladder at the top of this page walks you from there to the full answer.
+                                </p>
+                            </div>
+                            <div class="qa">
+                                <h3>What is today's Wordle answer?</h3>
+                                <p>
+                                    If you have used your guesses and want the solution, it is on our
+                                    <a href="/today-wordle-answer"> today's Wordle answer</a> page — stated
+                                    plainly, with the puzzle number and date, so there is no ambiguity about
+                                    which day it belongs to.
+                                </p>
+                            </div>
+                            <div class="qa">
+                                <h3>What was yesterday's Wordle answer?</h3>
+                                <p>
+                                    {yesterday ? (
+                                        <>Yesterday's answer ({shortDate(yesterday.apiDate)}, puzzle #{yesterday.data.days_since_launch}) was <strong>{yesterday.analysis.word}</strong>. Its full clue page is in the <a href={datedSlug(yesterday.data.days_since_launch, yesterday.apiDate)}>archive</a>.</>
+                                    ) : (
+                                        <>Yesterday's answer is listed in the <a href="/past-answers">past answers archive</a>.</>
+                                    )}
+                                </p>
+                            </div>
+                        </section>
+
+                        <hr class="rule" />
+
+                        <FAQ items={faqItems} />
+                    </div>
+
+                    <aside class="cols__rail">
+                        {yesterday && (
+                            <section class="rail-block">
+                                <h2 class="rail-h">Yesterday's answer</h2>
+                                <p class="rail-date">{shortDate(yesterday.apiDate)} · #{yesterday.data.days_since_launch}</p>
+                                <Tiles word={yesterday.analysis.word} size="sm" />
+                                <p class="rail-link"><a href={datedSlug(yesterday.data.days_since_launch, yesterday.apiDate)}>See yesterday's clues</a></p>
+                            </section>
+                        )}
+                        <section class="rail-block">
+                            <h2 class="rail-h">Popular guides</h2>
+                            <ul class="rail-list">
+                                <li><a href="/blog/best-wordle-starting-words">Best Wordle starting words</a></li>
+                                <li><a href="/blog/wordle-strategy-guide">The Wordle strategy guide</a></li>
+                                <li><a href="/blog/how-to-play-wordle">How to play Wordle</a></li>
+                                <li><a href="/blog/wordle-tips-and-tricks">Wordle tips and tricks</a></li>
+                                <li><a href="/wordle-stats">Wordle answers in numbers</a></li>
+                            </ul>
+                        </section>
+                        <section class="rail-block">
+                            <h2 class="rail-h">From the archive</h2>
+                            <ul class="rail-list">
+                                <li><a href="/past-answers">Past answers by month</a></li>
+                                <li><a href="/wordle-archive">The last 30 days</a></li>
+                                <li><a href="/today-wordle-difficulty">Today's difficulty, explained</a></li>
+                                <li><a href="/connections-hint">Today's Connections hint</a></li>
+                            </ul>
+                        </section>
+                    </aside>
+                </div>
+            </>
+        ) : (
+            <section class="card" style="padding:2rem;margin:2rem 0">
+                <h2 class="h2">Today's puzzle is on its way</h2>
+                <p class="body-text">
+                    The new day's clues are not available just yet. In the meantime, browse the
+                    <a href="/past-answers"> past answers archive</a> or try the
+                    <a href="/wordle-solver"> Wordle solver</a>.
+                </p>
+            </section>
+        )}
+    </div>
 </Layout>
 
 <style>
-    @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
+    .head { padding-top: 2.75rem; }
+    .head__title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
+    .head__lede { max-width: 62ch; }
 
-    .fade-in-up {
-        animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .homepage {
-        max-width: 900px;
-        margin: auto;
-        padding: 0 1rem;
-        font-family: 'Open Sans', sans-serif;
-    }
-
-    /* Difficulty Widget Styles */
-    .difficulty-widget-wrapper {
-        margin: -1rem auto 2rem;
-        max-width: 600px;
-    }
-    .difficulty-widget {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1.2rem 1.5rem;
-        border-radius: 16px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        border: 2px solid transparent;
-        transition: transform 0.2s ease;
-    }
-    .difficulty-widget:hover {
-        transform: translateY(-2px);
-    }
-    .widget-content {
-        display: flex;
-        flex-direction: column;
-    }
-    .widget-label {
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-weight: 700;
-        opacity: 0.8;
-    }
-    .widget-value {
-        font-size: 1.4rem;
-        font-family: 'Georgia', serif;
-    }
-    .widget-btn {
-        background: rgba(0,0,0,0.1);
-        color: inherit;
-        padding: 0.6rem 1.2rem;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: 700;
-        font-size: 0.95rem;
-        transition: background 0.2s;
-    }
-    .widget-btn:hover {
-        background: rgba(0,0,0,0.2);
-    }
-
-    .diff-easy { background: #e8f5e9; color: #2e7d32; border-color: #c8e6c9; }
-    .diff-medium { background: #fff8e1; color: #b28704; border-color: #ffecb3; }
-    .diff-hard { background: #ffebee; color: #c62828; border-color: #ffcdd2; }
-
-
-    .interactive-section {
-        margin: 2rem 0;
-    }
-
-    /* SEO Content Styling */
-    .seo-content {
-        margin-top: 5rem;
-    }
-
-    .seo-content h2 {
-        font-family: 'Georgia', serif;
-        font-size: 2.2rem;
-        font-weight: 900;
-        margin: 4rem 0 1.5rem;
-        color: #1a1a1b;
-        position: relative;
-    }
-
-    .lead-text {
-        font-size: 1.15rem;
-        line-height: 1.8;
-        color: #444;
-        background: #fbfbfc;
-        padding: 1.5rem;
-        border-left: 4px solid #6aaa64;
-        border-radius: 0 12px 12px 0;
-    }
-
-    .seo-content p {
-        font-size: 1.1rem;
-        line-height: 1.8;
-        color: #444;
-        margin-bottom: 1.5rem;
-    }
-
-    /* Competitor Table Styles (SEO Goldmine) */
-    .competitor-table-box { background: white; border: 1px solid #eaeced; border-radius: 20px; padding: 2.5rem; margin: 3rem 0; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
-    .competitor-table-box h2 { margin-top: 0; font-size: 1.8rem; }
-    .comp-table-wrapper { overflow-x: auto; margin-top: 1.5rem; }
-    .comp-table { width: 100%; border-collapse: collapse; text-align: left; }
-    .comp-table th { background: #fbfbfc; padding: 1rem; font-weight: 900; color: #1a1a1b; border-bottom: 2px solid #e3e6e8; }
-    .comp-table td { padding: 1rem; border-bottom: 1px solid #eaeced; color: #555; font-size: 0.95rem; }
-    .comp-table tr:last-child td { border-bottom: none; }
-    .comp-table strong { color: #1a1a1b; }
-    
-    .check-box { display: inline-flex; align-items: center; gap: 0.4rem; color: #388e3c; font-weight: 700; }
-    .cross-box { display: inline-flex; align-items: center; gap: 0.4rem; color: #d32f2f; font-weight: 700; }
-    .check-icon { width: 18px; height: 18px; color: #6aaa64; }
-    .cross-icon { width: 18px; height: 18px; color: #d9534f; }
-
-    /* Step Cards */
-    .steps-container, .features-container {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
+    .glance {
         margin-top: 2rem;
-    }
-
-    .step-card, .feature-card {
-        background: #ffffff;
-        border: 1px solid #eaeced;
-        border-radius: 20px;
-        padding: 2rem 1.5rem;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-    }
-
-    .step-card:hover, .feature-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 12px 24px rgba(0,0,0,0.08);
-        border-color: #d3d6da;
-    }
-
-    .step-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 45px;
-        height: 45px;
-        background: #1a1a1b;
-        color: #ffffff;
-        font-size: 1.2rem;
-        font-weight: 900;
-        border-radius: 12px;
-        margin-bottom: 1.5rem;
-    }
-
-    .feature-icon {
-        font-size: 2rem;
-        margin-bottom: 1rem;
-    }
-
-    .step-card h3, .feature-card h3 {
-        font-family: 'Georgia', serif;
-        font-size: 1.3rem;
-        font-weight: 900;
-        color: #1a1a1b;
-        margin-bottom: 0.8rem;
-    }
-
-    .step-card p, .feature-card p {
-        color: #666;
-        line-height: 1.6;
-        font-size: 0.95rem;
-        margin: 0;
-    }
-
-    /* Strategy Box */
-    .strategy-box {
-        background: #fdfbf7;
-        border: 1px solid #e8e2d5;
-        border-radius: 24px;
-        padding: 3rem;
-        margin: 4rem 0;
-    }
-
-    .strategy-box h2 {
-        margin-top: 0;
-    }
-
-    .strategy-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    .strategy-list li {
-        position: relative;
-        padding-left: 2rem;
-        margin-bottom: 1.2rem;
-        font-size: 1.05rem;
-        line-height: 1.6;
-        color: #333;
-    }
-
-    .strategy-list li::before {
-        content: "✓";
-        position: absolute;
-        left: 0;
-        color: #6aaa64;
-        font-weight: 900;
-        font-size: 1.2rem;
-    }
-
-    /* Links Grid */
-    .links-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(5, 1fr);
         gap: 1rem;
-        margin-top: 2rem;
+        padding: 1.2rem 1.4rem;
+        align-items: start;
+    }
+    .glance__item { display: flex; flex-direction: column; gap: 0.35rem; }
+    .glance__item strong { font-size: 1.05rem; }
+    .glance__label {
+        font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em;
+        text-transform: uppercase; color: var(--color-stone);
     }
 
-    .tool-link {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1.5rem 2rem;
-        background: #1a1a1b;
-        color: #ffffff;
-        text-decoration: none;
-        border-radius: 16px;
-        font-weight: 800;
-        font-size: 1.1rem;
-        transition: all 0.25s ease;
+    .ladder-links { margin-top: 1rem; font-size: 0.98rem; color: #3d3d3f; }
+    .ladder-links a { text-decoration: underline; text-underline-offset: 3px; }
+
+    .cols {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-top: 1rem;
     }
-
-    .tool-link:hover {
-        background: #6aaa64;
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(106, 170, 100, 0.3);
+    @media (min-width: 1024px) {
+        .cols { grid-template-columns: minmax(0, 1fr) 300px; gap: 3.5rem; }
     }
-
-    .tool-arrow {
-        font-size: 1.4rem;
-        transition: transform 0.2s ease;
+    .cols__rail { padding-top: 2.5rem; }
+    .rail-block {
+        border-top: 2px solid var(--color-ink);
+        padding: 1.1rem 0 1.6rem;
     }
+    .rail-h { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .rail-date { font-size: 0.88rem; color: var(--color-stone); margin-bottom: 0.6rem; }
+    .rail-link { margin-top: 0.6rem; font-size: 0.92rem; }
+    .rail-list { list-style: none; }
+    .rail-list li { padding: 0.42rem 0; border-bottom: 1px solid var(--color-hairline); }
+    .rail-list a { color: var(--color-ink); text-decoration: none; }
+    .rail-list a:hover { color: var(--color-pine); text-decoration: underline; text-underline-offset: 3px; }
 
-    .tool-link:hover .tool-arrow {
-        transform: translateX(5px);
-    }
+    .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
+    .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; max-width: 68ch; }
+    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
 
-    @media (max-width: 768px) {
-        .steps-container, .features-container, .links-grid {
-            grid-template-columns: 1fr;
-        }
+    .table-scroll { overflow-x: auto; }
+    .compare td:first-child { white-space: nowrap; }
 
-        .seo-content h2 {
-            font-size: 1.8rem;
-        }
+    .qa { margin-bottom: 1.6rem; }
+    .qa h3 { font-size: 1.22rem; font-weight: 600; margin-bottom: 0.45rem; }
+    .qa p { line-height: 1.7; color: #2b2b2d; max-width: 68ch; }
+    .qa a { text-decoration: underline; text-underline-offset: 3px; }
 
-        .strategy-box, .competitor-table-box {
-            padding: 2rem 1.5rem;
-        }
-
-        .difficulty-widget {
-            flex-direction: column;
-            gap: 1rem;
-            text-align: center;
-        }
+    @media (max-width: 760px) {
+        .head__title { font-size: 2.05rem; }
+        .glance { grid-template-columns: repeat(2, 1fr); }
+        .glance__item--meter { grid-column: 1 / -1; }
     }
 </style>

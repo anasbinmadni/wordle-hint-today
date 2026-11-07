@@ -1,0 +1,97 @@
+---
+import Article from "../../layouts/Article.astro";
+
+export const prerender = false;
+---
+
+<Article
+    title="Wordle Strategy Guide: How to Solve More Puzzles in Fewer Guesses"
+    headline="The Wordle Strategy Guide"
+    description="A complete Wordle strategy guide: the opener system, how to eliminate letters in the right order, the two-guess coverage play, pattern thinking and endgame decisions."
+    standfirst="Most Wordle losses are not vocabulary failures. They are sequencing failures — the right letters tested in the wrong order. This guide is about order: what to learn first, what to postpone, and how to close."
+    slug="/blog/wordle-strategy-guide"
+    published="2026-11-07"
+    modified="2026-11-07"
+    displayDate="November 2026"
+    toc={[
+        { id: "principle", label: "The one principle" },
+        { id: "opener", label: "Stage 1: the opener system" },
+        { id: "coverage", label: "Stage 2: the coverage guess" },
+        { id: "elimination", label: "Stage 3: elimination order" },
+        { id: "patterns", label: "Stage 4: pattern thinking" },
+        { id: "endgame", label: "Stage 5: the endgame" },
+    ]}
+    faqHeading="Wordle Strategy Questions"
+    faqItems={[
+        { q: "What is the best Wordle strategy?", a: "Open with a high-coverage word, spend your second guess testing new common letters rather than chasing the answer, eliminate in order of letter frequency, and only commit to an answer-shaped guess when the board leaves a handful of candidates." },
+        { q: "Should I ever guess a word that cannot be the answer?", a: "Yes, early. A coverage guess on turn two that tests five fresh letters often saves more games than it costs. Late in the game, no: every guess should be a live candidate." },
+        { q: "How do good players handle the trap words?", a: "When several candidates differ by one letter (like _IGHT words), they either guess a word that tests the differing letters at once or pick the most common candidate first and accept the small risk." },
+    ]}
+    related={[
+        { href: "/blog/best-wordle-starting-words", label: "Best Wordle Starting Words", blurb: "The openers, ranked by letter coverage." },
+        { href: "/blog/wordle-tips-and-tricks", label: "Wordle Tips and Tricks", blurb: "The habits version — shorter and lighter." },
+        { href: "/wordle-stats", label: "Wordle Statistics", blurb: "Letter frequency across every answer to date." },
+    ]}
+>
+    <h2 id="principle">The One Principle: Information Before Answers</h2>
+    <p>
+        A Wordle board is an information problem wearing a word game's clothes. You have six
+        guesses; the answer is one word among a list of a few thousand. A guess that could be
+        the answer but teaches you little is usually worth less than a guess that cannot be
+        the answer but tests five fresh, common letters. Everything below follows from that.
+    </p>
+
+    <h2 id="opener">Stage 1: The Opener System</h2>
+    <p>
+        Fix one opener and use it every day. It should carry two or three vowels, five
+        distinct letters, and draw from the common set — E, A, R, O, T, L, I, S, N, C. CRANE,
+        SLATE and TRACE are the usual choices; the
+        <a href="/blog/best-wordle-starting-words"> starting words guide</a> compares them.
+        A fixed opener turns guess one into a measuring instrument: you learn to read its
+        twenty or so feedback patterns at a glance.
+    </p>
+
+    <h2 id="coverage">Stage 2: The Coverage Guess</h2>
+    <p>
+        Unless the opener nearly solves it, spend guess two on coverage, not on the answer.
+        Choose a word that respects the greens and yellows but otherwise introduces five new
+        common letters — especially any of A, E, I, O, U not yet tested. Two coverage guesses
+        test up to ten letters and identify most of the answer's skeleton. It feels slow. It
+        is how four-guess solves are manufactured.
+    </p>
+
+    <h2 id="elimination">Stage 3: Elimination Order</h2>
+    <p>
+        When you must test letters, test them in frequency order. Across all past answers
+        (see the <a href="/wordle-stats">statistics page</a>), E, A, R, O and T do the most
+        work; Q, Z, J and X can almost always wait — if one of them is in the word, the rest
+        of the board will usually corner it without being asked. Within a guess, prefer
+        letters you have not tested over repositioning a yellow you already understand.
+    </p>
+
+    <h2 id="patterns">Stage 4: Pattern Thinking</h2>
+    <p>
+        From guess three, stop thinking in letters and start thinking in shapes. English
+        five-letter words cluster around patterns: consonant blends (ST, TR, CH, SH, PL),
+        vowel pairs in the middle, and endings like -ER, -ED, -LY and -EST. If your board
+        shows _A_E_ with S and T untested, the realistic candidates are a short list — say
+        them all before you type one. And keep one eye on the repeat-letter possibility: when
+        no clean candidate fits, the answer is often a word with a doubled letter.
+    </p>
+
+    <h2 id="endgame">Stage 5: The Endgame</h2>
+    <p>
+        The classic trap: the board narrows to FIGHT, LIGHT, MIGHT, RIGHT, SIGHT, TIGHT — more
+        candidates than guesses. Three ways out, in order of preference. First, if you still
+        have guesses to spare, play a word that tests several of the differing letters at
+        once (a word containing F, L, M and R, say) instead of gambling on one candidate.
+        Second, guess the most common candidate: answers skew toward everyday words. Third,
+        accept the coin flip — streaks end; the system above is what makes them long in the
+        first place.
+    </p>
+    <p>
+        Finally, review your losses. Scroll the <a href="/past-answers">archive</a> once in a
+        while and ask of each answer: at which guess would my system have found this? That
+        question, asked honestly, is the whole training programme.
+    </p>
+</Article>

@@ -1,210 +1,174 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import SEO from "../components/SEO.astro";
-import WordleTiles from "../components/WordleTiles.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import DifficultyMeter from "../components/DifficultyMeter.astro";
 import FAQ from "../components/FAQ.astro";
-import { getCachedWordle } from "../lib/cache";
+import Tiles from "../components/Tiles.astro";
+import {
+    datedSlug,
+    displayDate,
+    getDaily,
+    getToday,
+    shiftApiDate,
+    shortDate,
+} from "../lib/daily";
 
 export const prerender = false;
 
-// STRICT EST TIMEZONE FIX FOR WORDLE NYT API
-const estTimeString = new Date().toLocaleString("en-US", { timeZone: "America/New_York" });
-const today = new Date(estTimeString);
+const today = await getToday();
+const yesterday = today ? await getDaily(shiftApiDate(today.apiDate, -1)) : null;
+const num = today?.data.days_since_launch;
+const dateLabel = today ? displayDate(today.apiDate) : "";
 
-const year = today.getFullYear();
-const month = String(today.getMonth() + 1).padStart(2, "0");
-const day = String(today.getDate()).padStart(2, "0");
-const apiDate = `${year}-${month}-${day}`;
+const webPageSchema = today
+    ? {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: `Today's Wordle Answer — ${shortDate(today.apiDate)}`,
+          url: "https://wordlehinttoday.online/today-wordle-answer",
+          description: `The Wordle answer for ${shortDate(today.apiDate)} (puzzle #${num}) is ${today.analysis.word}.`,
+          speakableSpecification: {
+              "@type": "SpeakableSpecification",
+              cssSelector: [".direct-answer"],
+          },
+      }
+    : null;
 
-let answer = "SLATE";
-let puzzleNumber = 0;
-
-try {
-    const data = await getCachedWordle(apiDate);
-
-    if (data) {
-        answer = data.solution;
-        puzzleNumber = data.days_since_launch;
-    }
-} catch (error) {
-    console.error(error);
-}
-
-const displayDate = today.toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric"
-});
+const faqItems = today
+    ? [
+          {
+              q: `What is today's Wordle answer?`,
+              a: `Today's Wordle answer for ${dateLabel} (puzzle #${num}) is ${today.analysis.word}.`,
+          },
+          {
+              q: "What was yesterday's Wordle answer?",
+              a: yesterday
+                  ? `Yesterday's answer (${shortDate(yesterday.apiDate)}, puzzle #${yesterday.data.days_since_launch}) was ${yesterday.analysis.word}.`
+                  : "Yesterday's answer is in the past answers archive, organised by month.",
+          },
+          {
+              q: "How is today's answer rated for difficulty?",
+              a: `Puzzle #${num} is rated ${today.analysis.difficultyLabel} (${today.analysis.difficultyScore}/10). The rating counts repeated letters, uncommon letters and how many vowels the word holds.`,
+          },
+          {
+              q: "I only want a hint, not the answer. Where should I go?",
+              a: "Use the clue ladder on the homepage, or the clue-only page, which shows every clue for today's puzzle and never prints the answer.",
+          },
+      ]
+    : [];
 ---
 
 <Layout
-    title={`Wordle Answer Today - ${displayDate} Solution`}
-    description="Find today's Wordle answer with the latest solution, puzzle number, and helpful information about today's daily word puzzle."
+    title={today ? `Today's Wordle Answer — ${shortDate(today.apiDate)} | Puzzle #${num} Solution` : "Today's Wordle Answer"}
+    description="Today's Wordle answer, stated plainly: the solution for today's puzzle, with its puzzle number, date, difficulty rating and yesterday's answer."
 >
-    <SEO
-        title="Wordle Answer Today"
-        description="Get today's Wordle answer, solution, puzzle number, and daily Wordle information."
-        canonical="/today-wordle-answer"
-    />
+    {webPageSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />}
 
-    <main class="page">
-        <section class="hero">
-            <h1>Wordle Answer Today</h1>
-            <p>Need today's Wordle solution? Find the answer for puzzle #{puzzleNumber} below.</p>
-            <div class="date">{displayDate}</div>
-        </section>
+    <div class="wrap" style="padding-top:2.25rem">
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Today's Wordle Answer" }]} />
 
-        <section class="answer-card">
-            <h2>Today's Wordle Answer</h2>
-            <p class="warning">Spoiler alert: The answer is revealed below.</p>
-            
-            <WordleTiles word={answer} />
-            
-            <div class="answer-text">
-                The solution is:
-                <strong>{answer}</strong>
-            </div>
-        </section>
+        {today ? (
+            <>
+                <header class="fade-up">
+                    <p class="kicker">The answer page · {dateLabel}</p>
+                    <h1 class="title">Today's Wordle Answer</h1>
+                    <p class="lede" style="max-width:62ch">
+                        No ladder, no teasing. If you are out of guesses — or simply
+                        checking — here is todays Wordle answer, stated plainly.
+                    </p>
+                </header>
 
-        <section class="content-card">
-            <h2>About Today's Wordle Solution</h2>
-            <p>
-                Every day, Wordle introduces a new five-letter word challenge. Our page provides the daily solution along with useful puzzle information.
-            </p>
-            <p>
-                If you prefer solving independently, visit our Wordle hints page before revealing the answer.
-            </p>
-            <a href="/today-wordle-hint">Get Today's Hints →</a>
-        </section>
+                <section class="answer-card card" aria-label="Today's answer">
+                    <p class="kicker" style="color:var(--color-gold)">Puzzle #{num} · {shortDate(today.apiDate)}</p>
+                    <p class="direct-answer">
+                        The Wordle answer for {shortDate(today.apiDate)} is
+                        <strong>{today.analysis.word}</strong>.
+                    </p>
+                    <Tiles word={today.analysis.word} size="lg" />
+                    <div class="answer-meta">
+                        <div>
+                            <span class="glance__label">Difficulty</span>
+                            <DifficultyMeter score={today.analysis.difficultyScore} label={today.analysis.difficultyLabel} />
+                        </div>
+                        <div>
+                            <span class="glance__label">Letters</span>
+                            <p>{today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"} · {today.analysis.hasRepeating ? `repeats ${today.analysis.repeatedLetters.join(", ")}` : "no repeated letters"}</p>
+                        </div>
+                        <div>
+                            <span class="glance__label">Starts / ends</span>
+                            <p>{today.analysis.firstLetter} … {today.analysis.lastLetter}</p>
+                        </div>
+                    </div>
+                </section>
 
-        <section class="content-card">
-            <h2>How To Use The Wordle Answer</h2>
-            <ul>
-                <li>Compare your guesses with the final solution.</li>
-                <li>Learn new five-letter words.</li>
-                <li>Understand patterns that can improve future games.</li>
-            </ul>
-        </section>
+                <div class="reading">
+                    <section class="section" style="padding-top:2.5rem">
+                        <h2 class="h2">About today's solution</h2>
+                        <p class="body-text">
+                            Puzzle #{num} was published on {dateLabel}. Its answer,
+                            {today.analysis.word}, uses {today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}
+                            and {today.analysis.consonants} consonants.
+                            {today.analysis.hasRepeating
+                                ? ` It repeats the letter ${today.analysis.repeatedLetters.join(", ")}, which is where many players lose a guess — most of us test five different letters at a time.`
+                                : " All five letters are different, so a varied opening guess covers a lot of ground against it."}
+                            {today.analysis.rareLetters.length
+                                ? ` It also contains the uncommon letter ${today.analysis.rareLetters.join(", ")}, which pushes its difficulty up.`
+                                : " It is built from common letters, which keeps it within reach of a solid second guess."}
+                        </p>
+                        <p class="body-text">
+                            If you would rather solve tomorrow's puzzle with help than read its
+                            answer, start with the <a href="/">daily clue ladder</a> or the
+                            <a href="/today-wordle-clue"> clue-only page</a> — neither prints the
+                            answer unless you ask, and the clue page never prints it at all.
+                        </p>
+                    </section>
 
-        <section class="content-card">
-            <h2>Explore Previous Wordle Answers</h2>
-            <p>
-                Looking for older solutions? Browse our Wordle archive to explore previous puzzles and answers.
-            </p>
-            <a href="/past-answers">View Past Answers →</a>
-        </section>
+                    <hr class="rule" />
 
-        <FAQ />
-    </main>
+                    <section class="section">
+                        <h2 class="h2">Yesterday and the archive</h2>
+                        <p class="body-text">
+                            {yesterday && (
+                                <>Yesterday's answer ({shortDate(yesterday.apiDate)}, puzzle #{yesterday.data.days_since_launch}) was <strong>{yesterday.analysis.word}</strong> — see its <a href={datedSlug(yesterday.data.days_since_launch, yesterday.apiDate)}>clues and analysis</a>. </>
+                            )}
+                            Every earlier answer is in the <a href="/past-answers">past answers archive</a>,
+                            organised by month back to June 2021, and the last thirty days are listed on the
+                            <a href="/wordle-archive"> archive page</a>.
+                        </p>
+                    </section>
+
+                    <hr class="rule" />
+
+                    <FAQ items={faqItems} />
+                </div>
+            </>
+        ) : (
+            <section class="card" style="padding:2rem;margin-bottom:2rem">
+                <h2 class="h2">Today's answer is not available yet</h2>
+                <p class="body-text">The new puzzle's answer has not been published. Yesterday's and all earlier answers are in the <a href="/past-answers">archive</a>.</p>
+            </section>
+        )}
+    </div>
 </Layout>
 
 <style>
-    .page {
-        max-width: 900px;
-        margin: auto;
-        padding: 3rem 1rem;
-    }
+    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
+    .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
+    .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
+    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
+    .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-stone); display: block; margin-bottom: 0.35rem; }
 
-    .hero {
-        text-align: center;
-        margin-bottom: 3rem;
+    .answer-card { margin-top: 2rem; padding: 2rem 2.2rem; max-width: 760px; }
+    .direct-answer { font-size: 1.35rem; line-height: 1.55; margin: 0.8rem 0 1.4rem; max-width: 34ch; }
+    .direct-answer strong { letter-spacing: 0.08em; }
+    .answer-meta {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+        border-top: 1px solid var(--color-hairline); margin-top: 1.8rem; padding-top: 1.4rem;
     }
-
-    .hero h1 {
-        font-family: Georgia, serif;
-        font-size: 3.3rem;
-        font-weight: 900;
-    }
-
-    .hero p {
-        color: #666;
-        font-size: 1.15rem;
-    }
-
-    .date {
-        margin-top: 1rem;
-        font-weight: 700;
-        color: #6aaa64;
-    }
-
-    .answer-card {
-        background: white;
-        border: 2px solid #d3d6da;
-        border-radius: 24px;
-        padding: 3rem 2rem;
-        text-align: center;
-        margin-bottom: 2rem;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
-    }
-
-    .answer-card h2 {
-        font-family: Georgia, serif;
-        font-size: 2rem;
-        font-weight: 900;
-    }
-
-    .warning {
-        color: #c9b458;
-        font-weight: 700;
-        margin: 1rem;
-    }
-
-    .answer-text {
-        margin-top: 2rem;
-        font-size: 1.2rem;
-    }
-
-    .answer-text strong {
-        display: block;
-        font-size: 2rem;
-        margin-top: 0.5rem;
-        letter-spacing: 0.15em;
-    }
-
-    .content-card {
-        background: white;
-        border: 1px solid #d3d6da;
-        border-radius: 22px;
-        padding: 2rem;
-        margin-bottom: 2rem;
-    }
-
-    .content-card h2 {
-        font-family: Georgia, serif;
-        font-size: 2rem;
-        font-weight: 900;
-        margin-bottom: 1rem;
-    }
-
-    .content-card p {
-        line-height: 1.8;
-        color: #444;
-        margin-bottom: 1rem;
-    }
-
-    .content-card a {
-        font-weight: 900;
-        color: #1a1a1b;
-        transition: color 0.2s;
-    }
-    
-    .content-card a:hover {
-        color: #6aaa64;
-    }
-
-    li {
-        margin-bottom: 0.8rem;
-        line-height: 1.8;
-        color: #444;
-    }
-
+    .answer-meta p { font-size: 0.98rem; }
     @media (max-width: 700px) {
-        .hero h1 {
-            font-size: 2.3rem;
-        }
-
-        .answer-card {
-            padding: 2rem 1rem;
-        }
+        .title { font-size: 2.05rem; }
+        .answer-card { padding: 1.4rem 1.2rem; }
+        .answer-meta { grid-template-columns: 1fr; gap: 1rem; }
     }
 </style>

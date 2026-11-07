@@ -1,0 +1,153 @@
+---
+import Layout from "./Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQ, { type FaqItem } from "../components/FAQ.astro";
+
+interface RelatedLink {
+    href: string;
+    label: string;
+    blurb: string;
+}
+
+interface Props {
+    title: string;
+    headline: string;
+    description: string;
+    standfirst: string;
+    slug: string; // e.g. /blog/how-to-play-wordle
+    published: string; // ISO date
+    modified: string; // ISO date
+    displayDate: string; // e.g. "September 2026"
+    toc: { id: string; label: string }[];
+    faqItems: FaqItem[];
+    faqHeading: string;
+    related: RelatedLink[];
+}
+
+const {
+    title,
+    headline,
+    description,
+    standfirst,
+    slug,
+    published,
+    modified,
+    displayDate,
+    toc,
+    faqItems,
+    faqHeading,
+    related,
+} = Astro.props;
+
+const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline,
+    description,
+    author: { "@type": "Organization", name: "Wordle Hint Today" },
+    publisher: { "@id": "https://wordlehinttoday.online/#organization" },
+    datePublished: published,
+    dateModified: modified,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `https://wordlehinttoday.online${slug}` },
+    inLanguage: "en-US",
+};
+---
+
+<Layout title={title} description={description} type="article" publishedTime={published} modifiedTime={modified}>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+
+    <article class="wrap" style="padding-top:2.25rem">
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Guides", url: "/blog" }, { name: headline }]} />
+
+        <header class="art-head fade-up">
+            <p class="kicker">Guide · Updated {displayDate}</p>
+            <h1 class="art-title">{headline}</h1>
+            <p class="lede art-standfirst">{standfirst}</p>
+            <p class="art-byline">By the Wordle Hint Today team · {displayDate}</p>
+        </header>
+
+        <div class="art-cols">
+            <aside class="art-toc" aria-label="On this page">
+                <p class="art-toc__h">On this page</p>
+                <ul>
+                    {toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+                </ul>
+                <div class="art-toc__cta">
+                    <p>Playing today?</p>
+                    <a href="/">Today's hint</a>
+                    <a href="/today-wordle-clue">Clue only</a>
+                    <a href="/wordle-solver">Solver</a>
+                </div>
+            </aside>
+
+            <div class="art-body">
+                <div class="prose">
+                    <slot />
+                </div>
+
+                <hr class="rule" style="margin-top:3rem" />
+                <FAQ items={faqItems} heading={faqHeading} />
+
+                <section class="related" aria-label="Related guides">
+                    <h2 class="related__h">Keep reading</h2>
+                    <div class="related__grid">
+                        {related.map((r) => (
+                            <a href={r.href} class="related__card">
+                                <strong>{r.label}</strong>
+                                <span>{r.blurb}</span>
+                            </a>
+                        ))}
+                    </div>
+                </section>
+            </div>
+        </div>
+    </article>
+</Layout>
+
+<style>
+    .art-head { max-width: 780px; }
+    .art-title { font-size: 2.7rem; line-height: 1.12; font-weight: 600; margin: 0.7rem 0 1rem; }
+    .art-standfirst { font-size: 1.22rem; }
+    .art-byline { margin-top: 1.1rem; font-size: 0.88rem; color: var(--color-stone); letter-spacing: 0.02em; }
+
+    .art-cols {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-top: 2.2rem;
+    }
+    @media (min-width: 1024px) {
+        .art-cols { grid-template-columns: 230px minmax(0, 1fr); gap: 3.5rem; }
+        .art-toc { position: sticky; top: 150px; align-self: start; }
+    }
+    .art-toc__h {
+        font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--color-stone); margin-bottom: 0.7rem;
+    }
+    .art-toc ul { list-style: none; }
+    .art-toc li { padding: 0.32rem 0; border-bottom: 1px solid var(--color-hairline); }
+    .art-toc a { color: var(--color-ink); text-decoration: none; font-size: 0.94rem; }
+    .art-toc a:hover { color: var(--color-pine); text-decoration: underline; text-underline-offset: 3px; }
+    .art-toc__cta {
+        margin-top: 1.4rem; border-top: 2px solid var(--color-ink); padding-top: 1rem;
+        display: flex; flex-direction: column; gap: 0.35rem;
+    }
+    .art-toc__cta p { font-weight: 600; font-size: 0.94rem; }
+    .art-toc__cta a { color: var(--color-pine); font-weight: 600; font-size: 0.94rem; text-decoration: none; }
+    .art-toc__cta a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .related { margin-top: 3rem; }
+    .related__h { font-size: 1.6rem; font-weight: 600; margin-bottom: 1rem; }
+    .related__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
+    .related__card {
+        display: flex; flex-direction: column; gap: 0.35rem;
+        background: #fff; border: 1px solid var(--color-hairline); border-radius: 8px;
+        padding: 1.1rem 1.2rem; text-decoration: none; color: var(--color-ink);
+        transition: border-color 160ms ease;
+    }
+    .related__card:hover { border-color: var(--color-pine); }
+    .related__card strong { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; }
+    .related__card span { font-size: 0.9rem; color: var(--color-stone); line-height: 1.5; }
+
+    @media (max-width: 700px) { .art-title { font-size: 2.1rem; } }
+</style>

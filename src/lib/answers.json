@@ -1,0 +1,11810 @@
+[
+{
+"date": "2021-06-19",
+"number": 0,
+"solution": "CIGAR",
+"editor": ""
+},
+{
+"date": "2021-06-20",
+"number": 1,
+"solution": "REBUT",
+"editor": ""
+},
+{
+"date": "2021-06-21",
+"number": 2,
+"solution": "SISSY",
+"editor": ""
+},
+{
+"date": "2021-06-22",
+"number": 3,
+"solution": "HUMPH",
+"editor": ""
+},
+{
+"date": "2021-06-23",
+"number": 4,
+"solution": "AWAKE",
+"editor": ""
+},
+{
+"date": "2021-06-24",
+"number": 5,
+"solution": "BLUSH",
+"editor": ""
+},
+{
+"date": "2021-06-25",
+"number": 6,
+"solution": "FOCAL",
+"editor": ""
+},
+{
+"date": "2021-06-26",
+"number": 7,
+"solution": "EVADE",
+"editor": ""
+},
+{
+"date": "2021-06-27",
+"number": 8,
+"solution": "NAVAL",
+"editor": ""
+},
+{
+"date": "2021-06-28",
+"number": 9,
+"solution": "SERVE",
+"editor": ""
+},
+{
+"date": "2021-06-29",
+"number": 10,
+"solution": "HEATH",
+"editor": ""
+},
+{
+"date": "2021-06-30",
+"number": 11,
+"solution": "DWARF",
+"editor": ""
+},
+{
+"date": "2021-07-01",
+"number": 12,
+"solution": "MODEL",
+"editor": ""
+},
+{
+"date": "2021-07-02",
+"number": 13,
+"solution": "KARMA",
+"editor": ""
+},
+{
+"date": "2021-07-03",
+"number": 14,
+"solution": "STINK",
+"editor": ""
+},
+{
+"date": "2021-07-04",
+"number": 15,
+"solution": "GRADE",
+"editor": ""
+},
+{
+"date": "2021-07-05",
+"number": 16,
+"solution": "QUIET",
+"editor": ""
+},
+{
+"date": "2021-07-06",
+"number": 17,
+"solution": "BENCH",
+"editor": ""
+},
+{
+"date": "2021-07-07",
+"number": 18,
+"solution": "ABATE",
+"editor": ""
+},
+{
+"date": "2021-07-08",
+"number": 19,
+"solution": "FEIGN",
+"editor": ""
+},
+{
+"date": "2021-07-09",
+"number": 20,
+"solution": "MAJOR",
+"editor": ""
+},
+{
+"date": "2021-07-10",
+"number": 21,
+"solution": "DEATH",
+"editor": ""
+},
+{
+"date": "2021-07-11",
+"number": 22,
+"solution": "FRESH",
+"editor": ""
+},
+{
+"date": "2021-07-12",
+"number": 23,
+"solution": "CRUST",
+"editor": ""
+},
+{
+"date": "2021-07-13",
+"number": 24,
+"solution": "STOOL",
+"editor": ""
+},
+{
+"date": "2021-07-14",
+"number": 25,
+"solution": "COLON",
+"editor": ""
+},
+{
+"date": "2021-07-15",
+"number": 26,
+"solution": "ABASE",
+"editor": ""
+},
+{
+"date": "2021-07-16",
+"number": 27,
+"solution": "MARRY",
+"editor": ""
+},
+{
+"date": "2021-07-17",
+"number": 28,
+"solution": "REACT",
+"editor": ""
+},
+{
+"date": "2021-07-18",
+"number": 29,
+"solution": "BATTY",
+"editor": ""
+},
+{
+"date": "2021-07-19",
+"number": 30,
+"solution": "PRIDE",
+"editor": ""
+},
+{
+"date": "2021-07-20",
+"number": 31,
+"solution": "FLOSS",
+"editor": ""
+},
+{
+"date": "2021-07-21",
+"number": 32,
+"solution": "HELIX",
+"editor": ""
+},
+{
+"date": "2021-07-22",
+"number": 33,
+"solution": "CROAK",
+"editor": ""
+},
+{
+"date": "2021-07-23",
+"number": 34,
+"solution": "STAFF",
+"editor": ""
+},
+{
+"date": "2021-07-24",
+"number": 35,
+"solution": "PAPER",
+"editor": ""
+},
+{
+"date": "2021-07-25",
+"number": 36,
+"solution": "UNFED",
+"editor": ""
+},
+{
+"date": "2021-07-26",
+"number": 37,
+"solution": "WHELP",
+"editor": ""
+},
+{
+"date": "2021-07-27",
+"number": 38,
+"solution": "TRAWL",
+"editor": ""
+},
+{
+"date": "2021-07-28",
+"number": 39,
+"solution": "OUTDO",
+"editor": ""
+},
+{
+"date": "2021-07-29",
+"number": 40,
+"solution": "ADOBE",
+"editor": ""
+},
+{
+"date": "2021-07-30",
+"number": 41,
+"solution": "CRAZY",
+"editor": ""
+},
+{
+"date": "2021-07-31",
+"number": 42,
+"solution": "SOWER",
+"editor": ""
+},
+{
+"date": "2021-08-01",
+"number": 43,
+"solution": "REPAY",
+"editor": ""
+},
+{
+"date": "2021-08-02",
+"number": 44,
+"solution": "DIGIT",
+"editor": ""
+},
+{
+"date": "2021-08-03",
+"number": 45,
+"solution": "CRATE",
+"editor": ""
+},
+{
+"date": "2021-08-04",
+"number": 46,
+"solution": "CLUCK",
+"editor": ""
+},
+{
+"date": "2021-08-05",
+"number": 47,
+"solution": "SPIKE",
+"editor": ""
+},
+{
+"date": "2021-08-06",
+"number": 48,
+"solution": "MIMIC",
+"editor": ""
+},
+{
+"date": "2021-08-07",
+"number": 49,
+"solution": "POUND",
+"editor": ""
+},
+{
+"date": "2021-08-08",
+"number": 50,
+"solution": "MAXIM",
+"editor": ""
+},
+{
+"date": "2021-08-09",
+"number": 51,
+"solution": "LINEN",
+"editor": ""
+},
+{
+"date": "2021-08-10",
+"number": 52,
+"solution": "UNMET",
+"editor": ""
+},
+{
+"date": "2021-08-11",
+"number": 53,
+"solution": "FLESH",
+"editor": ""
+},
+{
+"date": "2021-08-12",
+"number": 54,
+"solution": "BOOBY",
+"editor": ""
+},
+{
+"date": "2021-08-13",
+"number": 55,
+"solution": "FORTH",
+"editor": ""
+},
+{
+"date": "2021-08-14",
+"number": 56,
+"solution": "FIRST",
+"editor": ""
+},
+{
+"date": "2021-08-15",
+"number": 57,
+"solution": "STAND",
+"editor": ""
+},
+{
+"date": "2021-08-16",
+"number": 58,
+"solution": "BELLY",
+"editor": ""
+},
+{
+"date": "2021-08-17",
+"number": 59,
+"solution": "IVORY",
+"editor": ""
+},
+{
+"date": "2021-08-18",
+"number": 60,
+"solution": "SEEDY",
+"editor": ""
+},
+{
+"date": "2021-08-19",
+"number": 61,
+"solution": "PRINT",
+"editor": ""
+},
+{
+"date": "2021-08-20",
+"number": 62,
+"solution": "YEARN",
+"editor": ""
+},
+{
+"date": "2021-08-21",
+"number": 63,
+"solution": "DRAIN",
+"editor": ""
+},
+{
+"date": "2021-08-22",
+"number": 64,
+"solution": "BRIBE",
+"editor": ""
+},
+{
+"date": "2021-08-23",
+"number": 65,
+"solution": "STOUT",
+"editor": ""
+},
+{
+"date": "2021-08-24",
+"number": 66,
+"solution": "PANEL",
+"editor": ""
+},
+{
+"date": "2021-08-25",
+"number": 67,
+"solution": "CRASS",
+"editor": ""
+},
+{
+"date": "2021-08-26",
+"number": 68,
+"solution": "FLUME",
+"editor": ""
+},
+{
+"date": "2021-08-27",
+"number": 69,
+"solution": "OFFAL",
+"editor": ""
+},
+{
+"date": "2021-08-28",
+"number": 70,
+"solution": "AGREE",
+"editor": ""
+},
+{
+"date": "2021-08-29",
+"number": 71,
+"solution": "ERROR",
+"editor": ""
+},
+{
+"date": "2021-08-30",
+"number": 72,
+"solution": "SWIRL",
+"editor": ""
+},
+{
+"date": "2021-08-31",
+"number": 73,
+"solution": "ARGUE",
+"editor": ""
+},
+{
+"date": "2021-09-01",
+"number": 74,
+"solution": "BLEED",
+"editor": ""
+},
+{
+"date": "2021-09-02",
+"number": 75,
+"solution": "DELTA",
+"editor": ""
+},
+{
+"date": "2021-09-03",
+"number": 76,
+"solution": "FLICK",
+"editor": ""
+},
+{
+"date": "2021-09-04",
+"number": 77,
+"solution": "TOTEM",
+"editor": ""
+},
+{
+"date": "2021-09-05",
+"number": 78,
+"solution": "WOOER",
+"editor": ""
+},
+{
+"date": "2021-09-06",
+"number": 79,
+"solution": "FRONT",
+"editor": ""
+},
+{
+"date": "2021-09-07",
+"number": 80,
+"solution": "SHRUB",
+"editor": ""
+},
+{
+"date": "2021-09-08",
+"number": 81,
+"solution": "PARRY",
+"editor": ""
+},
+{
+"date": "2021-09-09",
+"number": 82,
+"solution": "BIOME",
+"editor": ""
+},
+{
+"date": "2021-09-10",
+"number": 83,
+"solution": "LAPEL",
+"editor": ""
+},
+{
+"date": "2021-09-11",
+"number": 84,
+"solution": "START",
+"editor": ""
+},
+{
+"date": "2021-09-12",
+"number": 85,
+"solution": "GREET",
+"editor": ""
+},
+{
+"date": "2021-09-13",
+"number": 86,
+"solution": "GONER",
+"editor": ""
+},
+{
+"date": "2021-09-14",
+"number": 87,
+"solution": "GOLEM",
+"editor": ""
+},
+{
+"date": "2021-09-15",
+"number": 88,
+"solution": "LUSTY",
+"editor": ""
+},
+{
+"date": "2021-09-16",
+"number": 89,
+"solution": "LOOPY",
+"editor": ""
+},
+{
+"date": "2021-09-17",
+"number": 90,
+"solution": "ROUND",
+"editor": ""
+},
+{
+"date": "2021-09-18",
+"number": 91,
+"solution": "AUDIT",
+"editor": ""
+},
+{
+"date": "2021-09-19",
+"number": 92,
+"solution": "LYING",
+"editor": ""
+},
+{
+"date": "2021-09-20",
+"number": 93,
+"solution": "GAMMA",
+"editor": ""
+},
+{
+"date": "2021-09-21",
+"number": 94,
+"solution": "LABOR",
+"editor": ""
+},
+{
+"date": "2021-09-22",
+"number": 95,
+"solution": "ISLET",
+"editor": ""
+},
+{
+"date": "2021-09-23",
+"number": 96,
+"solution": "CIVIC",
+"editor": ""
+},
+{
+"date": "2021-09-24",
+"number": 97,
+"solution": "FORGE",
+"editor": ""
+},
+{
+"date": "2021-09-25",
+"number": 98,
+"solution": "CORNY",
+"editor": ""
+},
+{
+"date": "2021-09-26",
+"number": 99,
+"solution": "MOULT",
+"editor": ""
+},
+{
+"date": "2021-09-27",
+"number": 100,
+"solution": "BASIC",
+"editor": ""
+},
+{
+"date": "2021-09-28",
+"number": 101,
+"solution": "SALAD",
+"editor": ""
+},
+{
+"date": "2021-09-29",
+"number": 102,
+"solution": "AGATE",
+"editor": ""
+},
+{
+"date": "2021-09-30",
+"number": 103,
+"solution": "SPICY",
+"editor": ""
+},
+{
+"date": "2021-10-01",
+"number": 104,
+"solution": "SPRAY",
+"editor": ""
+},
+{
+"date": "2021-10-02",
+"number": 105,
+"solution": "ESSAY",
+"editor": ""
+},
+{
+"date": "2021-10-03",
+"number": 106,
+"solution": "FJORD",
+"editor": ""
+},
+{
+"date": "2021-10-04",
+"number": 107,
+"solution": "SPEND",
+"editor": ""
+},
+{
+"date": "2021-10-05",
+"number": 108,
+"solution": "KEBAB",
+"editor": ""
+},
+{
+"date": "2021-10-06",
+"number": 109,
+"solution": "GUILD",
+"editor": ""
+},
+{
+"date": "2021-10-07",
+"number": 110,
+"solution": "ABACK",
+"editor": ""
+},
+{
+"date": "2021-10-08",
+"number": 111,
+"solution": "MOTOR",
+"editor": ""
+},
+{
+"date": "2021-10-09",
+"number": 112,
+"solution": "ALONE",
+"editor": ""
+},
+{
+"date": "2021-10-10",
+"number": 113,
+"solution": "HATCH",
+"editor": ""
+},
+{
+"date": "2021-10-11",
+"number": 114,
+"solution": "HYPER",
+"editor": ""
+},
+{
+"date": "2021-10-12",
+"number": 115,
+"solution": "THUMB",
+"editor": ""
+},
+{
+"date": "2021-10-13",
+"number": 116,
+"solution": "DOWRY",
+"editor": ""
+},
+{
+"date": "2021-10-14",
+"number": 117,
+"solution": "OUGHT",
+"editor": ""
+},
+{
+"date": "2021-10-15",
+"number": 118,
+"solution": "BELCH",
+"editor": ""
+},
+{
+"date": "2021-10-16",
+"number": 119,
+"solution": "DUTCH",
+"editor": ""
+},
+{
+"date": "2021-10-17",
+"number": 120,
+"solution": "PILOT",
+"editor": ""
+},
+{
+"date": "2021-10-18",
+"number": 121,
+"solution": "TWEED",
+"editor": ""
+},
+{
+"date": "2021-10-19",
+"number": 122,
+"solution": "COMET",
+"editor": ""
+},
+{
+"date": "2021-10-20",
+"number": 123,
+"solution": "JAUNT",
+"editor": ""
+},
+{
+"date": "2021-10-21",
+"number": 124,
+"solution": "ENEMA",
+"editor": ""
+},
+{
+"date": "2021-10-22",
+"number": 125,
+"solution": "STEED",
+"editor": ""
+},
+{
+"date": "2021-10-23",
+"number": 126,
+"solution": "ABYSS",
+"editor": ""
+},
+{
+"date": "2021-10-24",
+"number": 127,
+"solution": "GROWL",
+"editor": ""
+},
+{
+"date": "2021-10-25",
+"number": 128,
+"solution": "FLING",
+"editor": ""
+},
+{
+"date": "2021-10-26",
+"number": 129,
+"solution": "DOZEN",
+"editor": ""
+},
+{
+"date": "2021-10-27",
+"number": 130,
+"solution": "BOOZY",
+"editor": ""
+},
+{
+"date": "2021-10-28",
+"number": 131,
+"solution": "ERODE",
+"editor": ""
+},
+{
+"date": "2021-10-29",
+"number": 132,
+"solution": "WORLD",
+"editor": ""
+},
+{
+"date": "2021-10-30",
+"number": 133,
+"solution": "GOUGE",
+"editor": ""
+},
+{
+"date": "2021-10-31",
+"number": 134,
+"solution": "CLICK",
+"editor": ""
+},
+{
+"date": "2021-11-01",
+"number": 135,
+"solution": "BRIAR",
+"editor": ""
+},
+{
+"date": "2021-11-02",
+"number": 136,
+"solution": "GREAT",
+"editor": ""
+},
+{
+"date": "2021-11-03",
+"number": 137,
+"solution": "ALTAR",
+"editor": ""
+},
+{
+"date": "2021-11-04",
+"number": 138,
+"solution": "PULPY",
+"editor": ""
+},
+{
+"date": "2021-11-05",
+"number": 139,
+"solution": "BLURT",
+"editor": ""
+},
+{
+"date": "2021-11-06",
+"number": 140,
+"solution": "COAST",
+"editor": ""
+},
+{
+"date": "2021-11-07",
+"number": 141,
+"solution": "DUCHY",
+"editor": ""
+},
+{
+"date": "2021-11-08",
+"number": 142,
+"solution": "GROIN",
+"editor": ""
+},
+{
+"date": "2021-11-09",
+"number": 143,
+"solution": "FIXER",
+"editor": ""
+},
+{
+"date": "2021-11-10",
+"number": 144,
+"solution": "GROUP",
+"editor": ""
+},
+{
+"date": "2021-11-11",
+"number": 145,
+"solution": "ROGUE",
+"editor": ""
+},
+{
+"date": "2021-11-12",
+"number": 146,
+"solution": "BADLY",
+"editor": ""
+},
+{
+"date": "2021-11-13",
+"number": 147,
+"solution": "SMART",
+"editor": ""
+},
+{
+"date": "2021-11-14",
+"number": 148,
+"solution": "PITHY",
+"editor": ""
+},
+{
+"date": "2021-11-15",
+"number": 149,
+"solution": "GAUDY",
+"editor": ""
+},
+{
+"date": "2021-11-16",
+"number": 150,
+"solution": "CHILL",
+"editor": ""
+},
+{
+"date": "2021-11-17",
+"number": 151,
+"solution": "HERON",
+"editor": ""
+},
+{
+"date": "2021-11-18",
+"number": 152,
+"solution": "VODKA",
+"editor": ""
+},
+{
+"date": "2021-11-19",
+"number": 153,
+"solution": "FINER",
+"editor": ""
+},
+{
+"date": "2021-11-20",
+"number": 154,
+"solution": "SURER",
+"editor": ""
+},
+{
+"date": "2021-11-21",
+"number": 155,
+"solution": "RADIO",
+"editor": ""
+},
+{
+"date": "2021-11-22",
+"number": 156,
+"solution": "ROUGE",
+"editor": ""
+},
+{
+"date": "2021-11-23",
+"number": 157,
+"solution": "PERCH",
+"editor": ""
+},
+{
+"date": "2021-11-24",
+"number": 158,
+"solution": "RETCH",
+"editor": ""
+},
+{
+"date": "2021-11-25",
+"number": 159,
+"solution": "WROTE",
+"editor": ""
+},
+{
+"date": "2021-11-26",
+"number": 160,
+"solution": "CLOCK",
+"editor": ""
+},
+{
+"date": "2021-11-27",
+"number": 161,
+"solution": "TILDE",
+"editor": ""
+},
+{
+"date": "2021-11-28",
+"number": 162,
+"solution": "STORE",
+"editor": ""
+},
+{
+"date": "2021-11-29",
+"number": 163,
+"solution": "PROVE",
+"editor": ""
+},
+{
+"date": "2021-11-30",
+"number": 164,
+"solution": "BRING",
+"editor": ""
+},
+{
+"date": "2021-12-01",
+"number": 165,
+"solution": "SOLVE",
+"editor": ""
+},
+{
+"date": "2021-12-02",
+"number": 166,
+"solution": "CHEAT",
+"editor": ""
+},
+{
+"date": "2021-12-03",
+"number": 167,
+"solution": "GRIME",
+"editor": ""
+},
+{
+"date": "2021-12-04",
+"number": 168,
+"solution": "EXULT",
+"editor": ""
+},
+{
+"date": "2021-12-05",
+"number": 169,
+"solution": "USHER",
+"editor": ""
+},
+{
+"date": "2021-12-06",
+"number": 170,
+"solution": "EPOCH",
+"editor": ""
+},
+{
+"date": "2021-12-07",
+"number": 171,
+"solution": "TRIAD",
+"editor": ""
+},
+{
+"date": "2021-12-08",
+"number": 172,
+"solution": "BREAK",
+"editor": ""
+},
+{
+"date": "2021-12-09",
+"number": 173,
+"solution": "RHINO",
+"editor": ""
+},
+{
+"date": "2021-12-10",
+"number": 174,
+"solution": "VIRAL",
+"editor": ""
+},
+{
+"date": "2021-12-11",
+"number": 175,
+"solution": "CONIC",
+"editor": ""
+},
+{
+"date": "2021-12-12",
+"number": 176,
+"solution": "MASSE",
+"editor": ""
+},
+{
+"date": "2021-12-13",
+"number": 177,
+"solution": "SONIC",
+"editor": ""
+},
+{
+"date": "2021-12-14",
+"number": 178,
+"solution": "VITAL",
+"editor": ""
+},
+{
+"date": "2021-12-15",
+"number": 179,
+"solution": "TRACE",
+"editor": ""
+},
+{
+"date": "2021-12-16",
+"number": 180,
+"solution": "USING",
+"editor": ""
+},
+{
+"date": "2021-12-17",
+"number": 181,
+"solution": "PEACH",
+"editor": ""
+},
+{
+"date": "2021-12-18",
+"number": 182,
+"solution": "CHAMP",
+"editor": ""
+},
+{
+"date": "2021-12-19",
+"number": 183,
+"solution": "BATON",
+"editor": ""
+},
+{
+"date": "2021-12-20",
+"number": 184,
+"solution": "BRAKE",
+"editor": ""
+},
+{
+"date": "2021-12-21",
+"number": 185,
+"solution": "PLUCK",
+"editor": ""
+},
+{
+"date": "2021-12-22",
+"number": 186,
+"solution": "CRAZE",
+"editor": ""
+},
+{
+"date": "2021-12-23",
+"number": 187,
+"solution": "GRIPE",
+"editor": ""
+},
+{
+"date": "2021-12-24",
+"number": 188,
+"solution": "WEARY",
+"editor": ""
+},
+{
+"date": "2021-12-25",
+"number": 189,
+"solution": "PICKY",
+"editor": ""
+},
+{
+"date": "2021-12-26",
+"number": 190,
+"solution": "ACUTE",
+"editor": ""
+},
+{
+"date": "2021-12-27",
+"number": 191,
+"solution": "FERRY",
+"editor": ""
+},
+{
+"date": "2021-12-28",
+"number": 192,
+"solution": "ASIDE",
+"editor": ""
+},
+{
+"date": "2021-12-29",
+"number": 193,
+"solution": "TAPIR",
+"editor": ""
+},
+{
+"date": "2021-12-30",
+"number": 194,
+"solution": "TROLL",
+"editor": ""
+},
+{
+"date": "2021-12-31",
+"number": 195,
+"solution": "UNIFY",
+"editor": ""
+},
+{
+"date": "2022-01-01",
+"number": 196,
+"solution": "REBUS",
+"editor": ""
+},
+{
+"date": "2022-01-02",
+"number": 197,
+"solution": "BOOST",
+"editor": ""
+},
+{
+"date": "2022-01-03",
+"number": 198,
+"solution": "TRUSS",
+"editor": ""
+},
+{
+"date": "2022-01-04",
+"number": 199,
+"solution": "SIEGE",
+"editor": ""
+},
+{
+"date": "2022-01-05",
+"number": 200,
+"solution": "TIGER",
+"editor": ""
+},
+{
+"date": "2022-01-06",
+"number": 201,
+"solution": "BANAL",
+"editor": ""
+},
+{
+"date": "2022-01-07",
+"number": 202,
+"solution": "SLUMP",
+"editor": ""
+},
+{
+"date": "2022-01-08",
+"number": 203,
+"solution": "CRANK",
+"editor": ""
+},
+{
+"date": "2022-01-09",
+"number": 204,
+"solution": "GORGE",
+"editor": ""
+},
+{
+"date": "2022-01-10",
+"number": 205,
+"solution": "QUERY",
+"editor": ""
+},
+{
+"date": "2022-01-11",
+"number": 206,
+"solution": "DRINK",
+"editor": ""
+},
+{
+"date": "2022-01-12",
+"number": 207,
+"solution": "FAVOR",
+"editor": ""
+},
+{
+"date": "2022-01-13",
+"number": 208,
+"solution": "ABBEY",
+"editor": ""
+},
+{
+"date": "2022-01-14",
+"number": 209,
+"solution": "TANGY",
+"editor": ""
+},
+{
+"date": "2022-01-15",
+"number": 210,
+"solution": "PANIC",
+"editor": ""
+},
+{
+"date": "2022-01-16",
+"number": 211,
+"solution": "SOLAR",
+"editor": ""
+},
+{
+"date": "2022-01-17",
+"number": 212,
+"solution": "SHIRE",
+"editor": ""
+},
+{
+"date": "2022-01-18",
+"number": 213,
+"solution": "PROXY",
+"editor": ""
+},
+{
+"date": "2022-01-19",
+"number": 214,
+"solution": "POINT",
+"editor": ""
+},
+{
+"date": "2022-01-20",
+"number": 215,
+"solution": "ROBOT",
+"editor": ""
+},
+{
+"date": "2022-01-21",
+"number": 216,
+"solution": "PRICK",
+"editor": ""
+},
+{
+"date": "2022-01-22",
+"number": 217,
+"solution": "WINCE",
+"editor": ""
+},
+{
+"date": "2022-01-23",
+"number": 218,
+"solution": "CRIMP",
+"editor": ""
+},
+{
+"date": "2022-01-24",
+"number": 219,
+"solution": "KNOLL",
+"editor": ""
+},
+{
+"date": "2022-01-25",
+"number": 220,
+"solution": "SUGAR",
+"editor": ""
+},
+{
+"date": "2022-01-26",
+"number": 221,
+"solution": "WHACK",
+"editor": ""
+},
+{
+"date": "2022-01-27",
+"number": 222,
+"solution": "MOUNT",
+"editor": ""
+},
+{
+"date": "2022-01-28",
+"number": 223,
+"solution": "PERKY",
+"editor": ""
+},
+{
+"date": "2022-01-29",
+"number": 224,
+"solution": "COULD",
+"editor": ""
+},
+{
+"date": "2022-01-30",
+"number": 225,
+"solution": "WRUNG",
+"editor": ""
+},
+{
+"date": "2022-01-31",
+"number": 226,
+"solution": "LIGHT",
+"editor": ""
+},
+{
+"date": "2022-02-01",
+"number": 227,
+"solution": "THOSE",
+"editor": ""
+},
+{
+"date": "2022-02-02",
+"number": 228,
+"solution": "MOIST",
+"editor": ""
+},
+{
+"date": "2022-02-03",
+"number": 229,
+"solution": "SHARD",
+"editor": ""
+},
+{
+"date": "2022-02-04",
+"number": 230,
+"solution": "PLEAT",
+"editor": ""
+},
+{
+"date": "2022-02-05",
+"number": 231,
+"solution": "ALOFT",
+"editor": ""
+},
+{
+"date": "2022-02-06",
+"number": 232,
+"solution": "SKILL",
+"editor": ""
+},
+{
+"date": "2022-02-07",
+"number": 233,
+"solution": "ELDER",
+"editor": ""
+},
+{
+"date": "2022-02-08",
+"number": 234,
+"solution": "FRAME",
+"editor": ""
+},
+{
+"date": "2022-02-09",
+"number": 235,
+"solution": "HUMOR",
+"editor": ""
+},
+{
+"date": "2022-02-10",
+"number": 236,
+"solution": "PAUSE",
+"editor": ""
+},
+{
+"date": "2022-02-11",
+"number": 237,
+"solution": "ULCER",
+"editor": ""
+},
+{
+"date": "2022-02-12",
+"number": 238,
+"solution": "ULTRA",
+"editor": ""
+},
+{
+"date": "2022-02-13",
+"number": 239,
+"solution": "ROBIN",
+"editor": ""
+},
+{
+"date": "2022-02-14",
+"number": 240,
+"solution": "CYNIC",
+"editor": ""
+},
+{
+"date": "2022-02-15",
+"number": 241,
+"solution": "AROMA",
+"editor": ""
+},
+{
+"date": "2022-02-16",
+"number": 242,
+"solution": "CAULK",
+"editor": ""
+},
+{
+"date": "2022-02-17",
+"number": 243,
+"solution": "SHAKE",
+"editor": ""
+},
+{
+"date": "2022-02-18",
+"number": 244,
+"solution": "DODGE",
+"editor": ""
+},
+{
+"date": "2022-02-19",
+"number": 245,
+"solution": "SWILL",
+"editor": ""
+},
+{
+"date": "2022-02-20",
+"number": 246,
+"solution": "TACIT",
+"editor": ""
+},
+{
+"date": "2022-02-21",
+"number": 247,
+"solution": "OTHER",
+"editor": ""
+},
+{
+"date": "2022-02-22",
+"number": 248,
+"solution": "THORN",
+"editor": ""
+},
+{
+"date": "2022-02-23",
+"number": 249,
+"solution": "TROVE",
+"editor": ""
+},
+{
+"date": "2022-02-24",
+"number": 250,
+"solution": "BLOKE",
+"editor": ""
+},
+{
+"date": "2022-02-25",
+"number": 251,
+"solution": "VIVID",
+"editor": ""
+},
+{
+"date": "2022-02-26",
+"number": 252,
+"solution": "SPILL",
+"editor": ""
+},
+{
+"date": "2022-02-27",
+"number": 253,
+"solution": "CHANT",
+"editor": ""
+},
+{
+"date": "2022-02-28",
+"number": 254,
+"solution": "CHOKE",
+"editor": ""
+},
+{
+"date": "2022-03-01",
+"number": 255,
+"solution": "RUPEE",
+"editor": ""
+},
+{
+"date": "2022-03-02",
+"number": 256,
+"solution": "NASTY",
+"editor": ""
+},
+{
+"date": "2022-03-03",
+"number": 257,
+"solution": "MOURN",
+"editor": ""
+},
+{
+"date": "2022-03-04",
+"number": 258,
+"solution": "AHEAD",
+"editor": ""
+},
+{
+"date": "2022-03-05",
+"number": 259,
+"solution": "BRINE",
+"editor": ""
+},
+{
+"date": "2022-03-06",
+"number": 260,
+"solution": "CLOTH",
+"editor": ""
+},
+{
+"date": "2022-03-07",
+"number": 261,
+"solution": "HOARD",
+"editor": ""
+},
+{
+"date": "2022-03-08",
+"number": 262,
+"solution": "SWEET",
+"editor": ""
+},
+{
+"date": "2022-03-09",
+"number": 263,
+"solution": "MONTH",
+"editor": ""
+},
+{
+"date": "2022-03-10",
+"number": 264,
+"solution": "LAPSE",
+"editor": ""
+},
+{
+"date": "2022-03-11",
+"number": 265,
+"solution": "WATCH",
+"editor": ""
+},
+{
+"date": "2022-03-12",
+"number": 266,
+"solution": "TODAY",
+"editor": ""
+},
+{
+"date": "2022-03-13",
+"number": 267,
+"solution": "FOCUS",
+"editor": ""
+},
+{
+"date": "2022-03-14",
+"number": 268,
+"solution": "SMELT",
+"editor": ""
+},
+{
+"date": "2022-03-15",
+"number": 269,
+"solution": "TEASE",
+"editor": ""
+},
+{
+"date": "2022-03-16",
+"number": 270,
+"solution": "CATER",
+"editor": ""
+},
+{
+"date": "2022-03-17",
+"number": 271,
+"solution": "MOVIE",
+"editor": ""
+},
+{
+"date": "2022-03-18",
+"number": 272,
+"solution": "SAUTE",
+"editor": ""
+},
+{
+"date": "2022-03-19",
+"number": 273,
+"solution": "ALLOW",
+"editor": ""
+},
+{
+"date": "2022-03-20",
+"number": 274,
+"solution": "RENEW",
+"editor": ""
+},
+{
+"date": "2022-03-21",
+"number": 275,
+"solution": "THEIR",
+"editor": ""
+},
+{
+"date": "2022-03-22",
+"number": 276,
+"solution": "SLOSH",
+"editor": ""
+},
+{
+"date": "2022-03-23",
+"number": 277,
+"solution": "PURGE",
+"editor": ""
+},
+{
+"date": "2022-03-24",
+"number": 278,
+"solution": "CHEST",
+"editor": ""
+},
+{
+"date": "2022-03-25",
+"number": 279,
+"solution": "DEPOT",
+"editor": ""
+},
+{
+"date": "2022-03-26",
+"number": 280,
+"solution": "EPOXY",
+"editor": ""
+},
+{
+"date": "2022-03-27",
+"number": 281,
+"solution": "NYMPH",
+"editor": ""
+},
+{
+"date": "2022-03-28",
+"number": 282,
+"solution": "FOUND",
+"editor": ""
+},
+{
+"date": "2022-03-29",
+"number": 283,
+"solution": "SHALL",
+"editor": ""
+},
+{
+"date": "2022-03-30",
+"number": 284,
+"solution": "STOVE",
+"editor": ""
+},
+{
+"date": "2022-03-31",
+"number": 285,
+"solution": "LOWLY",
+"editor": ""
+},
+{
+"date": "2022-04-01",
+"number": 286,
+"solution": "SNOUT",
+"editor": ""
+},
+{
+"date": "2022-04-02",
+"number": 287,
+"solution": "TROPE",
+"editor": ""
+},
+{
+"date": "2022-04-03",
+"number": 288,
+"solution": "FEWER",
+"editor": ""
+},
+{
+"date": "2022-04-04",
+"number": 289,
+"solution": "SHAWL",
+"editor": ""
+},
+{
+"date": "2022-04-05",
+"number": 290,
+"solution": "NATAL",
+"editor": ""
+},
+{
+"date": "2022-04-06",
+"number": 291,
+"solution": "COMMA",
+"editor": ""
+},
+{
+"date": "2022-04-07",
+"number": 292,
+"solution": "FORAY",
+"editor": ""
+},
+{
+"date": "2022-04-08",
+"number": 293,
+"solution": "SCARE",
+"editor": ""
+},
+{
+"date": "2022-04-09",
+"number": 294,
+"solution": "STAIR",
+"editor": ""
+},
+{
+"date": "2022-04-10",
+"number": 295,
+"solution": "BLACK",
+"editor": ""
+},
+{
+"date": "2022-04-11",
+"number": 296,
+"solution": "SQUAD",
+"editor": ""
+},
+{
+"date": "2022-04-12",
+"number": 297,
+"solution": "ROYAL",
+"editor": ""
+},
+{
+"date": "2022-04-13",
+"number": 298,
+"solution": "CHUNK",
+"editor": ""
+},
+{
+"date": "2022-04-14",
+"number": 299,
+"solution": "MINCE",
+"editor": ""
+},
+{
+"date": "2022-04-15",
+"number": 300,
+"solution": "SHAME",
+"editor": ""
+},
+{
+"date": "2022-04-16",
+"number": 301,
+"solution": "CHEEK",
+"editor": ""
+},
+{
+"date": "2022-04-17",
+"number": 302,
+"solution": "AMPLE",
+"editor": ""
+},
+{
+"date": "2022-04-18",
+"number": 303,
+"solution": "FLAIR",
+"editor": ""
+},
+{
+"date": "2022-04-19",
+"number": 304,
+"solution": "FOYER",
+"editor": ""
+},
+{
+"date": "2022-04-20",
+"number": 305,
+"solution": "CARGO",
+"editor": ""
+},
+{
+"date": "2022-04-21",
+"number": 306,
+"solution": "OXIDE",
+"editor": ""
+},
+{
+"date": "2022-04-22",
+"number": 307,
+"solution": "PLANT",
+"editor": ""
+},
+{
+"date": "2022-04-23",
+"number": 308,
+"solution": "OLIVE",
+"editor": ""
+},
+{
+"date": "2022-04-24",
+"number": 309,
+"solution": "INERT",
+"editor": ""
+},
+{
+"date": "2022-04-25",
+"number": 310,
+"solution": "ASKEW",
+"editor": ""
+},
+{
+"date": "2022-04-26",
+"number": 311,
+"solution": "HEIST",
+"editor": ""
+},
+{
+"date": "2022-04-27",
+"number": 312,
+"solution": "SHOWN",
+"editor": ""
+},
+{
+"date": "2022-04-28",
+"number": 313,
+"solution": "ZESTY",
+"editor": ""
+},
+{
+"date": "2022-04-29",
+"number": 314,
+"solution": "TRASH",
+"editor": ""
+},
+{
+"date": "2022-04-30",
+"number": 315,
+"solution": "LARVA",
+"editor": ""
+},
+{
+"date": "2022-05-01",
+"number": 316,
+"solution": "FORGO",
+"editor": ""
+},
+{
+"date": "2022-05-02",
+"number": 317,
+"solution": "STORY",
+"editor": ""
+},
+{
+"date": "2022-05-03",
+"number": 318,
+"solution": "HAIRY",
+"editor": ""
+},
+{
+"date": "2022-05-04",
+"number": 319,
+"solution": "TRAIN",
+"editor": ""
+},
+{
+"date": "2022-05-05",
+"number": 320,
+"solution": "HOMER",
+"editor": ""
+},
+{
+"date": "2022-05-06",
+"number": 321,
+"solution": "BADGE",
+"editor": ""
+},
+{
+"date": "2022-05-07",
+"number": 322,
+"solution": "MIDST",
+"editor": ""
+},
+{
+"date": "2022-05-08",
+"number": 323,
+"solution": "CANNY",
+"editor": ""
+},
+{
+"date": "2022-05-09",
+"number": 324,
+"solution": "SHINE",
+"editor": ""
+},
+{
+"date": "2022-05-10",
+"number": 325,
+"solution": "GECKO",
+"editor": ""
+},
+{
+"date": "2022-05-11",
+"number": 326,
+"solution": "FARCE",
+"editor": ""
+},
+{
+"date": "2022-05-12",
+"number": 327,
+"solution": "SLUNG",
+"editor": ""
+},
+{
+"date": "2022-05-13",
+"number": 328,
+"solution": "TIPSY",
+"editor": ""
+},
+{
+"date": "2022-05-14",
+"number": 329,
+"solution": "METAL",
+"editor": ""
+},
+{
+"date": "2022-05-15",
+"number": 330,
+"solution": "YIELD",
+"editor": ""
+},
+{
+"date": "2022-05-16",
+"number": 331,
+"solution": "DELVE",
+"editor": ""
+},
+{
+"date": "2022-05-17",
+"number": 332,
+"solution": "BEING",
+"editor": ""
+},
+{
+"date": "2022-05-18",
+"number": 333,
+"solution": "SCOUR",
+"editor": ""
+},
+{
+"date": "2022-05-19",
+"number": 334,
+"solution": "GLASS",
+"editor": ""
+},
+{
+"date": "2022-05-20",
+"number": 335,
+"solution": "GAMER",
+"editor": ""
+},
+{
+"date": "2022-05-21",
+"number": 336,
+"solution": "SCRAP",
+"editor": ""
+},
+{
+"date": "2022-05-22",
+"number": 337,
+"solution": "MONEY",
+"editor": ""
+},
+{
+"date": "2022-05-23",
+"number": 338,
+"solution": "HINGE",
+"editor": ""
+},
+{
+"date": "2022-05-24",
+"number": 339,
+"solution": "ALBUM",
+"editor": ""
+},
+{
+"date": "2022-05-25",
+"number": 340,
+"solution": "VOUCH",
+"editor": ""
+},
+{
+"date": "2022-05-26",
+"number": 341,
+"solution": "ASSET",
+"editor": ""
+},
+{
+"date": "2022-05-27",
+"number": 342,
+"solution": "TIARA",
+"editor": ""
+},
+{
+"date": "2022-05-28",
+"number": 343,
+"solution": "CREPT",
+"editor": ""
+},
+{
+"date": "2022-05-29",
+"number": 344,
+"solution": "BAYOU",
+"editor": ""
+},
+{
+"date": "2022-05-30",
+"number": 345,
+"solution": "ATOLL",
+"editor": ""
+},
+{
+"date": "2022-05-31",
+"number": 346,
+"solution": "MANOR",
+"editor": ""
+},
+{
+"date": "2022-06-01",
+"number": 347,
+"solution": "CREAK",
+"editor": ""
+},
+{
+"date": "2022-06-02",
+"number": 348,
+"solution": "SHOWY",
+"editor": ""
+},
+{
+"date": "2022-06-03",
+"number": 349,
+"solution": "PHASE",
+"editor": ""
+},
+{
+"date": "2022-06-04",
+"number": 350,
+"solution": "FROTH",
+"editor": ""
+},
+{
+"date": "2022-06-05",
+"number": 351,
+"solution": "DEPTH",
+"editor": ""
+},
+{
+"date": "2022-06-06",
+"number": 352,
+"solution": "GLOOM",
+"editor": ""
+},
+{
+"date": "2022-06-07",
+"number": 353,
+"solution": "FLOOD",
+"editor": ""
+},
+{
+"date": "2022-06-08",
+"number": 354,
+"solution": "TRAIT",
+"editor": ""
+},
+{
+"date": "2022-06-09",
+"number": 355,
+"solution": "GIRTH",
+"editor": ""
+},
+{
+"date": "2022-06-10",
+"number": 356,
+"solution": "PIETY",
+"editor": ""
+},
+{
+"date": "2022-06-11",
+"number": 357,
+"solution": "GOOSE",
+"editor": ""
+},
+{
+"date": "2022-06-12",
+"number": 358,
+"solution": "FLOAT",
+"editor": ""
+},
+{
+"date": "2022-06-13",
+"number": 359,
+"solution": "DONOR",
+"editor": ""
+},
+{
+"date": "2022-06-14",
+"number": 360,
+"solution": "ATONE",
+"editor": ""
+},
+{
+"date": "2022-06-15",
+"number": 361,
+"solution": "PRIMO",
+"editor": ""
+},
+{
+"date": "2022-06-16",
+"number": 362,
+"solution": "APRON",
+"editor": ""
+},
+{
+"date": "2022-06-17",
+"number": 363,
+"solution": "BLOWN",
+"editor": ""
+},
+{
+"date": "2022-06-18",
+"number": 364,
+"solution": "CACAO",
+"editor": ""
+},
+{
+"date": "2022-06-19",
+"number": 365,
+"solution": "LOSER",
+"editor": ""
+},
+{
+"date": "2022-06-20",
+"number": 366,
+"solution": "INPUT",
+"editor": ""
+},
+{
+"date": "2022-06-21",
+"number": 367,
+"solution": "GLOAT",
+"editor": ""
+},
+{
+"date": "2022-06-22",
+"number": 368,
+"solution": "AWFUL",
+"editor": ""
+},
+{
+"date": "2022-06-23",
+"number": 369,
+"solution": "BRINK",
+"editor": ""
+},
+{
+"date": "2022-06-24",
+"number": 370,
+"solution": "SMITE",
+"editor": ""
+},
+{
+"date": "2022-06-25",
+"number": 371,
+"solution": "BEADY",
+"editor": ""
+},
+{
+"date": "2022-06-26",
+"number": 372,
+"solution": "RUSTY",
+"editor": ""
+},
+{
+"date": "2022-06-27",
+"number": 373,
+"solution": "RETRO",
+"editor": ""
+},
+{
+"date": "2022-06-28",
+"number": 374,
+"solution": "DROLL",
+"editor": ""
+},
+{
+"date": "2022-06-29",
+"number": 375,
+"solution": "GAWKY",
+"editor": ""
+},
+{
+"date": "2022-06-30",
+"number": 376,
+"solution": "HUTCH",
+"editor": ""
+},
+{
+"date": "2022-07-01",
+"number": 377,
+"solution": "PINTO",
+"editor": ""
+},
+{
+"date": "2022-07-02",
+"number": 378,
+"solution": "EGRET",
+"editor": ""
+},
+{
+"date": "2022-07-03",
+"number": 379,
+"solution": "LILAC",
+"editor": ""
+},
+{
+"date": "2022-07-04",
+"number": 380,
+"solution": "SEVER",
+"editor": ""
+},
+{
+"date": "2022-07-05",
+"number": 381,
+"solution": "FIELD",
+"editor": ""
+},
+{
+"date": "2022-07-06",
+"number": 382,
+"solution": "FLUFF",
+"editor": ""
+},
+{
+"date": "2022-07-07",
+"number": 383,
+"solution": "AGAPE",
+"editor": ""
+},
+{
+"date": "2022-07-08",
+"number": 384,
+"solution": "VOICE",
+"editor": ""
+},
+{
+"date": "2022-07-09",
+"number": 385,
+"solution": "STEAD",
+"editor": ""
+},
+{
+"date": "2022-07-10",
+"number": 386,
+"solution": "BERTH",
+"editor": ""
+},
+{
+"date": "2022-07-11",
+"number": 387,
+"solution": "MADAM",
+"editor": ""
+},
+{
+"date": "2022-07-12",
+"number": 388,
+"solution": "NIGHT",
+"editor": ""
+},
+{
+"date": "2022-07-13",
+"number": 389,
+"solution": "BLAND",
+"editor": ""
+},
+{
+"date": "2022-07-14",
+"number": 390,
+"solution": "LIVER",
+"editor": ""
+},
+{
+"date": "2022-07-15",
+"number": 391,
+"solution": "WEDGE",
+"editor": ""
+},
+{
+"date": "2022-07-16",
+"number": 392,
+"solution": "ROOMY",
+"editor": ""
+},
+{
+"date": "2022-07-17",
+"number": 393,
+"solution": "WACKY",
+"editor": ""
+},
+{
+"date": "2022-07-18",
+"number": 394,
+"solution": "FLOCK",
+"editor": ""
+},
+{
+"date": "2022-07-19",
+"number": 395,
+"solution": "ANGRY",
+"editor": ""
+},
+{
+"date": "2022-07-20",
+"number": 396,
+"solution": "TRITE",
+"editor": ""
+},
+{
+"date": "2022-07-21",
+"number": 397,
+"solution": "APHID",
+"editor": ""
+},
+{
+"date": "2022-07-22",
+"number": 398,
+"solution": "TRYST",
+"editor": ""
+},
+{
+"date": "2022-07-23",
+"number": 399,
+"solution": "MIDGE",
+"editor": ""
+},
+{
+"date": "2022-07-24",
+"number": 400,
+"solution": "POWER",
+"editor": ""
+},
+{
+"date": "2022-07-25",
+"number": 401,
+"solution": "ELOPE",
+"editor": ""
+},
+{
+"date": "2022-07-26",
+"number": 402,
+"solution": "CINCH",
+"editor": ""
+},
+{
+"date": "2022-07-27",
+"number": 403,
+"solution": "MOTTO",
+"editor": ""
+},
+{
+"date": "2022-07-28",
+"number": 404,
+"solution": "STOMP",
+"editor": ""
+},
+{
+"date": "2022-07-29",
+"number": 405,
+"solution": "UPSET",
+"editor": ""
+},
+{
+"date": "2022-07-30",
+"number": 406,
+"solution": "BLUFF",
+"editor": ""
+},
+{
+"date": "2022-07-31",
+"number": 407,
+"solution": "CRAMP",
+"editor": ""
+},
+{
+"date": "2022-08-01",
+"number": 408,
+"solution": "QUART",
+"editor": ""
+},
+{
+"date": "2022-08-02",
+"number": 409,
+"solution": "COYLY",
+"editor": ""
+},
+{
+"date": "2022-08-03",
+"number": 410,
+"solution": "YOUTH",
+"editor": ""
+},
+{
+"date": "2022-08-04",
+"number": 411,
+"solution": "RHYME",
+"editor": ""
+},
+{
+"date": "2022-08-05",
+"number": 412,
+"solution": "BUGGY",
+"editor": ""
+},
+{
+"date": "2022-08-06",
+"number": 413,
+"solution": "ALIEN",
+"editor": ""
+},
+{
+"date": "2022-08-07",
+"number": 414,
+"solution": "SMEAR",
+"editor": ""
+},
+{
+"date": "2022-08-08",
+"number": 415,
+"solution": "UNFIT",
+"editor": ""
+},
+{
+"date": "2022-08-09",
+"number": 416,
+"solution": "PATTY",
+"editor": ""
+},
+{
+"date": "2022-08-10",
+"number": 417,
+"solution": "CLING",
+"editor": ""
+},
+{
+"date": "2022-08-11",
+"number": 418,
+"solution": "GLEAN",
+"editor": ""
+},
+{
+"date": "2022-08-12",
+"number": 419,
+"solution": "LABEL",
+"editor": ""
+},
+{
+"date": "2022-08-13",
+"number": 420,
+"solution": "HUNKY",
+"editor": ""
+},
+{
+"date": "2022-08-14",
+"number": 421,
+"solution": "KHAKI",
+"editor": ""
+},
+{
+"date": "2022-08-15",
+"number": 422,
+"solution": "POKER",
+"editor": ""
+},
+{
+"date": "2022-08-16",
+"number": 423,
+"solution": "GRUEL",
+"editor": ""
+},
+{
+"date": "2022-08-17",
+"number": 424,
+"solution": "TWICE",
+"editor": ""
+},
+{
+"date": "2022-08-18",
+"number": 425,
+"solution": "TWANG",
+"editor": ""
+},
+{
+"date": "2022-08-19",
+"number": 426,
+"solution": "SHRUG",
+"editor": ""
+},
+{
+"date": "2022-08-20",
+"number": 427,
+"solution": "TREAT",
+"editor": ""
+},
+{
+"date": "2022-08-21",
+"number": 428,
+"solution": "WASTE",
+"editor": ""
+},
+{
+"date": "2022-08-22",
+"number": 429,
+"solution": "MERIT",
+"editor": ""
+},
+{
+"date": "2022-08-23",
+"number": 430,
+"solution": "WOVEN",
+"editor": ""
+},
+{
+"date": "2022-08-24",
+"number": 431,
+"solution": "NEEDY",
+"editor": ""
+},
+{
+"date": "2022-08-25",
+"number": 432,
+"solution": "CLOWN",
+"editor": ""
+},
+{
+"date": "2022-08-26",
+"number": 433,
+"solution": "IRONY",
+"editor": ""
+},
+{
+"date": "2022-08-27",
+"number": 434,
+"solution": "RUDER",
+"editor": ""
+},
+{
+"date": "2022-08-28",
+"number": 435,
+"solution": "GAUZE",
+"editor": ""
+},
+{
+"date": "2022-08-29",
+"number": 436,
+"solution": "CHIEF",
+"editor": ""
+},
+{
+"date": "2022-08-30",
+"number": 437,
+"solution": "ONSET",
+"editor": ""
+},
+{
+"date": "2022-08-31",
+"number": 438,
+"solution": "PRIZE",
+"editor": ""
+},
+{
+"date": "2022-09-01",
+"number": 439,
+"solution": "FUNGI",
+"editor": ""
+},
+{
+"date": "2022-09-02",
+"number": 440,
+"solution": "CHARM",
+"editor": ""
+},
+{
+"date": "2022-09-03",
+"number": 441,
+"solution": "GULLY",
+"editor": ""
+},
+{
+"date": "2022-09-04",
+"number": 442,
+"solution": "INTER",
+"editor": ""
+},
+{
+"date": "2022-09-05",
+"number": 443,
+"solution": "WHOOP",
+"editor": ""
+},
+{
+"date": "2022-09-06",
+"number": 444,
+"solution": "TAUNT",
+"editor": ""
+},
+{
+"date": "2022-09-07",
+"number": 445,
+"solution": "LEERY",
+"editor": ""
+},
+{
+"date": "2022-09-08",
+"number": 446,
+"solution": "CLASS",
+"editor": ""
+},
+{
+"date": "2022-09-09",
+"number": 447,
+"solution": "THEME",
+"editor": ""
+},
+{
+"date": "2022-09-10",
+"number": 448,
+"solution": "LOFTY",
+"editor": ""
+},
+{
+"date": "2022-09-11",
+"number": 449,
+"solution": "TIBIA",
+"editor": ""
+},
+{
+"date": "2022-09-12",
+"number": 450,
+"solution": "BOOZE",
+"editor": ""
+},
+{
+"date": "2022-09-13",
+"number": 451,
+"solution": "ALPHA",
+"editor": ""
+},
+{
+"date": "2022-09-14",
+"number": 452,
+"solution": "THYME",
+"editor": ""
+},
+{
+"date": "2022-09-15",
+"number": 453,
+"solution": "DOUBT",
+"editor": ""
+},
+{
+"date": "2022-09-16",
+"number": 454,
+"solution": "PARER",
+"editor": ""
+},
+{
+"date": "2022-09-17",
+"number": 455,
+"solution": "CHUTE",
+"editor": ""
+},
+{
+"date": "2022-09-18",
+"number": 456,
+"solution": "STICK",
+"editor": ""
+},
+{
+"date": "2022-09-19",
+"number": 457,
+"solution": "TRICE",
+"editor": ""
+},
+{
+"date": "2022-09-20",
+"number": 458,
+"solution": "ALIKE",
+"editor": ""
+},
+{
+"date": "2022-09-21",
+"number": 459,
+"solution": "RECAP",
+"editor": ""
+},
+{
+"date": "2022-09-22",
+"number": 460,
+"solution": "SAINT",
+"editor": ""
+},
+{
+"date": "2022-09-23",
+"number": 461,
+"solution": "GLORY",
+"editor": ""
+},
+{
+"date": "2022-09-24",
+"number": 462,
+"solution": "GRATE",
+"editor": ""
+},
+{
+"date": "2022-09-25",
+"number": 463,
+"solution": "ADMIT",
+"editor": ""
+},
+{
+"date": "2022-09-26",
+"number": 464,
+"solution": "BRISK",
+"editor": ""
+},
+{
+"date": "2022-09-27",
+"number": 465,
+"solution": "SOGGY",
+"editor": ""
+},
+{
+"date": "2022-09-28",
+"number": 466,
+"solution": "USURP",
+"editor": ""
+},
+{
+"date": "2022-09-29",
+"number": 467,
+"solution": "SCALD",
+"editor": ""
+},
+{
+"date": "2022-09-30",
+"number": 468,
+"solution": "SCORN",
+"editor": ""
+},
+{
+"date": "2022-10-01",
+"number": 469,
+"solution": "LEAVE",
+"editor": ""
+},
+{
+"date": "2022-10-02",
+"number": 470,
+"solution": "TWINE",
+"editor": ""
+},
+{
+"date": "2022-10-03",
+"number": 471,
+"solution": "STING",
+"editor": ""
+},
+{
+"date": "2022-10-04",
+"number": 472,
+"solution": "BOUGH",
+"editor": ""
+},
+{
+"date": "2022-10-05",
+"number": 473,
+"solution": "MARSH",
+"editor": ""
+},
+{
+"date": "2022-10-06",
+"number": 474,
+"solution": "SLOTH",
+"editor": ""
+},
+{
+"date": "2022-10-07",
+"number": 475,
+"solution": "DANDY",
+"editor": ""
+},
+{
+"date": "2022-10-08",
+"number": 476,
+"solution": "VIGOR",
+"editor": ""
+},
+{
+"date": "2022-10-09",
+"number": 477,
+"solution": "HOWDY",
+"editor": ""
+},
+{
+"date": "2022-10-10",
+"number": 478,
+"solution": "ENJOY",
+"editor": ""
+},
+{
+"date": "2022-10-11",
+"number": 479,
+"solution": "VALID",
+"editor": ""
+},
+{
+"date": "2022-10-12",
+"number": 480,
+"solution": "IONIC",
+"editor": ""
+},
+{
+"date": "2022-10-13",
+"number": 481,
+"solution": "EQUAL",
+"editor": ""
+},
+{
+"date": "2022-10-14",
+"number": 482,
+"solution": "FLOOR",
+"editor": ""
+},
+{
+"date": "2022-10-15",
+"number": 483,
+"solution": "CATCH",
+"editor": ""
+},
+{
+"date": "2022-10-16",
+"number": 484,
+"solution": "SPADE",
+"editor": ""
+},
+{
+"date": "2022-10-17",
+"number": 485,
+"solution": "STEIN",
+"editor": ""
+},
+{
+"date": "2022-10-18",
+"number": 486,
+"solution": "EXIST",
+"editor": ""
+},
+{
+"date": "2022-10-19",
+"number": 487,
+"solution": "QUIRK",
+"editor": ""
+},
+{
+"date": "2022-10-20",
+"number": 488,
+"solution": "DENIM",
+"editor": ""
+},
+{
+"date": "2022-10-21",
+"number": 489,
+"solution": "GROVE",
+"editor": ""
+},
+{
+"date": "2022-10-22",
+"number": 490,
+"solution": "SPIEL",
+"editor": ""
+},
+{
+"date": "2022-10-23",
+"number": 491,
+"solution": "MUMMY",
+"editor": ""
+},
+{
+"date": "2022-10-24",
+"number": 492,
+"solution": "FAULT",
+"editor": ""
+},
+{
+"date": "2022-10-25",
+"number": 493,
+"solution": "FOGGY",
+"editor": ""
+},
+{
+"date": "2022-10-26",
+"number": 494,
+"solution": "FLOUT",
+"editor": ""
+},
+{
+"date": "2022-10-27",
+"number": 495,
+"solution": "CARRY",
+"editor": ""
+},
+{
+"date": "2022-10-28",
+"number": 496,
+"solution": "SNEAK",
+"editor": ""
+},
+{
+"date": "2022-10-29",
+"number": 497,
+"solution": "LIBEL",
+"editor": ""
+},
+{
+"date": "2022-10-30",
+"number": 498,
+"solution": "WALTZ",
+"editor": ""
+},
+{
+"date": "2022-10-31",
+"number": 499,
+"solution": "APTLY",
+"editor": ""
+},
+{
+"date": "2022-11-01",
+"number": 500,
+"solution": "PINEY",
+"editor": ""
+},
+{
+"date": "2022-11-02",
+"number": 501,
+"solution": "INEPT",
+"editor": ""
+},
+{
+"date": "2022-11-03",
+"number": 502,
+"solution": "ALOUD",
+"editor": ""
+},
+{
+"date": "2022-11-04",
+"number": 503,
+"solution": "PHOTO",
+"editor": ""
+},
+{
+"date": "2022-11-05",
+"number": 504,
+"solution": "DREAM",
+"editor": ""
+},
+{
+"date": "2022-11-06",
+"number": 505,
+"solution": "STALE",
+"editor": ""
+},
+{
+"date": "2022-11-07",
+"number": 506,
+"solution": "BEGIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-08",
+"number": 507,
+"solution": "SPELL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-09",
+"number": 508,
+"solution": "RAINY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-10",
+"number": 509,
+"solution": "UNITE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-11",
+"number": 510,
+"solution": "MEDAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-12",
+"number": 511,
+"solution": "VALET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-13",
+"number": 512,
+"solution": "INANE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-14",
+"number": 513,
+"solution": "MAPLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-15",
+"number": 514,
+"solution": "SNARL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-16",
+"number": 515,
+"solution": "BAKER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-17",
+"number": 516,
+"solution": "THERE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-18",
+"number": 517,
+"solution": "GLYPH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-19",
+"number": 518,
+"solution": "AVERT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-20",
+"number": 519,
+"solution": "BRAVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-21",
+"number": 520,
+"solution": "AXIOM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-22",
+"number": 521,
+"solution": "PRIME",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-23",
+"number": 522,
+"solution": "DRIVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-24",
+"number": 523,
+"solution": "FEAST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-25",
+"number": 524,
+"solution": "ITCHY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-26",
+"number": 525,
+"solution": "CLEAN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-27",
+"number": 526,
+"solution": "HAPPY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-28",
+"number": 527,
+"solution": "TEPID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-29",
+"number": 528,
+"solution": "UNDUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-11-30",
+"number": 529,
+"solution": "STUDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-01",
+"number": 530,
+"solution": "EJECT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-02",
+"number": 531,
+"solution": "CHAFE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-03",
+"number": 532,
+"solution": "TORSO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-04",
+"number": 533,
+"solution": "ADORE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-05",
+"number": 534,
+"solution": "WOKEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-06",
+"number": 535,
+"solution": "AMBER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-07",
+"number": 536,
+"solution": "JOUST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-08",
+"number": 537,
+"solution": "INFER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-09",
+"number": 538,
+"solution": "BRAID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-10",
+"number": 539,
+"solution": "KNOCK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-11",
+"number": 540,
+"solution": "NAIVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-12",
+"number": 541,
+"solution": "APPLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-13",
+"number": 542,
+"solution": "SPOKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-14",
+"number": 543,
+"solution": "USUAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-15",
+"number": 544,
+"solution": "RIVAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-16",
+"number": 545,
+"solution": "PROBE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-17",
+"number": 546,
+"solution": "CHORD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-18",
+"number": 547,
+"solution": "TAPER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-19",
+"number": 548,
+"solution": "SLATE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-20",
+"number": 549,
+"solution": "THIRD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-21",
+"number": 550,
+"solution": "LUNAR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-22",
+"number": 551,
+"solution": "EXCEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-23",
+"number": 552,
+"solution": "AORTA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-24",
+"number": 553,
+"solution": "POISE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-25",
+"number": 554,
+"solution": "EXTRA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-26",
+"number": 555,
+"solution": "JUDGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-27",
+"number": 556,
+"solution": "CONDO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-28",
+"number": 557,
+"solution": "IMPEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-29",
+"number": 558,
+"solution": "HAVOC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-30",
+"number": 559,
+"solution": "MOLAR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2022-12-31",
+"number": 560,
+"solution": "MANLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-01",
+"number": 561,
+"solution": "WHINE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-02",
+"number": 562,
+"solution": "SKIRT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-03",
+"number": 563,
+"solution": "ANTIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-04",
+"number": 564,
+"solution": "LAYER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-05",
+"number": 565,
+"solution": "SLEEK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-06",
+"number": 566,
+"solution": "BELIE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-07",
+"number": 567,
+"solution": "LEMON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-08",
+"number": 568,
+"solution": "OPERA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-09",
+"number": 569,
+"solution": "PIXIE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-10",
+"number": 570,
+"solution": "GRIMY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-11",
+"number": 571,
+"solution": "SEDAN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-12",
+"number": 572,
+"solution": "LEAPT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-13",
+"number": 573,
+"solution": "HUMAN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-14",
+"number": 574,
+"solution": "KOALA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-15",
+"number": 575,
+"solution": "SPIRE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-16",
+"number": 576,
+"solution": "FROCK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-17",
+"number": 577,
+"solution": "ADOPT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-18",
+"number": 578,
+"solution": "CHARD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-19",
+"number": 579,
+"solution": "MUCKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-20",
+"number": 580,
+"solution": "ALTER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-21",
+"number": 581,
+"solution": "BLURB",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-22",
+"number": 582,
+"solution": "MATEY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-23",
+"number": 583,
+"solution": "ELUDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-24",
+"number": 584,
+"solution": "COUNT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-25",
+"number": 585,
+"solution": "MAIZE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-26",
+"number": 586,
+"solution": "BEEFY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-27",
+"number": 587,
+"solution": "WORRY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-28",
+"number": 588,
+"solution": "FLIRT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-29",
+"number": 589,
+"solution": "FISHY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-30",
+"number": 590,
+"solution": "CRAVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-01-31",
+"number": 591,
+"solution": "CROSS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-01",
+"number": 592,
+"solution": "SCOLD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-02",
+"number": 593,
+"solution": "SHIRK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-03",
+"number": 594,
+"solution": "TASTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-04",
+"number": 595,
+"solution": "UNLIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-05",
+"number": 596,
+"solution": "DANCE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-06",
+"number": 597,
+"solution": "NINTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-07",
+"number": 598,
+"solution": "APPLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-08",
+"number": 599,
+"solution": "FLAIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-09",
+"number": 600,
+"solution": "STAGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-10",
+"number": 601,
+"solution": "HEADY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-11",
+"number": 602,
+"solution": "DEBUG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-12",
+"number": 603,
+"solution": "GIANT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-13",
+"number": 604,
+"solution": "USAGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-14",
+"number": 605,
+"solution": "SOUND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-15",
+"number": 606,
+"solution": "SALSA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-16",
+"number": 607,
+"solution": "MAGIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-17",
+"number": 608,
+"solution": "CACHE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-18",
+"number": 609,
+"solution": "AVAIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-19",
+"number": 610,
+"solution": "KIOSK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-20",
+"number": 611,
+"solution": "SWEAT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-21",
+"number": 612,
+"solution": "RUDDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-22",
+"number": 613,
+"solution": "RIPER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-23",
+"number": 614,
+"solution": "VAGUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-24",
+"number": 615,
+"solution": "ARBOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-25",
+"number": 616,
+"solution": "FIFTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-26",
+"number": 617,
+"solution": "SYRUP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-27",
+"number": 618,
+"solution": "WORSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-02-28",
+"number": 619,
+"solution": "POLKA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-01",
+"number": 620,
+"solution": "MOOSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-02",
+"number": 621,
+"solution": "ABOVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-03",
+"number": 622,
+"solution": "SQUAT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-04",
+"number": 623,
+"solution": "TREND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-05",
+"number": 624,
+"solution": "TOXIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-06",
+"number": 625,
+"solution": "PINKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-07",
+"number": 626,
+"solution": "HORSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-08",
+"number": 627,
+"solution": "REGAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-09",
+"number": 628,
+"solution": "WHERE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-10",
+"number": 629,
+"solution": "REVEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-11",
+"number": 630,
+"solution": "EMAIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-12",
+"number": 631,
+"solution": "BIRTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-13",
+"number": 632,
+"solution": "BLAME",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-14",
+"number": 633,
+"solution": "SURLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-15",
+"number": 634,
+"solution": "SWEEP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-16",
+"number": 635,
+"solution": "CIDER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-17",
+"number": 636,
+"solution": "MEALY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-18",
+"number": 637,
+"solution": "YACHT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-19",
+"number": 638,
+"solution": "CREDO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-20",
+"number": 639,
+"solution": "GLOVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-21",
+"number": 640,
+"solution": "TOUGH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-22",
+"number": 641,
+"solution": "DUVET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-23",
+"number": 642,
+"solution": "STAID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-24",
+"number": 643,
+"solution": "GROUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-25",
+"number": 644,
+"solution": "VOTER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-26",
+"number": 645,
+"solution": "UNTIE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-27",
+"number": 646,
+"solution": "GUANO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-28",
+"number": 647,
+"solution": "HURRY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-29",
+"number": 648,
+"solution": "BESET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-30",
+"number": 649,
+"solution": "BREAD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-03-31",
+"number": 650,
+"solution": "EVERY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-01",
+"number": 651,
+"solution": "MARCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-02",
+"number": 652,
+"solution": "STOCK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-03",
+"number": 653,
+"solution": "FLORA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-04",
+"number": 654,
+"solution": "RATIO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-05",
+"number": 655,
+"solution": "SMASH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-06",
+"number": 656,
+"solution": "LEAFY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-07",
+"number": 657,
+"solution": "LOCUS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-08",
+"number": 658,
+"solution": "LEDGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-09",
+"number": 659,
+"solution": "SNAFU",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-10",
+"number": 660,
+"solution": "UNDER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-11",
+"number": 661,
+"solution": "QUALM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-12",
+"number": 662,
+"solution": "BORAX",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-13",
+"number": 663,
+"solution": "CARAT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-14",
+"number": 664,
+"solution": "THIEF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-15",
+"number": 665,
+"solution": "AGONY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-16",
+"number": 666,
+"solution": "DWELT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-17",
+"number": 667,
+"solution": "WHIFF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-18",
+"number": 668,
+"solution": "HOUND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-19",
+"number": 669,
+"solution": "THUMP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-20",
+"number": 670,
+"solution": "PLATE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-21",
+"number": 671,
+"solution": "KAYAK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-22",
+"number": 672,
+"solution": "BROKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-23",
+"number": 673,
+"solution": "UNZIP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-24",
+"number": 674,
+"solution": "DITTO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-25",
+"number": 675,
+"solution": "JOKER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-26",
+"number": 676,
+"solution": "METRO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-27",
+"number": 677,
+"solution": "LOGIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-28",
+"number": 678,
+"solution": "CIRCA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-29",
+"number": 679,
+"solution": "CEDAR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-04-30",
+"number": 680,
+"solution": "PLAZA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-01",
+"number": 681,
+"solution": "RANGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-02",
+"number": 682,
+"solution": "SULKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-03",
+"number": 683,
+"solution": "HORDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-04",
+"number": 684,
+"solution": "GUPPY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-05",
+"number": 685,
+"solution": "BELOW",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-06",
+"number": 686,
+"solution": "ANGER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-07",
+"number": 687,
+"solution": "GHOUL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-08",
+"number": 688,
+"solution": "AGLOW",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-09",
+"number": 689,
+"solution": "COCOA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-10",
+"number": 690,
+"solution": "ETHIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-11",
+"number": 691,
+"solution": "BROOM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-12",
+"number": 692,
+"solution": "SNACK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-13",
+"number": 693,
+"solution": "ACRID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-14",
+"number": 694,
+"solution": "SCARF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-15",
+"number": 695,
+"solution": "CANOE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-16",
+"number": 696,
+"solution": "LATTE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-17",
+"number": 697,
+"solution": "PLANK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-18",
+"number": 698,
+"solution": "SHORN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-19",
+"number": 699,
+"solution": "GRIEF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-20",
+"number": 700,
+"solution": "FLASK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-21",
+"number": 701,
+"solution": "BRASH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-22",
+"number": 702,
+"solution": "IGLOO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-23",
+"number": 703,
+"solution": "CLERK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-24",
+"number": 704,
+"solution": "UTTER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-25",
+"number": 705,
+"solution": "BAGEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-26",
+"number": 706,
+"solution": "SWINE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-27",
+"number": 707,
+"solution": "RAMEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-28",
+"number": 708,
+"solution": "SKIMP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-29",
+"number": 709,
+"solution": "MOUSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-30",
+"number": 710,
+"solution": "KNEEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-05-31",
+"number": 711,
+"solution": "AGILE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-01",
+"number": 712,
+"solution": "JAZZY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-02",
+"number": 713,
+"solution": "HUMID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-03",
+"number": 714,
+"solution": "NANNY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-04",
+"number": 715,
+"solution": "BEAST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-05",
+"number": 716,
+"solution": "ENNUI",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-06",
+"number": 717,
+"solution": "SCOUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-07",
+"number": 718,
+"solution": "HATER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-08",
+"number": 719,
+"solution": "CRUMB",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-09",
+"number": 720,
+"solution": "BALSA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-10",
+"number": 721,
+"solution": "AGAIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-11",
+"number": 722,
+"solution": "GUARD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-12",
+"number": 723,
+"solution": "WRONG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-13",
+"number": 724,
+"solution": "PLUNK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-14",
+"number": 725,
+"solution": "CRIME",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-15",
+"number": 726,
+"solution": "MAYBE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-16",
+"number": 727,
+"solution": "STRAP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-17",
+"number": 728,
+"solution": "RANCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-18",
+"number": 729,
+"solution": "SHYLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-19",
+"number": 730,
+"solution": "KAZOO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-20",
+"number": 731,
+"solution": "FROST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-21",
+"number": 732,
+"solution": "CRANE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-22",
+"number": 733,
+"solution": "TASTE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-23",
+"number": 734,
+"solution": "COVET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-24",
+"number": 735,
+"solution": "GRAND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-25",
+"number": 736,
+"solution": "RODEO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-26",
+"number": 737,
+"solution": "GUEST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-27",
+"number": 738,
+"solution": "ABOUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-28",
+"number": 739,
+"solution": "TRACT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-29",
+"number": 740,
+"solution": "DINER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-06-30",
+"number": 741,
+"solution": "STRAW",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-01",
+"number": 742,
+"solution": "BLEEP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-02",
+"number": 743,
+"solution": "MOSSY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-03",
+"number": 744,
+"solution": "HOTEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-04",
+"number": 745,
+"solution": "IRATE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-05",
+"number": 746,
+"solution": "VENOM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-06",
+"number": 747,
+"solution": "WINDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-07",
+"number": 748,
+"solution": "DONUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-08",
+"number": 749,
+"solution": "COWER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-09",
+"number": 750,
+"solution": "ENTER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-10",
+"number": 751,
+"solution": "FOLLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-11",
+"number": 752,
+"solution": "EARTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-12",
+"number": 753,
+"solution": "WHIRL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-13",
+"number": 754,
+"solution": "BARGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-14",
+"number": 755,
+"solution": "FIEND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-15",
+"number": 756,
+"solution": "CRONE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-16",
+"number": 757,
+"solution": "TOPAZ",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-17",
+"number": 758,
+"solution": "DROOP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-18",
+"number": 759,
+"solution": "FLYER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-19",
+"number": 760,
+"solution": "TONIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-20",
+"number": 761,
+"solution": "FLANK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-21",
+"number": 762,
+"solution": "BURLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-22",
+"number": 763,
+"solution": "FROZE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-23",
+"number": 764,
+"solution": "WHALE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-24",
+"number": 765,
+"solution": "HOBBY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-25",
+"number": 766,
+"solution": "WHEEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-26",
+"number": 767,
+"solution": "HEART",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-27",
+"number": 768,
+"solution": "DISCO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-28",
+"number": 769,
+"solution": "ETHOS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-29",
+"number": 770,
+"solution": "CURLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-30",
+"number": 771,
+"solution": "BATHE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-07-31",
+"number": 772,
+"solution": "STYLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-01",
+"number": 773,
+"solution": "TENTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-02",
+"number": 774,
+"solution": "BEGET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-03",
+"number": 775,
+"solution": "PARTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-04",
+"number": 776,
+"solution": "CHART",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-05",
+"number": 777,
+"solution": "ANODE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-06",
+"number": 778,
+"solution": "POLYP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-07",
+"number": 779,
+"solution": "BROOK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-08",
+"number": 780,
+"solution": "BULLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-09",
+"number": 781,
+"solution": "LOVER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-10",
+"number": 782,
+"solution": "EMPTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-11",
+"number": 783,
+"solution": "HELLO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-12",
+"number": 784,
+"solution": "QUICK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-13",
+"number": 785,
+"solution": "WRATH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-14",
+"number": 786,
+"solution": "SNAKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-15",
+"number": 787,
+"solution": "INDEX",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-16",
+"number": 788,
+"solution": "SCRUB",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-17",
+"number": 789,
+"solution": "AMISS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-18",
+"number": 790,
+"solution": "EXACT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-19",
+"number": 791,
+"solution": "MAGMA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-20",
+"number": 792,
+"solution": "QUEST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-21",
+"number": 793,
+"solution": "BEACH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-22",
+"number": 794,
+"solution": "SPICE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-23",
+"number": 795,
+"solution": "VERVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-24",
+"number": 796,
+"solution": "WORDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-25",
+"number": 797,
+"solution": "OCEAN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-26",
+"number": 798,
+"solution": "CHOIR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-27",
+"number": 799,
+"solution": "PEACE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-28",
+"number": 800,
+"solution": "WRITE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-29",
+"number": 801,
+"solution": "CAPER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-30",
+"number": 802,
+"solution": "AUDIO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-08-31",
+"number": 803,
+"solution": "BRIDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-01",
+"number": 804,
+"solution": "SPACE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-02",
+"number": 805,
+"solution": "ONION",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-03",
+"number": 806,
+"solution": "AWAIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-04",
+"number": 807,
+"solution": "GIDDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-05",
+"number": 808,
+"solution": "BIRCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-06",
+"number": 809,
+"solution": "GNASH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-07",
+"number": 810,
+"solution": "DWELL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-08",
+"number": 811,
+"solution": "ROUSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-09",
+"number": 812,
+"solution": "LUCKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-10",
+"number": 813,
+"solution": "QUOTE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-11",
+"number": 814,
+"solution": "OLDER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-12",
+"number": 815,
+"solution": "WHISK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-13",
+"number": 816,
+"solution": "CLEAR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-14",
+"number": 817,
+"solution": "RAYON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-15",
+"number": 818,
+"solution": "EXERT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-16",
+"number": 819,
+"solution": "ANGEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-17",
+"number": 820,
+"solution": "MUSIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-18",
+"number": 821,
+"solution": "FRANK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-19",
+"number": 822,
+"solution": "CLOSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-20",
+"number": 823,
+"solution": "SNARE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-21",
+"number": 824,
+"solution": "STONE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-22",
+"number": 825,
+"solution": "BRUSH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-23",
+"number": 826,
+"solution": "CAROL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-24",
+"number": 827,
+"solution": "RIGHT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-25",
+"number": 828,
+"solution": "ROCKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-26",
+"number": 829,
+"solution": "LOYAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-27",
+"number": 830,
+"solution": "SMILE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-28",
+"number": 831,
+"solution": "COACH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-29",
+"number": 832,
+"solution": "AZURE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-09-30",
+"number": 833,
+"solution": "DADDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-01",
+"number": 834,
+"solution": "BERET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-02",
+"number": 835,
+"solution": "MERRY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-03",
+"number": 836,
+"solution": "WHILE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-04",
+"number": 837,
+"solution": "SPURT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-05",
+"number": 838,
+"solution": "BUNCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-06",
+"number": 839,
+"solution": "CHIME",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-07",
+"number": 840,
+"solution": "VIOLA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-08",
+"number": 841,
+"solution": "BINGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-09",
+"number": 842,
+"solution": "TRUTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-10",
+"number": 843,
+"solution": "SNAIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-11",
+"number": 844,
+"solution": "SKUNK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-12",
+"number": 845,
+"solution": "KNELT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-13",
+"number": 846,
+"solution": "UNCLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-14",
+"number": 847,
+"solution": "AGENT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-15",
+"number": 848,
+"solution": "LEAKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-16",
+"number": 849,
+"solution": "GRAPH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-17",
+"number": 850,
+"solution": "ADULT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-18",
+"number": 851,
+"solution": "MERCY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-19",
+"number": 852,
+"solution": "SPLAT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-20",
+"number": 853,
+"solution": "OCCUR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-21",
+"number": 854,
+"solution": "SMIRK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-22",
+"number": 855,
+"solution": "GIVEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-23",
+"number": 856,
+"solution": "TEMPO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-24",
+"number": 857,
+"solution": "CAUSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-25",
+"number": 858,
+"solution": "RETRY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-26",
+"number": 859,
+"solution": "PIQUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-27",
+"number": 860,
+"solution": "NOBLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-28",
+"number": 861,
+"solution": "MASON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-29",
+"number": 862,
+"solution": "PHONY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-30",
+"number": 863,
+"solution": "GRAIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-10-31",
+"number": 864,
+"solution": "BLEAK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-01",
+"number": 865,
+"solution": "NOISE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-02",
+"number": 866,
+"solution": "UNTIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-03",
+"number": 867,
+"solution": "ARDOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-04",
+"number": 868,
+"solution": "MANIA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-05",
+"number": 869,
+"solution": "FLARE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-06",
+"number": 870,
+"solution": "TRADE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-07",
+"number": 871,
+"solution": "LIMIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-08",
+"number": 872,
+"solution": "NINJA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-09",
+"number": 873,
+"solution": "GLAZE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-10",
+"number": 874,
+"solution": "LEASH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-11",
+"number": 875,
+"solution": "ACTOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-12",
+"number": 876,
+"solution": "MEANT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-13",
+"number": 877,
+"solution": "GREEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-14",
+"number": 878,
+"solution": "SASSY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-15",
+"number": 879,
+"solution": "SIGHT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-16",
+"number": 880,
+"solution": "TRUST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-17",
+"number": 881,
+"solution": "TARDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-18",
+"number": 882,
+"solution": "THINK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-19",
+"number": 883,
+"solution": "QUEUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-20",
+"number": 884,
+"solution": "CANDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-21",
+"number": 885,
+"solution": "PIANO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-22",
+"number": 886,
+"solution": "PIXEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-23",
+"number": 887,
+"solution": "QUEEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-24",
+"number": 888,
+"solution": "THROW",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-25",
+"number": 889,
+"solution": "GUIDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-26",
+"number": 890,
+"solution": "SOLID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-27",
+"number": 891,
+"solution": "TAWNY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-28",
+"number": 892,
+"solution": "SCOPE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-29",
+"number": 893,
+"solution": "SUSHI",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-11-30",
+"number": 894,
+"solution": "RESIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-01",
+"number": 895,
+"solution": "TAKEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-02",
+"number": 896,
+"solution": "GENRE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-03",
+"number": 897,
+"solution": "ADAPT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-04",
+"number": 898,
+"solution": "WORST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-05",
+"number": 899,
+"solution": "YOUNG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-06",
+"number": 900,
+"solution": "WOMAN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-07",
+"number": 901,
+"solution": "SLEEP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-08",
+"number": 902,
+"solution": "SHARP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-09",
+"number": 903,
+"solution": "SHIFT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-10",
+"number": 904,
+"solution": "CHAIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-11",
+"number": 905,
+"solution": "HOUSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-12",
+"number": 906,
+"solution": "THESE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-13",
+"number": 907,
+"solution": "SPENT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-14",
+"number": 908,
+"solution": "WOULD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-15",
+"number": 909,
+"solution": "TOPIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-16",
+"number": 910,
+"solution": "GLOBE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-17",
+"number": 911,
+"solution": "BACON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-18",
+"number": 912,
+"solution": "FUNNY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-19",
+"number": 913,
+"solution": "TABLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-20",
+"number": 914,
+"solution": "SMALL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-21",
+"number": 915,
+"solution": "BUILT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-22",
+"number": 916,
+"solution": "TOUCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-23",
+"number": 917,
+"solution": "SLOPE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-24",
+"number": 918,
+"solution": "GRACE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-25",
+"number": 919,
+"solution": "EVOKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-26",
+"number": 920,
+"solution": "PHONE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-27",
+"number": 921,
+"solution": "DAISY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-28",
+"number": 922,
+"solution": "LEARN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-29",
+"number": 923,
+"solution": "CHILD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-30",
+"number": 924,
+"solution": "THREE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2023-12-31",
+"number": 925,
+"solution": "SALTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-01",
+"number": 926,
+"solution": "MURAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-02",
+"number": 927,
+"solution": "AGING",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-03",
+"number": 928,
+"solution": "TWIRL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-04",
+"number": 929,
+"solution": "SCANT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-05",
+"number": 930,
+"solution": "LUNGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-06",
+"number": 931,
+"solution": "CABLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-07",
+"number": 932,
+"solution": "STONY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-08",
+"number": 933,
+"solution": "FINAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-09",
+"number": 934,
+"solution": "LINER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-10",
+"number": 935,
+"solution": "THREW",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-11",
+"number": 936,
+"solution": "BRIEF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-12",
+"number": 937,
+"solution": "ROUTE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-13",
+"number": 938,
+"solution": "HEARD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-14",
+"number": 939,
+"solution": "DOING",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-15",
+"number": 940,
+"solution": "LUNCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-16",
+"number": 941,
+"solution": "BLOND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-17",
+"number": 942,
+"solution": "COURT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-18",
+"number": 943,
+"solution": "STOLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-19",
+"number": 944,
+"solution": "THING",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-20",
+"number": 945,
+"solution": "LARGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-21",
+"number": 946,
+"solution": "NORTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-22",
+"number": 947,
+"solution": "TWEAK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-23",
+"number": 948,
+"solution": "STILL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-24",
+"number": 949,
+"solution": "RELIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-25",
+"number": 950,
+"solution": "BLOCK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-26",
+"number": 951,
+"solution": "ALOOF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-27",
+"number": 952,
+"solution": "SNAKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-28",
+"number": 953,
+"solution": "EMBER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-29",
+"number": 954,
+"solution": "LEGGY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-30",
+"number": 955,
+"solution": "EXPEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-01-31",
+"number": 956,
+"solution": "BULKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-01",
+"number": 957,
+"solution": "ALIVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-02",
+"number": 958,
+"solution": "CLEFT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-03",
+"number": 959,
+"solution": "MICRO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-04",
+"number": 960,
+"solution": "VERGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-05",
+"number": 961,
+"solution": "REPEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-06",
+"number": 962,
+"solution": "WHICH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-07",
+"number": 963,
+"solution": "AFTER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-08",
+"number": 964,
+"solution": "PLACE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-09",
+"number": 965,
+"solution": "STIFF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-10",
+"number": 966,
+"solution": "FRIED",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-11",
+"number": 967,
+"solution": "NEVER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-12",
+"number": 968,
+"solution": "PASTA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-13",
+"number": 969,
+"solution": "SCRAM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-14",
+"number": 970,
+"solution": "TALON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-15",
+"number": 971,
+"solution": "ASCOT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-16",
+"number": 972,
+"solution": "STASH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-17",
+"number": 973,
+"solution": "PSALM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-18",
+"number": 974,
+"solution": "RIDGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-19",
+"number": 975,
+"solution": "PRICE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-20",
+"number": 976,
+"solution": "MATCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-21",
+"number": 977,
+"solution": "BUILD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-22",
+"number": 978,
+"solution": "HEAVY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-23",
+"number": 979,
+"solution": "APART",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-24",
+"number": 980,
+"solution": "PIPER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-25",
+"number": 981,
+"solution": "SMITH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-26",
+"number": 982,
+"solution": "OFTEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-27",
+"number": 983,
+"solution": "SENSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-28",
+"number": 984,
+"solution": "DEVIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-02-29",
+"number": 985,
+"solution": "IMAGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-01",
+"number": 986,
+"solution": "FORTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-02",
+"number": 987,
+"solution": "URBAN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-03",
+"number": 988,
+"solution": "STATE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-04",
+"number": 989,
+"solution": "FLAME",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-05",
+"number": 990,
+"solution": "HUNCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-06",
+"number": 991,
+"solution": "TEARY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-07",
+"number": 992,
+"solution": "CLONE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-08",
+"number": 993,
+"solution": "EARLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-09",
+"number": 994,
+"solution": "CHEER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-10",
+"number": 995,
+"solution": "GRASP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-11",
+"number": 996,
+"solution": "PESKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-12",
+"number": 997,
+"solution": "HEAVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-13",
+"number": 998,
+"solution": "LOCAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-14",
+"number": 999,
+"solution": "SINCE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-15",
+"number": 1000,
+"solution": "ERUPT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-16",
+"number": 1001,
+"solution": "TOXIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-17",
+"number": 1002,
+"solution": "SNORT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-18",
+"number": 1003,
+"solution": "SPELT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-19",
+"number": 1004,
+"solution": "ABIDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-20",
+"number": 1005,
+"solution": "LINGO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-21",
+"number": 1006,
+"solution": "SHADE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-22",
+"number": 1007,
+"solution": "DECAY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-23",
+"number": 1008,
+"solution": "RISEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-24",
+"number": 1009,
+"solution": "TOWEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-25",
+"number": 1010,
+"solution": "SALLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-26",
+"number": 1011,
+"solution": "MAYOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-27",
+"number": 1012,
+"solution": "STUNG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-28",
+"number": 1013,
+"solution": "SPEAK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-29",
+"number": 1014,
+"solution": "REALM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-30",
+"number": 1015,
+"solution": "FORCE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-03-31",
+"number": 1016,
+"solution": "TABOO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-01",
+"number": 1017,
+"solution": "FROND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-02",
+"number": 1018,
+"solution": "SERUM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-03",
+"number": 1019,
+"solution": "PLAIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-04",
+"number": 1020,
+"solution": "CLIMB",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-05",
+"number": 1021,
+"solution": "WRIST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-06",
+"number": 1022,
+"solution": "FINCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-07",
+"number": 1023,
+"solution": "VOILA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-08",
+"number": 1024,
+"solution": "BREED",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-09",
+"number": 1025,
+"solution": "MERGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-10",
+"number": 1026,
+"solution": "BROTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-11",
+"number": 1027,
+"solution": "LOUSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-12",
+"number": 1028,
+"solution": "WHINY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-13",
+"number": 1029,
+"solution": "STEEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-14",
+"number": 1030,
+"solution": "BLIMP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-15",
+"number": 1031,
+"solution": "EQUIP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-16",
+"number": 1032,
+"solution": "SHANK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-17",
+"number": 1033,
+"solution": "TITHE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-18",
+"number": 1034,
+"solution": "FACET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-19",
+"number": 1035,
+"solution": "RAISE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-20",
+"number": 1036,
+"solution": "LUCID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-21",
+"number": 1037,
+"solution": "JOLLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-22",
+"number": 1038,
+"solution": "LASER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-23",
+"number": 1039,
+"solution": "ROVER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-24",
+"number": 1040,
+"solution": "OVERT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-25",
+"number": 1041,
+"solution": "INTRO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-26",
+"number": 1042,
+"solution": "VAPID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-27",
+"number": 1043,
+"solution": "GLEAM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-28",
+"number": 1044,
+"solution": "PRUNE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-29",
+"number": 1045,
+"solution": "CRAFT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-04-30",
+"number": 1046,
+"solution": "PROWL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-01",
+"number": 1047,
+"solution": "DIARY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-02",
+"number": 1048,
+"solution": "SLICE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-03",
+"number": 1049,
+"solution": "EBONY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-04",
+"number": 1050,
+"solution": "VALUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-05",
+"number": 1051,
+"solution": "DECAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-06",
+"number": 1052,
+"solution": "SHAVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-07",
+"number": 1053,
+"solution": "MUSTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-08",
+"number": 1054,
+"solution": "PIOUS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-09",
+"number": 1055,
+"solution": "JERKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-10",
+"number": 1056,
+"solution": "MEDIA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-11",
+"number": 1057,
+"solution": "TIDAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-12",
+"number": 1058,
+"solution": "OUTER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-13",
+"number": 1059,
+"solution": "CUMIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-14",
+"number": 1060,
+"solution": "AMASS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-15",
+"number": 1061,
+"solution": "PINCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-16",
+"number": 1062,
+"solution": "STALL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-17",
+"number": 1063,
+"solution": "TUTOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-18",
+"number": 1064,
+"solution": "BRINY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-19",
+"number": 1065,
+"solution": "HITCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-20",
+"number": 1066,
+"solution": "NICER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-21",
+"number": 1067,
+"solution": "DINGO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-22",
+"number": 1068,
+"solution": "EXALT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-23",
+"number": 1069,
+"solution": "SWISH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-24",
+"number": 1070,
+"solution": "GLIDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-25",
+"number": 1071,
+"solution": "TITAN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-26",
+"number": 1072,
+"solution": "BEVEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-27",
+"number": 1073,
+"solution": "SKIER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-28",
+"number": 1074,
+"solution": "MINUS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-29",
+"number": 1075,
+"solution": "PAPAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-30",
+"number": 1076,
+"solution": "GUMMY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-05-31",
+"number": 1077,
+"solution": "CHAOS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-01",
+"number": 1078,
+"solution": "BASIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-02",
+"number": 1079,
+"solution": "BRAVO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-03",
+"number": 1080,
+"solution": "STARK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-04",
+"number": 1081,
+"solution": "GROOM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-05",
+"number": 1082,
+"solution": "ORGAN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-06",
+"number": 1083,
+"solution": "ETHER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-07",
+"number": 1084,
+"solution": "MELON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-08",
+"number": 1085,
+"solution": "HENCE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-09",
+"number": 1086,
+"solution": "CROWD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-10",
+"number": 1087,
+"solution": "MANGA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-11",
+"number": 1088,
+"solution": "SWUNG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-12",
+"number": 1089,
+"solution": "DETER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-13",
+"number": 1090,
+"solution": "ANGST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-14",
+"number": 1091,
+"solution": "VAULT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-15",
+"number": 1092,
+"solution": "PROUD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-16",
+"number": 1093,
+"solution": "GRIND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-17",
+"number": 1094,
+"solution": "PRIOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-18",
+"number": 1095,
+"solution": "COVER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-19",
+"number": 1096,
+"solution": "TERSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-20",
+"number": 1097,
+"solution": "SCENT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-21",
+"number": 1098,
+"solution": "PAINT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-22",
+"number": 1099,
+"solution": "EDICT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-23",
+"number": 1100,
+"solution": "BUGLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-24",
+"number": 1101,
+"solution": "DOLLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-25",
+"number": 1102,
+"solution": "SAVOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-26",
+"number": 1103,
+"solution": "KNEAD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-27",
+"number": 1104,
+"solution": "ORDER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-28",
+"number": 1105,
+"solution": "DROVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-29",
+"number": 1106,
+"solution": "ZEBRA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-06-30",
+"number": 1107,
+"solution": "BUDDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-01",
+"number": 1108,
+"solution": "ADAGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-02",
+"number": 1109,
+"solution": "INLAY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-03",
+"number": 1110,
+"solution": "THIGH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-04",
+"number": 1111,
+"solution": "DEBUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-05",
+"number": 1112,
+"solution": "CRUSH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-06",
+"number": 1113,
+"solution": "SCOFF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-07",
+"number": 1114,
+"solution": "CANON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-08",
+"number": 1115,
+"solution": "SHAPE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-09",
+"number": 1116,
+"solution": "BLARE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-10",
+"number": 1117,
+"solution": "GAUNT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-11",
+"number": 1118,
+"solution": "CAMEO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-12",
+"number": 1119,
+"solution": "JIFFY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-13",
+"number": 1120,
+"solution": "ENACT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-14",
+"number": 1121,
+"solution": "VIDEO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-15",
+"number": 1122,
+"solution": "SWOON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-16",
+"number": 1123,
+"solution": "DECOY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-17",
+"number": 1124,
+"solution": "QUITE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-18",
+"number": 1125,
+"solution": "NERDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-19",
+"number": 1126,
+"solution": "REFER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-20",
+"number": 1127,
+"solution": "SHAFT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-21",
+"number": 1128,
+"solution": "SPECK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-22",
+"number": 1129,
+"solution": "CADET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-23",
+"number": 1130,
+"solution": "PRONG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-24",
+"number": 1131,
+"solution": "FORTE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-25",
+"number": 1132,
+"solution": "PORCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-26",
+"number": 1133,
+"solution": "AWASH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-27",
+"number": 1134,
+"solution": "JUICE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-28",
+"number": 1135,
+"solution": "SMOCK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-29",
+"number": 1136,
+"solution": "SUPER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-30",
+"number": 1137,
+"solution": "FERAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-07-31",
+"number": 1138,
+"solution": "PENNE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-01",
+"number": 1139,
+"solution": "CHALK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-02",
+"number": 1140,
+"solution": "FLAKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-03",
+"number": 1141,
+"solution": "SCALE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-04",
+"number": 1142,
+"solution": "LOWER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-05",
+"number": 1143,
+"solution": "ENSUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-06",
+"number": 1144,
+"solution": "ANVIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-07",
+"number": 1145,
+"solution": "MACAW",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-08",
+"number": 1146,
+"solution": "SAUCY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-09",
+"number": 1147,
+"solution": "OUNCE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-10",
+"number": 1148,
+"solution": "MEDIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-11",
+"number": 1149,
+"solution": "SCONE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-12",
+"number": 1150,
+"solution": "SKIFF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-13",
+"number": 1151,
+"solution": "NEIGH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-14",
+"number": 1152,
+"solution": "SHORE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-15",
+"number": 1153,
+"solution": "ACORN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-16",
+"number": 1154,
+"solution": "BRACE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-17",
+"number": 1155,
+"solution": "STORM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-18",
+"number": 1156,
+"solution": "LANKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-19",
+"number": 1157,
+"solution": "METER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-20",
+"number": 1158,
+"solution": "DELAY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-21",
+"number": 1159,
+"solution": "MULCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-22",
+"number": 1160,
+"solution": "BRUTE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-23",
+"number": 1161,
+"solution": "LEECH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-24",
+"number": 1162,
+"solution": "FILET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-25",
+"number": 1163,
+"solution": "SKATE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-26",
+"number": 1164,
+"solution": "STAKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-27",
+"number": 1165,
+"solution": "CROWN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-28",
+"number": 1166,
+"solution": "LITHE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-29",
+"number": 1167,
+"solution": "FLUNK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-30",
+"number": 1168,
+"solution": "KNAVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-08-31",
+"number": 1169,
+"solution": "SPOUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-01",
+"number": 1170,
+"solution": "MUSHY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-02",
+"number": 1171,
+"solution": "CAMEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-03",
+"number": 1172,
+"solution": "FAINT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-04",
+"number": 1173,
+"solution": "STERN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-05",
+"number": 1174,
+"solution": "WIDEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-06",
+"number": 1175,
+"solution": "RERUN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-07",
+"number": 1176,
+"solution": "OWNER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-08",
+"number": 1177,
+"solution": "DRAWN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-09",
+"number": 1178,
+"solution": "DEBIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-10",
+"number": 1179,
+"solution": "REBEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-11",
+"number": 1180,
+"solution": "AISLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-12",
+"number": 1181,
+"solution": "BRASS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-13",
+"number": 1182,
+"solution": "HARSH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-14",
+"number": 1183,
+"solution": "BROAD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-15",
+"number": 1184,
+"solution": "RECUR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-16",
+"number": 1185,
+"solution": "HONEY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-17",
+"number": 1186,
+"solution": "BEAUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-18",
+"number": 1187,
+"solution": "FULLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-19",
+"number": 1188,
+"solution": "PRESS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-20",
+"number": 1189,
+"solution": "SMOKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-21",
+"number": 1190,
+"solution": "SEVEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-22",
+"number": 1191,
+"solution": "TEACH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-23",
+"number": 1192,
+"solution": "STEAM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-24",
+"number": 1193,
+"solution": "HANDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-25",
+"number": 1194,
+"solution": "TORCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-26",
+"number": 1195,
+"solution": "THANK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-27",
+"number": 1196,
+"solution": "FAITH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-28",
+"number": 1197,
+"solution": "BRAIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-29",
+"number": 1198,
+"solution": "RIDER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-09-30",
+"number": 1199,
+"solution": "CLOUD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-01",
+"number": 1200,
+"solution": "MODEM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-02",
+"number": 1201,
+"solution": "SHELL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-03",
+"number": 1202,
+"solution": "WAGON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-04",
+"number": 1203,
+"solution": "TITLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-05",
+"number": 1204,
+"solution": "MINER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-06",
+"number": 1205,
+"solution": "LAGER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-07",
+"number": 1206,
+"solution": "FLOUR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-08",
+"number": 1207,
+"solution": "JOINT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-09",
+"number": 1208,
+"solution": "MOMMY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-10",
+"number": 1209,
+"solution": "CARVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-11",
+"number": 1210,
+"solution": "GUSTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-12",
+"number": 1211,
+"solution": "STAIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-13",
+"number": 1212,
+"solution": "PRONE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-14",
+"number": 1213,
+"solution": "GAMUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-15",
+"number": 1214,
+"solution": "CORER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-16",
+"number": 1215,
+"solution": "GRANT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-17",
+"number": 1216,
+"solution": "HALVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-18",
+"number": 1217,
+"solution": "STINT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-19",
+"number": 1218,
+"solution": "FIBER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-20",
+"number": 1219,
+"solution": "DICEY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-21",
+"number": 1220,
+"solution": "SPOON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-22",
+"number": 1221,
+"solution": "SHOUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-23",
+"number": 1222,
+"solution": "GOOFY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-24",
+"number": 1223,
+"solution": "BOSSY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-25",
+"number": 1224,
+"solution": "FROWN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-26",
+"number": 1225,
+"solution": "WREAK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-27",
+"number": 1226,
+"solution": "SANDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-28",
+"number": 1227,
+"solution": "BAWDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-29",
+"number": 1228,
+"solution": "TUNIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-30",
+"number": 1229,
+"solution": "EASEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-10-31",
+"number": 1230,
+"solution": "WEIRD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-01",
+"number": 1231,
+"solution": "SIXTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-02",
+"number": 1232,
+"solution": "SNOOP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-03",
+"number": 1233,
+"solution": "BLAZE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-04",
+"number": 1234,
+"solution": "VINYL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-05",
+"number": 1235,
+"solution": "OCTET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-06",
+"number": 1236,
+"solution": "TRULY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-07",
+"number": 1237,
+"solution": "EVENT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-08",
+"number": 1238,
+"solution": "READY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-09",
+"number": 1239,
+"solution": "SWELL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-10",
+"number": 1240,
+"solution": "INNER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-11",
+"number": 1241,
+"solution": "STOIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-12",
+"number": 1242,
+"solution": "FLOWN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-13",
+"number": 1243,
+"solution": "PRIMP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-14",
+"number": 1244,
+"solution": "UVULA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-15",
+"number": 1245,
+"solution": "TACKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-16",
+"number": 1246,
+"solution": "VISOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-17",
+"number": 1247,
+"solution": "TALLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-18",
+"number": 1248,
+"solution": "FRAIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-19",
+"number": 1249,
+"solution": "GOING",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-20",
+"number": 1250,
+"solution": "NICHE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-21",
+"number": 1251,
+"solution": "SPINE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-22",
+"number": 1252,
+"solution": "PEARL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-23",
+"number": 1253,
+"solution": "JELLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-24",
+"number": 1254,
+"solution": "TWIST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-25",
+"number": 1255,
+"solution": "BROWN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-26",
+"number": 1256,
+"solution": "WITCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-27",
+"number": 1257,
+"solution": "SLANG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-28",
+"number": 1258,
+"solution": "CHOCK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-29",
+"number": 1259,
+"solution": "HIPPO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-11-30",
+"number": 1260,
+"solution": "DOGMA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-01",
+"number": 1261,
+"solution": "MAUVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-02",
+"number": 1262,
+"solution": "GUILE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-03",
+"number": 1263,
+"solution": "SHAKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-04",
+"number": 1264,
+"solution": "CRYPT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-05",
+"number": 1265,
+"solution": "ENDOW",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-06",
+"number": 1266,
+"solution": "SHOVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-07",
+"number": 1267,
+"solution": "HILLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-08",
+"number": 1268,
+"solution": "HYENA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-09",
+"number": 1269,
+"solution": "FLUNG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-10",
+"number": 1270,
+"solution": "PATIO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-11",
+"number": 1271,
+"solution": "PLUMB",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-12",
+"number": 1272,
+"solution": "VYING",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-13",
+"number": 1273,
+"solution": "BOXER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-14",
+"number": 1274,
+"solution": "DROOL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-15",
+"number": 1275,
+"solution": "FUNKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-16",
+"number": 1276,
+"solution": "BOAST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-17",
+"number": 1277,
+"solution": "SCOWL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-18",
+"number": 1278,
+"solution": "HEFTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-19",
+"number": 1279,
+"solution": "STRAY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-20",
+"number": 1280,
+"solution": "FLASH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-21",
+"number": 1281,
+"solution": "BLADE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-22",
+"number": 1282,
+"solution": "BRAWN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-23",
+"number": 1283,
+"solution": "SAUNA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-24",
+"number": 1284,
+"solution": "EAGLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-25",
+"number": 1285,
+"solution": "SHARE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-26",
+"number": 1286,
+"solution": "AFFIX",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-27",
+"number": 1287,
+"solution": "GRAIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-28",
+"number": 1288,
+"solution": "DECRY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-29",
+"number": 1289,
+"solution": "MAMBO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-30",
+"number": 1290,
+"solution": "STARE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2024-12-31",
+"number": 1291,
+"solution": "LEMUR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-01",
+"number": 1292,
+"solution": "NERVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-02",
+"number": 1293,
+"solution": "CHOSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-03",
+"number": 1294,
+"solution": "CHEAP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-04",
+"number": 1295,
+"solution": "RELAX",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-05",
+"number": 1296,
+"solution": "CYBER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-06",
+"number": 1297,
+"solution": "SPRIG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-07",
+"number": 1298,
+"solution": "ATLAS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-08",
+"number": 1299,
+"solution": "DRAFT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-09",
+"number": 1300,
+"solution": "WAFER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-10",
+"number": 1301,
+"solution": "CRAWL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-11",
+"number": 1302,
+"solution": "DINGY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-12",
+"number": 1303,
+"solution": "TOTAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-13",
+"number": 1304,
+"solution": "CLOAK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-14",
+"number": 1305,
+"solution": "FANCY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-15",
+"number": 1306,
+"solution": "KNACK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-16",
+"number": 1307,
+"solution": "FLINT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-17",
+"number": 1308,
+"solution": "PROSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-18",
+"number": 1309,
+"solution": "SILLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-19",
+"number": 1310,
+"solution": "ROWER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-20",
+"number": 1311,
+"solution": "SQUID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-21",
+"number": 1312,
+"solution": "ICING",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-22",
+"number": 1313,
+"solution": "REACH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-23",
+"number": 1314,
+"solution": "UPPER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-24",
+"number": 1315,
+"solution": "CREPE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-25",
+"number": 1316,
+"solution": "CRISP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-26",
+"number": 1317,
+"solution": "SUNNY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-27",
+"number": 1318,
+"solution": "SHUNT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-28",
+"number": 1319,
+"solution": "FEVER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-29",
+"number": 1320,
+"solution": "UDDER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-30",
+"number": 1321,
+"solution": "FALSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-01-31",
+"number": 1322,
+"solution": "TOAST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-01",
+"number": 1323,
+"solution": "RIVET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-02",
+"number": 1324,
+"solution": "CHORE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-03",
+"number": 1325,
+"solution": "REVUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-04",
+"number": 1326,
+"solution": "TOOTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-05",
+"number": 1327,
+"solution": "PEDAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-06",
+"number": 1328,
+"solution": "PUPIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-07",
+"number": 1329,
+"solution": "SWATH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-08",
+"number": 1330,
+"solution": "STEEP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-09",
+"number": 1331,
+"solution": "BONUS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-10",
+"number": 1332,
+"solution": "GOODY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-11",
+"number": 1333,
+"solution": "SCORE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-12",
+"number": 1334,
+"solution": "RAPID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-13",
+"number": 1335,
+"solution": "RUMBA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-14",
+"number": 1336,
+"solution": "DITTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-15",
+"number": 1337,
+"solution": "CROOK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-16",
+"number": 1338,
+"solution": "SUAVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-17",
+"number": 1339,
+"solution": "TRAIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-18",
+"number": 1340,
+"solution": "INDIE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-19",
+"number": 1341,
+"solution": "MADLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-20",
+"number": 1342,
+"solution": "ROACH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-21",
+"number": 1343,
+"solution": "CLOVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-22",
+"number": 1344,
+"solution": "CREAM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-23",
+"number": 1345,
+"solution": "OTTER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-24",
+"number": 1346,
+"solution": "GLAND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-25",
+"number": 1347,
+"solution": "DRYER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-26",
+"number": 1348,
+"solution": "AWARD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-27",
+"number": 1349,
+"solution": "LODGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-02-28",
+"number": 1350,
+"solution": "FUZZY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-01",
+"number": 1351,
+"solution": "HOVER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-02",
+"number": 1352,
+"solution": "DEITY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-03",
+"number": 1353,
+"solution": "SPEAR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-04",
+"number": 1354,
+"solution": "CHECK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-05",
+"number": 1355,
+"solution": "SCRUM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-06",
+"number": 1356,
+"solution": "ALERT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-07",
+"number": 1357,
+"solution": "TROOP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-08",
+"number": 1358,
+"solution": "NAVEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-09",
+"number": 1359,
+"solution": "GREED",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-10",
+"number": 1360,
+"solution": "SPITE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-11",
+"number": 1361,
+"solution": "TRACK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-12",
+"number": 1362,
+"solution": "MANGO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-13",
+"number": 1363,
+"solution": "CHASE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-14",
+"number": 1364,
+"solution": "PIECE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-15",
+"number": 1365,
+"solution": "LADLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-16",
+"number": 1366,
+"solution": "STAMP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-17",
+"number": 1367,
+"solution": "LASSO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-18",
+"number": 1368,
+"solution": "TIMER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-19",
+"number": 1369,
+"solution": "SPARK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-20",
+"number": 1370,
+"solution": "BASTE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-21",
+"number": 1371,
+"solution": "NUDGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-22",
+"number": 1372,
+"solution": "AMBLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-23",
+"number": 1373,
+"solution": "DOPEY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-24",
+"number": 1374,
+"solution": "ANGLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-25",
+"number": 1375,
+"solution": "SHELF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-26",
+"number": 1376,
+"solution": "ELBOW",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-27",
+"number": 1377,
+"solution": "SHEET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-28",
+"number": 1378,
+"solution": "VERSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-29",
+"number": 1379,
+"solution": "SORRY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-30",
+"number": 1380,
+"solution": "QUOTA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-03-31",
+"number": 1381,
+"solution": "BOOTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-01",
+"number": 1382,
+"solution": "JEWEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-02",
+"number": 1383,
+"solution": "CURSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-03",
+"number": 1384,
+"solution": "SHEAR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-04",
+"number": 1385,
+"solution": "KRILL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-05",
+"number": 1386,
+"solution": "FOAMY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-06",
+"number": 1387,
+"solution": "VILLA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-07",
+"number": 1388,
+"solution": "HAZEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-08",
+"number": 1389,
+"solution": "SPARE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-09",
+"number": 1390,
+"solution": "WHEAT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-10",
+"number": 1391,
+"solution": "TURBO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-11",
+"number": 1392,
+"solution": "ARROW",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-12",
+"number": 1393,
+"solution": "NURSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-13",
+"number": 1394,
+"solution": "LAUGH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-14",
+"number": 1395,
+"solution": "CREST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-15",
+"number": 1396,
+"solution": "ASHEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-16",
+"number": 1397,
+"solution": "MORAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-17",
+"number": 1398,
+"solution": "STOOD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-18",
+"number": 1399,
+"solution": "DIRGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-19",
+"number": 1400,
+"solution": "INBOX",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-20",
+"number": 1401,
+"solution": "PATCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-21",
+"number": 1402,
+"solution": "SPATE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-22",
+"number": 1403,
+"solution": "ARTSY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-23",
+"number": 1404,
+"solution": "OZONE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-24",
+"number": 1405,
+"solution": "GENIE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-25",
+"number": 1406,
+"solution": "KNOWN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-26",
+"number": 1407,
+"solution": "CLASH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-27",
+"number": 1408,
+"solution": "WEEDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-28",
+"number": 1409,
+"solution": "DUMMY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-29",
+"number": 1410,
+"solution": "BLISS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-04-30",
+"number": 1411,
+"solution": "IDLER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-01",
+"number": 1412,
+"solution": "ADEPT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-02",
+"number": 1413,
+"solution": "WHOSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-03",
+"number": 1414,
+"solution": "PATSY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-04",
+"number": 1415,
+"solution": "TROUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-05",
+"number": 1416,
+"solution": "SHUSH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-06",
+"number": 1417,
+"solution": "SUITE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-07",
+"number": 1418,
+"solution": "MACHO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-08",
+"number": 1419,
+"solution": "BALMY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-09",
+"number": 1420,
+"solution": "TRIPE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-10",
+"number": 1421,
+"solution": "YEAST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-11",
+"number": 1422,
+"solution": "DOWEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-12",
+"number": 1423,
+"solution": "BICEP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-13",
+"number": 1424,
+"solution": "AWARE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-14",
+"number": 1425,
+"solution": "BONGO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-15",
+"number": 1426,
+"solution": "EAGER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-16",
+"number": 1427,
+"solution": "FIFTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-17",
+"number": 1428,
+"solution": "GROWN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-18",
+"number": 1429,
+"solution": "LIVID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-19",
+"number": 1430,
+"solution": "PITCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-20",
+"number": 1431,
+"solution": "BORNE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-21",
+"number": 1432,
+"solution": "ALARM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-22",
+"number": 1433,
+"solution": "FOLIO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-23",
+"number": 1434,
+"solution": "SHUCK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-24",
+"number": 1435,
+"solution": "SUEDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-25",
+"number": 1436,
+"solution": "GRIFT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-26",
+"number": 1437,
+"solution": "DRONE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-27",
+"number": 1438,
+"solution": "SPORT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-28",
+"number": 1439,
+"solution": "POLAR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-29",
+"number": 1440,
+"solution": "QUASH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-30",
+"number": 1441,
+"solution": "IDIOM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-05-31",
+"number": 1442,
+"solution": "HABIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-01",
+"number": 1443,
+"solution": "ROUGH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-02",
+"number": 1444,
+"solution": "PREEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-03",
+"number": 1445,
+"solution": "ADMIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-04",
+"number": 1446,
+"solution": "CEASE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-05",
+"number": 1447,
+"solution": "DATUM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-06",
+"number": 1448,
+"solution": "EDIFY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-07",
+"number": 1449,
+"solution": "REUSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-08",
+"number": 1450,
+"solution": "LEASE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-09",
+"number": 1451,
+"solution": "BOARD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-10",
+"number": 1452,
+"solution": "TAFFY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-11",
+"number": 1453,
+"solution": "PLAID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-12",
+"number": 1454,
+"solution": "VIXEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-13",
+"number": 1455,
+"solution": "BILGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-14",
+"number": 1456,
+"solution": "GHOST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-15",
+"number": 1457,
+"solution": "QUAIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-16",
+"number": 1458,
+"solution": "PETTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-17",
+"number": 1459,
+"solution": "PRANK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-18",
+"number": 1460,
+"solution": "MUNCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-19",
+"number": 1461,
+"solution": "CURIO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-20",
+"number": 1462,
+"solution": "TAUPE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-21",
+"number": 1463,
+"solution": "GLADE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-22",
+"number": 1464,
+"solution": "THRUM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-23",
+"number": 1465,
+"solution": "ODDLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-24",
+"number": 1466,
+"solution": "ELITE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-25",
+"number": 1467,
+"solution": "COMFY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-26",
+"number": 1468,
+"solution": "OFFER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-27",
+"number": 1469,
+"solution": "PLAIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-28",
+"number": 1470,
+"solution": "STUMP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-29",
+"number": 1471,
+"solution": "WITTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-06-30",
+"number": 1472,
+"solution": "BLINK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-01",
+"number": 1473,
+"solution": "MOLDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-02",
+"number": 1474,
+"solution": "INCUR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-03",
+"number": 1475,
+"solution": "POPPY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-04",
+"number": 1476,
+"solution": "CURVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-05",
+"number": 1477,
+"solution": "BALER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-06",
+"number": 1478,
+"solution": "ATRIA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-07",
+"number": 1479,
+"solution": "STILT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-08",
+"number": 1480,
+"solution": "DREAD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-09",
+"number": 1481,
+"solution": "NOVEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-10",
+"number": 1482,
+"solution": "JUMPY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-11",
+"number": 1483,
+"solution": "BRAND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-12",
+"number": 1484,
+"solution": "EXILE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-13",
+"number": 1485,
+"solution": "GNOME",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-14",
+"number": 1486,
+"solution": "UNDID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-15",
+"number": 1487,
+"solution": "FOIST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-16",
+"number": 1488,
+"solution": "NERVY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-17",
+"number": 1489,
+"solution": "MODAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-18",
+"number": 1490,
+"solution": "LORIS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-19",
+"number": 1491,
+"solution": "SWORD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-20",
+"number": 1492,
+"solution": "BLANK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-21",
+"number": 1493,
+"solution": "TIZZY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-22",
+"number": 1494,
+"solution": "BURNT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-23",
+"number": 1495,
+"solution": "WATER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-24",
+"number": 1496,
+"solution": "QUAKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-25",
+"number": 1497,
+"solution": "GOFER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-26",
+"number": 1498,
+"solution": "HAUNT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-27",
+"number": 1499,
+"solution": "WHOLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-28",
+"number": 1500,
+"solution": "SAVVY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-29",
+"number": 1501,
+"solution": "OMEGA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-30",
+"number": 1502,
+"solution": "ASSAY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-07-31",
+"number": 1503,
+"solution": "FRILL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-01",
+"number": 1504,
+"solution": "BANJO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-02",
+"number": 1505,
+"solution": "DAUNT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-03",
+"number": 1506,
+"solution": "LUMPY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-04",
+"number": 1507,
+"solution": "RIGID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-05",
+"number": 1508,
+"solution": "STORK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-06",
+"number": 1509,
+"solution": "GROAN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-07",
+"number": 1510,
+"solution": "CORAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-08",
+"number": 1511,
+"solution": "IMBUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-09",
+"number": 1512,
+"solution": "NASAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-10",
+"number": 1513,
+"solution": "MINTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-11",
+"number": 1514,
+"solution": "SOUTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-12",
+"number": 1515,
+"solution": "NOMAD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-13",
+"number": 1516,
+"solution": "KEFIR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-14",
+"number": 1517,
+"solution": "KNELL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-15",
+"number": 1518,
+"solution": "LEVEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-16",
+"number": 1519,
+"solution": "MATTE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-17",
+"number": 1520,
+"solution": "LOUSY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-18",
+"number": 1521,
+"solution": "ISSUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-19",
+"number": 1522,
+"solution": "ROWDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-20",
+"number": 1523,
+"solution": "LLAMA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-21",
+"number": 1524,
+"solution": "EXTOL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-22",
+"number": 1525,
+"solution": "RATTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-23",
+"number": 1526,
+"solution": "UNION",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-24",
+"number": 1527,
+"solution": "SPORE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-25",
+"number": 1528,
+"solution": "MIRTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-26",
+"number": 1529,
+"solution": "ANNEX",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-27",
+"number": 1530,
+"solution": "TOWER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-28",
+"number": 1531,
+"solution": "SPLIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-29",
+"number": 1532,
+"solution": "GRAFT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-30",
+"number": 1533,
+"solution": "ELATE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-08-31",
+"number": 1534,
+"solution": "PETAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-01",
+"number": 1535,
+"solution": "LEAST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-02",
+"number": 1536,
+"solution": "MIGHT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-03",
+"number": 1537,
+"solution": "FETCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-04",
+"number": 1538,
+"solution": "BLEND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-05",
+"number": 1539,
+"solution": "DRIFT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-06",
+"number": 1540,
+"solution": "BULGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-07",
+"number": 1541,
+"solution": "TENOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-08",
+"number": 1542,
+"solution": "CHIRP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-09",
+"number": 1543,
+"solution": "TRICK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-10",
+"number": 1544,
+"solution": "POUTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-11",
+"number": 1545,
+"solution": "CHAIR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-12",
+"number": 1546,
+"solution": "THROB",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-13",
+"number": 1547,
+"solution": "NADIR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-14",
+"number": 1548,
+"solution": "NOISY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-15",
+"number": 1549,
+"solution": "ALONG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-16",
+"number": 1550,
+"solution": "LEFTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-17",
+"number": 1551,
+"solution": "TEETH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-18",
+"number": 1552,
+"solution": "KNIFE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-19",
+"number": 1553,
+"solution": "LATER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-20",
+"number": 1554,
+"solution": "DEFER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-21",
+"number": 1555,
+"solution": "COVEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-22",
+"number": 1556,
+"solution": "QUILL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-23",
+"number": 1557,
+"solution": "MOUTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-24",
+"number": 1558,
+"solution": "BLUNT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-25",
+"number": 1559,
+"solution": "DRAPE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-26",
+"number": 1560,
+"solution": "DALLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-27",
+"number": 1561,
+"solution": "FRITZ",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-28",
+"number": 1562,
+"solution": "GOOEY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-29",
+"number": 1563,
+"solution": "CIVIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-09-30",
+"number": 1564,
+"solution": "GEESE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-01",
+"number": 1565,
+"solution": "SPOIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-02",
+"number": 1566,
+"solution": "WIDTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-03",
+"number": 1567,
+"solution": "SPASM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-04",
+"number": 1568,
+"solution": "RELAY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-05",
+"number": 1569,
+"solution": "PLANE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-06",
+"number": 1570,
+"solution": "AMUSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-07",
+"number": 1571,
+"solution": "NYLON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-08",
+"number": 1572,
+"solution": "ANNOY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-09",
+"number": 1573,
+"solution": "HARDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-10",
+"number": 1574,
+"solution": "LEVER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-11",
+"number": 1575,
+"solution": "STACK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-12",
+"number": 1576,
+"solution": "WOUND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-13",
+"number": 1577,
+"solution": "BEARD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-14",
+"number": 1578,
+"solution": "FORUM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-15",
+"number": 1579,
+"solution": "SPOOF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-16",
+"number": 1580,
+"solution": "CATTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-17",
+"number": 1581,
+"solution": "GROSS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-18",
+"number": 1582,
+"solution": "HAVEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-19",
+"number": 1583,
+"solution": "IDEAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-20",
+"number": 1584,
+"solution": "LIMBO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-21",
+"number": 1585,
+"solution": "DETOX",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-22",
+"number": 1586,
+"solution": "STUNT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-23",
+"number": 1587,
+"solution": "DRILL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-24",
+"number": 1588,
+"solution": "TUBER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-25",
+"number": 1589,
+"solution": "GAUGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-26",
+"number": 1590,
+"solution": "PLUMP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-27",
+"number": 1591,
+"solution": "FETID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-28",
+"number": 1592,
+"solution": "HOLLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-29",
+"number": 1593,
+"solution": "GLARE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-30",
+"number": 1594,
+"solution": "LATHE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-10-31",
+"number": 1595,
+"solution": "ABHOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-01",
+"number": 1596,
+"solution": "MOTEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-02",
+"number": 1597,
+"solution": "RABID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-03",
+"number": 1598,
+"solution": "AWOKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-04",
+"number": 1599,
+"solution": "VENUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-05",
+"number": 1600,
+"solution": "SHORT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-06",
+"number": 1601,
+"solution": "GUISE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-07",
+"number": 1602,
+"solution": "PERIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-08",
+"number": 1603,
+"solution": "ARISE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-09",
+"number": 1604,
+"solution": "FUGUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-10",
+"number": 1605,
+"solution": "TABBY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-11",
+"number": 1606,
+"solution": "GIZMO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-12",
+"number": 1607,
+"solution": "DEUCE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-13",
+"number": 1608,
+"solution": "TINGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-14",
+"number": 1609,
+"solution": "LURID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-15",
+"number": 1610,
+"solution": "CLUNG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-16",
+"number": 1611,
+"solution": "WIELD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-17",
+"number": 1612,
+"solution": "CLAMP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-18",
+"number": 1613,
+"solution": "OPINE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-19",
+"number": 1614,
+"solution": "MAKER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-20",
+"number": 1615,
+"solution": "GRAVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-21",
+"number": 1616,
+"solution": "VOWEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-22",
+"number": 1617,
+"solution": "THICK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-23",
+"number": 1618,
+"solution": "BUNNY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-24",
+"number": 1619,
+"solution": "DOUGH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-25",
+"number": 1620,
+"solution": "PLEAD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-26",
+"number": 1621,
+"solution": "HOVEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-27",
+"number": 1622,
+"solution": "REMIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-28",
+"number": 1623,
+"solution": "COLIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-29",
+"number": 1624,
+"solution": "GRUFF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-11-30",
+"number": 1625,
+"solution": "MUGGY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-01",
+"number": 1626,
+"solution": "LEACH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-02",
+"number": 1627,
+"solution": "CACTI",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-03",
+"number": 1628,
+"solution": "HASTE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-04",
+"number": 1629,
+"solution": "TULIP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-05",
+"number": 1630,
+"solution": "AMONG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-06",
+"number": 1631,
+"solution": "WAIST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-07",
+"number": 1632,
+"solution": "FLUTE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-08",
+"number": 1633,
+"solution": "GRAVY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-09",
+"number": 1634,
+"solution": "SNIDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-10",
+"number": 1635,
+"solution": "ERASE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-11",
+"number": 1636,
+"solution": "GUESS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-12",
+"number": 1637,
+"solution": "TRUCK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-13",
+"number": 1638,
+"solution": "MISER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-14",
+"number": 1639,
+"solution": "SWING",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-15",
+"number": 1640,
+"solution": "DODGY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-16",
+"number": 1641,
+"solution": "SEGUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-17",
+"number": 1642,
+"solution": "GRASS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-18",
+"number": 1643,
+"solution": "RUGBY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-19",
+"number": 1644,
+"solution": "MYRRH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-20",
+"number": 1645,
+"solution": "WHITE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-21",
+"number": 1646,
+"solution": "QUILT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-22",
+"number": 1647,
+"solution": "CONCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-23",
+"number": 1648,
+"solution": "GLINT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-24",
+"number": 1649,
+"solution": "SPOOL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-25",
+"number": 1650,
+"solution": "PRISM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-26",
+"number": 1651,
+"solution": "SPEED",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-27",
+"number": 1652,
+"solution": "BATCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-28",
+"number": 1653,
+"solution": "ABBOT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-29",
+"number": 1654,
+"solution": "FRUIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-30",
+"number": 1655,
+"solution": "DECOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2025-12-31",
+"number": 1656,
+"solution": "SIREN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-01",
+"number": 1657,
+"solution": "FABLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-02",
+"number": 1658,
+"solution": "PROOF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-03",
+"number": 1659,
+"solution": "SITAR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-04",
+"number": 1660,
+"solution": "POSSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-05",
+"number": 1661,
+"solution": "FILLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-06",
+"number": 1662,
+"solution": "OOMPH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-07",
+"number": 1663,
+"solution": "PECAN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-08",
+"number": 1664,
+"solution": "BLAST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-09",
+"number": 1665,
+"solution": "EIGHT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-10",
+"number": 1666,
+"solution": "MANIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-11",
+"number": 1667,
+"solution": "QUARK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-12",
+"number": 1668,
+"solution": "TRIAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-13",
+"number": 1669,
+"solution": "GUMBO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-14",
+"number": 1670,
+"solution": "AVOID",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-15",
+"number": 1671,
+"solution": "CHASM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-16",
+"number": 1672,
+"solution": "RACER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-17",
+"number": 1673,
+"solution": "FIERY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-18",
+"number": 1674,
+"solution": "SUMAC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-19",
+"number": 1675,
+"solution": "WAXEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-20",
+"number": 1676,
+"solution": "SULLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-21",
+"number": 1677,
+"solution": "CUBIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-22",
+"number": 1678,
+"solution": "CLINK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-23",
+"number": 1679,
+"solution": "BARON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-24",
+"number": 1680,
+"solution": "CLIFF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-25",
+"number": 1681,
+"solution": "STRUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-26",
+"number": 1682,
+"solution": "FREAK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-27",
+"number": 1683,
+"solution": "DUSKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-28",
+"number": 1684,
+"solution": "CRUEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-29",
+"number": 1685,
+"solution": "FLAKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-30",
+"number": 1686,
+"solution": "JUMBO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-01-31",
+"number": 1687,
+"solution": "ALLOT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-01",
+"number": 1688,
+"solution": "SPINY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-02",
+"number": 1689,
+"solution": "CIGAR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-03",
+"number": 1690,
+"solution": "WEIGH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-04",
+"number": 1691,
+"solution": "CHIDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-05",
+"number": 1692,
+"solution": "SWOOP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-06",
+"number": 1693,
+"solution": "GAVEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-07",
+"number": 1694,
+"solution": "BLEAT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-08",
+"number": 1695,
+"solution": "EMBED",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-09",
+"number": 1696,
+"solution": "CELLO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-10",
+"number": 1697,
+"solution": "SCENE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-11",
+"number": 1698,
+"solution": "VEGAN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-12",
+"number": 1699,
+"solution": "SURGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-13",
+"number": 1700,
+"solution": "MOOCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-14",
+"number": 1701,
+"solution": "BLOOM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-15",
+"number": 1702,
+"solution": "SKULL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-16",
+"number": 1703,
+"solution": "ROOST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-17",
+"number": 1704,
+"solution": "SQUAD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-18",
+"number": 1705,
+"solution": "MOGUL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-19",
+"number": 1706,
+"solution": "HOIST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-20",
+"number": 1707,
+"solution": "STANK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-21",
+"number": 1708,
+"solution": "AWAKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-22",
+"number": 1709,
+"solution": "GUAVA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-23",
+"number": 1710,
+"solution": "ATTIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-24",
+"number": 1711,
+"solution": "BUYER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-25",
+"number": 1712,
+"solution": "SHRED",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-26",
+"number": 1713,
+"solution": "LANCE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-27",
+"number": 1714,
+"solution": "DIZZY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-02-28",
+"number": 1715,
+"solution": "HYDRA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-01",
+"number": 1716,
+"solution": "FLUKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-02",
+"number": 1717,
+"solution": "SLIME",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-03",
+"number": 1718,
+"solution": "LINEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-04",
+"number": 1719,
+"solution": "THEFT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-05",
+"number": 1720,
+"solution": "SHEEP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-06",
+"number": 1721,
+"solution": "GUNKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-07",
+"number": 1722,
+"solution": "VOGUE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-08",
+"number": 1723,
+"solution": "LOBBY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-09",
+"number": 1724,
+"solution": "HASTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-10",
+"number": 1725,
+"solution": "SHOAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-11",
+"number": 1726,
+"solution": "TEDDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-12",
+"number": 1727,
+"solution": "SMELL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-13",
+"number": 1728,
+"solution": "EATEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-14",
+"number": 1729,
+"solution": "ANKLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-15",
+"number": 1730,
+"solution": "GRADE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-16",
+"number": 1731,
+"solution": "DRAMA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-17",
+"number": 1732,
+"solution": "CLASP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-18",
+"number": 1733,
+"solution": "AMPLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-19",
+"number": 1734,
+"solution": "REHAB",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-20",
+"number": 1735,
+"solution": "OASIS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-21",
+"number": 1736,
+"solution": "SLICK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-22",
+"number": 1737,
+"solution": "BASIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-23",
+"number": 1738,
+"solution": "SERIF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-24",
+"number": 1739,
+"solution": "BROOD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-25",
+"number": 1740,
+"solution": "WISER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-26",
+"number": 1741,
+"solution": "BEFIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-27",
+"number": 1742,
+"solution": "IVORY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-28",
+"number": 1743,
+"solution": "AFOOT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-29",
+"number": 1744,
+"solution": "CHUMP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-30",
+"number": 1745,
+"solution": "COMET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-03-31",
+"number": 1746,
+"solution": "SWAMP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-01",
+"number": 1747,
+"solution": "FIZZY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-02",
+"number": 1748,
+"solution": "SOBER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-03",
+"number": 1749,
+"solution": "SINGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-04",
+"number": 1750,
+"solution": "SANDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-05",
+"number": 1751,
+"solution": "ENVOY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-06",
+"number": 1752,
+"solution": "SWORN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-07",
+"number": 1753,
+"solution": "DENSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-08",
+"number": 1754,
+"solution": "INLET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-09",
+"number": 1755,
+"solution": "LADEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-10",
+"number": 1756,
+"solution": "CAROM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-11",
+"number": 1757,
+"solution": "PRUDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-12",
+"number": 1758,
+"solution": "ALLEY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-13",
+"number": 1759,
+"solution": "ELFIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-14",
+"number": 1760,
+"solution": "CYCLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-15",
+"number": 1761,
+"solution": "BEGUN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-16",
+"number": 1762,
+"solution": "CUBIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-17",
+"number": 1763,
+"solution": "BELLE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-18",
+"number": 1764,
+"solution": "TOADY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-19",
+"number": 1765,
+"solution": "STAND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-20",
+"number": 1766,
+"solution": "WEAVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-21",
+"number": 1767,
+"solution": "CLUMP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-22",
+"number": 1768,
+"solution": "SNORE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-23",
+"number": 1769,
+"solution": "TWEET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-24",
+"number": 1770,
+"solution": "DRUNK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-25",
+"number": 1771,
+"solution": "WOMEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-26",
+"number": 1772,
+"solution": "GLOSS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-27",
+"number": 1773,
+"solution": "EERIE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-28",
+"number": 1774,
+"solution": "QUACK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-29",
+"number": 1775,
+"solution": "RURAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-04-30",
+"number": 1776,
+"solution": "CROCK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-01",
+"number": 1777,
+"solution": "PLUME",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-02",
+"number": 1778,
+"solution": "BRING",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-03",
+"number": 1779,
+"solution": "PUFFY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-04",
+"number": 1780,
+"solution": "RISER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-05",
+"number": 1781,
+"solution": "LATCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-06",
+"number": 1782,
+"solution": "LIKEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-07",
+"number": 1783,
+"solution": "BUDGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-08",
+"number": 1784,
+"solution": "UMBRA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-09",
+"number": 1785,
+"solution": "SATIN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-10",
+"number": 1786,
+"solution": "PARKA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-11",
+"number": 1787,
+"solution": "NEWLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-12",
+"number": 1788,
+"solution": "CLOCK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-13",
+"number": 1789,
+"solution": "DOWDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-14",
+"number": 1790,
+"solution": "WAVER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-15",
+"number": 1791,
+"solution": "CREED",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-16",
+"number": 1792,
+"solution": "MOVER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-17",
+"number": 1793,
+"solution": "BYLAW",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-18",
+"number": 1794,
+"solution": "LOATH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-19",
+"number": 1795,
+"solution": "DUSTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-20",
+"number": 1796,
+"solution": "WRECK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-21",
+"number": 1797,
+"solution": "AGREE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-22",
+"number": 1798,
+"solution": "VOCAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-23",
+"number": 1799,
+"solution": "CHUCK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-24",
+"number": 1800,
+"solution": "NIECE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-25",
+"number": 1801,
+"solution": "VISIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-26",
+"number": 1802,
+"solution": "COUCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-27",
+"number": 1803,
+"solution": "STUFF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-28",
+"number": 1804,
+"solution": "DIVOT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-29",
+"number": 1805,
+"solution": "CLANG",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-30",
+"number": 1806,
+"solution": "SMILE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-05-31",
+"number": 1807,
+"solution": "ETUDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-01",
+"number": 1808,
+"solution": "CHILI",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-02",
+"number": 1809,
+"solution": "BASIS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-03",
+"number": 1810,
+"solution": "NOTCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-04",
+"number": 1811,
+"solution": "ALLOY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-05",
+"number": 1812,
+"solution": "NOBLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-06",
+"number": 1813,
+"solution": "MORPH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-07",
+"number": 1814,
+"solution": "THUMB",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-08",
+"number": 1815,
+"solution": "MAFIA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-09",
+"number": 1816,
+"solution": "WHARF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-10",
+"number": 1817,
+"solution": "ALIGN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-11",
+"number": 1818,
+"solution": "TESTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-12",
+"number": 1819,
+"solution": "BREAK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-13",
+"number": 1820,
+"solution": "QUELL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-14",
+"number": 1821,
+"solution": "SEPIA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-15",
+"number": 1822,
+"solution": "BROIL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-16",
+"number": 1823,
+"solution": "AMAZE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-17",
+"number": 1824,
+"solution": "TOKEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-18",
+"number": 1825,
+"solution": "ENTRY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-19",
+"number": 1826,
+"solution": "EMOJI",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-20",
+"number": 1827,
+"solution": "DRAKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-21",
+"number": 1828,
+"solution": "ALIBI",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-22",
+"number": 1829,
+"solution": "OVATE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-23",
+"number": 1830,
+"solution": "CURRY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-24",
+"number": 1831,
+"solution": "QUEER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-25",
+"number": 1832,
+"solution": "UNITY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-26",
+"number": 1833,
+"solution": "ACUTE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-27",
+"number": 1834,
+"solution": "SCOOP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-28",
+"number": 1835,
+"solution": "EMCEE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-29",
+"number": 1836,
+"solution": "CRUDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-06-30",
+"number": 1837,
+"solution": "PUPPY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-01",
+"number": 1838,
+"solution": "DEMUR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-02",
+"number": 1839,
+"solution": "MAVEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-03",
+"number": 1840,
+"solution": "BATON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-04",
+"number": 1841,
+"solution": "PIZZA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-05",
+"number": 1842,
+"solution": "SWAMI",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-06",
+"number": 1843,
+"solution": "TODDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-07",
+"number": 1844,
+"solution": "SLING",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-08",
+"number": 1845,
+"solution": "DEMON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-09",
+"number": 1846,
+"solution": "AMEND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-10",
+"number": 1847,
+"solution": "CANAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-11",
+"number": 1848,
+"solution": "AVIAN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-12",
+"number": 1849,
+"solution": "CLACK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-13",
+"number": 1850,
+"solution": "STOUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-14",
+"number": 1851,
+"solution": "STEAK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-15",
+"number": 1852,
+"solution": "PSHAW",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-16",
+"number": 1853,
+"solution": "BUTTE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-17",
+"number": 1854,
+"solution": "LEGAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-18",
+"number": 1855,
+"solution": "BOOTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-19",
+"number": 1856,
+"solution": "CHURN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-20",
+"number": 1857,
+"solution": "DIVER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-21",
+"number": 1858,
+"solution": "SHILL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-22",
+"number": 1859,
+"solution": "LORRY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-23",
+"number": 1860,
+"solution": "ORBIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-24",
+"number": 1861,
+"solution": "PUTTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-25",
+"number": 1862,
+"solution": "ALOHA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-26",
+"number": 1863,
+"solution": "GRAPE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-27",
+"number": 1864,
+"solution": "POSER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-28",
+"number": 1865,
+"solution": "SONAR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-29",
+"number": 1866,
+"solution": "VALVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-30",
+"number": 1867,
+"solution": "FLUME",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-07-31",
+"number": 1868,
+"solution": "PURSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-01",
+"number": 1869,
+"solution": "SLUSH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-02",
+"number": 1870,
+"solution": "PENAL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-03",
+"number": 1871,
+"solution": "REPLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-04",
+"number": 1872,
+"solution": "MOTIF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-05",
+"number": 1873,
+"solution": "POSIT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-06",
+"number": 1874,
+"solution": "GRIPE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-07",
+"number": 1875,
+"solution": "FEIGN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-08",
+"number": 1876,
+"solution": "PRIVY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-09",
+"number": 1877,
+"solution": "CLUNK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-10",
+"number": 1878,
+"solution": "SNIPE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-11",
+"number": 1879,
+"solution": "FENCE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-12",
+"number": 1880,
+"solution": "WIMPY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-13",
+"number": 1881,
+"solution": "CRASH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-14",
+"number": 1882,
+"solution": "GEODE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-15",
+"number": 1883,
+"solution": "LOOSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-16",
+"number": 1884,
+"solution": "ASPIC",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-17",
+"number": 1885,
+"solution": "TRIBE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-18",
+"number": 1886,
+"solution": "STRIP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-19",
+"number": 1887,
+"solution": "GRILL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-20",
+"number": 1888,
+"solution": "MURKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-21",
+"number": 1889,
+"solution": "TRACE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-22",
+"number": 1890,
+"solution": "PRAWN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-23",
+"number": 1891,
+"solution": "OLDEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-24",
+"number": 1892,
+"solution": "RUNNY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-25",
+"number": 1893,
+"solution": "CLICK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-26",
+"number": 1894,
+"solution": "CAPON",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-27",
+"number": 1895,
+"solution": "UNCUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-28",
+"number": 1896,
+"solution": "TWEEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-29",
+"number": 1897,
+"solution": "BLOOD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-30",
+"number": 1898,
+"solution": "INTEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-08-31",
+"number": 1899,
+"solution": "MOUND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-01",
+"number": 1900,
+"solution": "REMIX",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-02",
+"number": 1901,
+"solution": "RULER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-03",
+"number": 1902,
+"solution": "JOIST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-04",
+"number": 1903,
+"solution": "WAGER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-05",
+"number": 1904,
+"solution": "SOUPY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-06",
+"number": 1905,
+"solution": "BEIGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-07",
+"number": 1906,
+"solution": "BLIND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-08",
+"number": 1907,
+"solution": "LIVEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-09",
+"number": 1908,
+"solution": "BURST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-10",
+"number": 1909,
+"solution": "DRYLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-11",
+"number": 1910,
+"solution": "ASTER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-12",
+"number": 1911,
+"solution": "NIFTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-13",
+"number": 1912,
+"solution": "FOCUS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-14",
+"number": 1913,
+"solution": "RINSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-15",
+"number": 1914,
+"solution": "DEALT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-16",
+"number": 1915,
+"solution": "WISPY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-17",
+"number": 1916,
+"solution": "THETA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-18",
+"number": 1917,
+"solution": "SNOWY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-19",
+"number": 1918,
+"solution": "WAKEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-20",
+"number": 1919,
+"solution": "SHONE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-21",
+"number": 1920,
+"solution": "PAGER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-22",
+"number": 1921,
+"solution": "STOKE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-23",
+"number": 1922,
+"solution": "FORTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-24",
+"number": 1923,
+"solution": "MESSY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-25",
+"number": 1924,
+"solution": "COPSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-26",
+"number": 1925,
+"solution": "ELEGY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-27",
+"number": 1926,
+"solution": "SLOOP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-28",
+"number": 1927,
+"solution": "TRUNK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-29",
+"number": 1928,
+"solution": "SCUBA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-09-30",
+"number": 1929,
+"solution": "RIVER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-01",
+"number": 1930,
+"solution": "RITZY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-02",
+"number": 1931,
+"solution": "USURY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-03",
+"number": 1932,
+"solution": "PEEVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-04",
+"number": 1933,
+"solution": "SHACK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-05",
+"number": 1934,
+"solution": "MOCHA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-06",
+"number": 1935,
+"solution": "DIMLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-07",
+"number": 1936,
+"solution": "PROVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-08",
+"number": 1937,
+"solution": "STREW",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-09",
+"number": 1938,
+"solution": "MAJOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-10",
+"number": 1939,
+"solution": "BUMPY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-11",
+"number": 1940,
+"solution": "UNCAP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-12",
+"number": 1941,
+"solution": "YODEL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-13",
+"number": 1942,
+"solution": "WIDER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-14",
+"number": 1943,
+"solution": "PSYCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-15",
+"number": 1944,
+"solution": "DUNCE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-16",
+"number": 1945,
+"solution": "SHADY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-17",
+"number": 1946,
+"solution": "GAFFE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-18",
+"number": 1947,
+"solution": "ADORN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-19",
+"number": 1948,
+"solution": "STINK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-20",
+"number": 1949,
+"solution": "WREST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-21",
+"number": 1950,
+"solution": "PENNY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-22",
+"number": 1951,
+"solution": "RESET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-23",
+"number": 1952,
+"solution": "TRILL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-24",
+"number": 1953,
+"solution": "HOLEY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-25",
+"number": 1954,
+"solution": "DRESS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-26",
+"number": 1955,
+"solution": "GEEKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-27",
+"number": 1956,
+"solution": "BINGO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-28",
+"number": 1957,
+"solution": "GRIST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-29",
+"number": 1958,
+"solution": "MOTOR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-30",
+"number": 1959,
+"solution": "SLIDE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-10-31",
+"number": 1960,
+"solution": "YAHOO",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-01",
+"number": 1961,
+"solution": "VIPER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-02",
+"number": 1962,
+"solution": "SCOOT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-03",
+"number": 1963,
+"solution": "POUCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-04",
+"number": 1964,
+"solution": "NUTTY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-05",
+"number": 1965,
+"solution": "PARCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-06",
+"number": 1966,
+"solution": "DRECK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-07",
+"number": 1967,
+"solution": "PRATE",
+"editor": "Tracy Bennett"
+}
+]

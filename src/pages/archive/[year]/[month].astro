@@ -1,199 +1,124 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
-import SEO from "../../../components/SEO.astro";
-import { getCachedWordle } from "../../../lib/cache";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import Tiles from "../../../components/Tiles.astro";
+import {
+    datedSlug,
+    getDaily,
+    todayApiDate,
+    type DailyPuzzle,
+} from "../../../lib/daily";
 
 export const prerender = false;
 
 const { year, month } = Astro.params;
-
-if (!year || !month) {
-    return Astro.redirect("/past-answers");
-}
+if (!year || !month) return Astro.redirect("/past-answers");
 
 const numYear = parseInt(year);
 const numMonth = parseInt(month);
 
-// Validate Year & Month (Wordle started June 2021)
-if (numYear < 2021 || numMonth < 1 || numMonth > 12 || (numYear === 2021 && numMonth < 6)) {
+if (
+    Number.isNaN(numYear) || Number.isNaN(numMonth) ||
+    numYear < 2021 || numMonth < 1 || numMonth > 12 ||
+    (numYear === 2021 && numMonth < 6)
+) {
     return Astro.redirect("/past-answers");
 }
 
 const monthName = new Date(numYear, numMonth - 1, 1).toLocaleDateString("en-US", { month: "long" });
-
-// Calculate days in this month to fetch
 const daysInMonth = new Date(numYear, numMonth, 0).getDate();
 
-// STRICT EST TIMEZONE FIX (Don't show future dates)
-const estTimeString = new Date().toLocaleString("en-US", { timeZone: "America/New_York" });
-const today = new Date(estTimeString);
-const isCurrentMonth = (numYear === today.getFullYear() && numMonth === today.getMonth() + 1);
-const limitDay = isCurrentMonth ? today.getDate() : daysInMonth;
+const todayStr = todayApiDate();
+const [ty, tm, td] = todayStr.split("-").map(Number);
+const isCurrentMonth = numYear === ty && numMonth === tm;
+const limitDay = isCurrentMonth ? td : daysInMonth;
 
-const puzzles = [];
-let easyCount = 0;
-let hardCount = 0;
-
-// Fetch data for the specific month
+const puzzles: DailyPuzzle[] = [];
 for (let d = 1; d <= limitDay; d++) {
-    const dayStr = String(d).padStart(2, "0");
-    const apiDate = `${year}-${month}-${dayStr}`;
-
-    try {
-        const data = await getCachedWordle(apiDate);
-        if (data && data.solution) {
-            const answer = data.solution.toUpperCase();
-            
-            // Difficulty Math
-            const letters = answer.toLowerCase().split("");
-            const vowels = letters.filter(l => ["a", "e", "i", "o", "u"].includes(l)).length;
-            const repeat = new Set(letters).size !== 5;
-            let score = 4;
-            if (repeat) score += 2;
-            if (vowels <= 1) score += 1;
-            if (vowels >= 3) score -= 1;
-            
-            let difficulty = "Medium";
-            let diffClass = "medium";
-            if (score >= 7) { 
-                difficulty = "Hard"; 
-                diffClass = "hard"; 
-                hardCount++;
-            }
-            if (score <= 4) { 
-                difficulty = "Easy"; 
-                diffClass = "easy";
-                easyCount++; 
-            }
-
-            puzzles.push({
-                day: dayStr,
-                dateDisplay: `${monthName} ${d}, ${year}`,
-                answer: answer,
-                puzzleNumber: data.days_since_launch,
-                difficulty: difficulty,
-                diffClass: diffClass,
-                link: `/wordle-hint-${data.days_since_launch}-${year}-${month}-${dayStr}`
-            });
-        }
-    } catch (error) {
-        // Skip missing days silently
-    }
+    const apiDate = `${year}-${month}-${String(d).padStart(2, "0")}`;
+    const daily = await getDaily(apiDate);
+    if (daily) puzzles.push(daily);
 }
-
-// Reverse so newest is on top
 puzzles.reverse();
 
-// DYNAMIC SEO CONTENT GENERATION
-const totalPuzzles = puzzles.length;
-const dynamicIntroText = totalPuzzles > 0 
-    ? `Welcome to the complete Wordle archive for ${monthName} ${year}. During this month, players faced a total of ${totalPuzzles} puzzles. Based on our linguistic difficulty algorithm, there were ${hardCount} exceptionally hard words that broke many daily streaks, and ${easyCount} easier puzzles with common vowel patterns. Browse the grid below to view specific hints, letter patterns, and the final solution for any day in ${monthName}.`
-    : `Data for ${monthName} ${year} is currently being compiled or is not yet available.`;
+const hardCount = puzzles.filter((p) => p.analysis.difficultyLabel === "Hard").length;
+const easyCount = puzzles.filter((p) => p.analysis.difficultyLabel === "Easy").length;
 
-const schema = {
+const itemListSchema = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": `Wordle Answers for ${monthName} ${year}`,
-    "description": `Archive of all Wordle solutions for ${monthName} ${year}. Includes puzzle numbers, difficulty levels, and hints.`,
-    "url": `https://wordlehinttoday.online/archive/${year}/${month}`
+    "@type": "ItemList",
+    name: `Wordle Answers — ${monthName} ${year}`,
+    itemListElement: puzzles.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `Wordle #${p.data.days_since_launch} — ${p.analysis.word}`,
+        url: `https://wordlehinttoday.online${datedSlug(p.data.days_since_launch, p.apiDate)}`,
+    })),
 };
+
+const prevMonth = numMonth === 1 ? { y: numYear - 1, m: 12 } : { y: numYear, m: numMonth - 1 };
+const nextMonth = numMonth === 12 ? { y: numYear + 1, m: 1 } : { y: numYear, m: numMonth + 1 };
+const hasPrev = !(prevMonth.y === 2021 && prevMonth.m < 6) && prevMonth.y >= 2021;
+const hasNext = nextMonth.y < ty || (nextMonth.y === ty && nextMonth.m <= tm);
+const mm = (n: number) => String(n).padStart(2, "0");
 ---
 
 <Layout
-    title={`Wordle Answers ${monthName} ${year} - Archive`}
-    description={`Browse all Wordle answers and solutions for ${monthName} ${year}. Complete list of puzzles with difficulty ratings and hints.`}
+    title={`Wordle Answers for ${monthName} ${year} — Full Month Archive`}
+    description={`Every Wordle answer for ${monthName} ${year}: each day's solution, puzzle number and difficulty rating, with a clue page for every puzzle.`}
 >
-    <SEO
-        title={`Wordle Answers ${monthName} ${year} - Archive`}
-        description={`Browse all Wordle answers and solutions for ${monthName} ${year}. Complete list of puzzles with difficulty ratings and hints.`}
-        canonical={`/archive/${year}/${month}`}
-    />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <div class="wrap" style="padding-top:2.25rem">
+        <Breadcrumbs
+            items={[
+                { name: "Home", url: "/" },
+                { name: "Past Answers", url: "/past-answers" },
+                { name: `${monthName} ${year}` },
+            ]}
+        />
 
-    <main class="month-archive fade-in-up">
-        <nav class="breadcrumb">
-            <a href="/">Home</a>
-            <span>/</span>
-            <a href="/past-answers">Past Answers</a>
-            <span>/</span>
-            <strong>{monthName} {year}</strong>
-        </nav>
-
-        <header class="hero">
-            <h1>Wordle Answers for {monthName} {year}</h1>
-            
-            <!-- NEW DYNAMIC CONTENT BLOCK (Replaces thin/duplicate text) -->
-            <div class="dynamic-seo-text">
-                <p>{dynamicIntroText}</p>
-            </div>
-            
+        <header class="fade-up">
+            <p class="kicker">Month archive · {puzzles.length} puzzles</p>
+            <h1 class="title">Wordle Answers for {monthName} {year}</h1>
+            <p class="lede" style="max-width:62ch">
+                {puzzles.length > 0
+                    ? `${monthName} ${year} brought ${puzzles.length} puzzles: ${hardCount} rated Hard and ${easyCount} rated Easy by our letter-pattern rating. Every day below links to its own page of clues and analysis.`
+                    : `No puzzle data is available for ${monthName} ${year} yet.`}
+            </p>
         </header>
 
-        <div class="cards-grid">
-            {puzzles.map((item) => (
-                <a href={item.link} class="puzzle-card">
-                    <div class="card-top">
-                        <span class="number">#{item.puzzleNumber}</span>
-                        <span class={`difficulty-badge ${item.diffClass}`}>{item.difficulty}</span>
-                    </div>
-                    <h3 class="answer-text">{item.answer}</h3>
-                    <div class="card-details">
-                        <p class="date-row">📅 {item.dateDisplay}</p>
-                    </div>
-                </a>
-            ))}
-            
-            {puzzles.length === 0 && (
-                <div class="no-data">
-                    <p>No puzzle data found for this month yet.</p>
-                </div>
-            )}
+        <div class="table-scroll" style="margin-top:2rem">
+            <table class="data-table">
+                <thead>
+                    <tr><th>Date</th><th>Puzzle</th><th>Answer</th><th>Difficulty</th><th></th></tr>
+                </thead>
+                <tbody>
+                    {puzzles.map((p) => (
+                        <tr>
+                            <td class="nowrap">{monthName} {Number(p.apiDate.slice(8))}, {year}</td>
+                            <td>#{p.data.days_since_launch}</td>
+                            <td><Tiles word={p.analysis.word} size="sm" /></td>
+                            <td>{p.analysis.difficultyLabel} · {p.analysis.difficultyScore}/10</td>
+                            <td class="nowrap"><a href={datedSlug(p.data.days_since_launch, p.apiDate)}>Clues & analysis</a></td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
         </div>
-    </main>
+
+        <nav class="month-nav" aria-label="Neighbouring months">
+            {hasPrev && <a href={`/archive/${prevMonth.y}/${mm(prevMonth.m)}`} class="btn btn--ghost">← Previous month</a>}
+            <a href="/past-answers" class="btn btn--primary">All months</a>
+            {hasNext && <a href={`/archive/${nextMonth.y}/${mm(nextMonth.m)}`} class="btn btn--ghost">Next month →</a>}
+        </nav>
+    </div>
 </Layout>
 
 <style>
-    @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    .fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
-    
-    .month-archive { max-width: 1000px; margin: auto; padding: 2rem 1rem 5rem; font-family: 'Open Sans', sans-serif; }
-    
-    .breadcrumb { display: flex; gap: 0.5rem; font-size: 0.9rem; color: #666; margin-bottom: 2rem; flex-wrap: wrap; }
-    .breadcrumb a { color: #1a1a1b; font-weight: 700; text-decoration: none; }
-    .breadcrumb a:hover { color: #6aaa64; text-decoration: underline; }
-
-    .hero { text-align: center; margin-bottom: 3rem; }
-    .hero h1 { font-family: 'Georgia', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; color: #1a1a1b; margin-bottom: 1rem; }
-    
-    /* Dynamic SEO Text Styling */
-    .dynamic-seo-text { max-width: 800px; margin: 1.5rem auto; background: #fdfbf7; padding: 1.5rem; border-left: 4px solid #c9b458; border-radius: 0 12px 12px 0; text-align: left; }
-    .dynamic-seo-text p { color: #444; font-size: 1.05rem; line-height: 1.8; margin: 0; }
-
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-    
-    .puzzle-card { display: block; border: 1px solid #eaeced; border-radius: 16px; padding: 1.5rem; background: white; text-decoration: none; transition: all 0.25s ease; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
-    .puzzle-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06); border-color: #c9b458; }
-    
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-    .number { font-weight: 900; color: #888; font-size: 0.9rem; letter-spacing: 0.05em; }
-    .difficulty-badge { padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; }
-    
-    .easy { background: #e8f5e9; color: #388e3c; }
-    .medium { background: #fff8e1; color: #b28704; }
-    .hard { background: #ffebee; color: #c62828; }
-    
-    .answer-text { font-family: 'Georgia', serif; font-size: 2.2rem; letter-spacing: 0.15rem; margin: 0 0 1rem; color: #1a1a1b; }
-    .card-details { border-top: 1px solid #eee; padding-top: 1rem; }
-    .date-row { font-size: 0.95rem; color: #666; font-weight: 600; margin: 0; }
-
-    .no-data { grid-column: 1 / -1; text-align: center; padding: 3rem; background: #f9f9f9; border-radius: 16px; color: #666; }
-
-    @media (max-width: 600px) {
-        .cards-grid { grid-template-columns: 1fr; }
-    }
+    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
+    .table-scroll { overflow-x: auto; }
+    .nowrap { white-space: nowrap; }
+    .month-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; padding: 2.2rem 0 1rem; }
+    @media (max-width: 700px) { .title { font-size: 2.05rem; } }
 </style>

@@ -1,405 +1,77 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import SEO from "../components/SEO.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+
+export const prerender = false;
 ---
 
 <Layout
-	title="About Wordle Hint Today - Daily Wordle Clues & Help"
-	description="Learn about Wordle Hint Today, an independent website providing daily Wordle hints, clues, answers, and puzzle guides."
+    title="About Wordle Hint Today — Spoiler-Safe Wordle Hints & Answers"
+    description="About Wordle Hint Today: an independent Wordle resource that gives you progressive hints and clues before the answer, plus a full archive, statistics and strategy guides."
 >
-
-
-<SEO
-	title="About Wordle Hint Today"
-	description="Wordle Hint Today provides daily Wordle hints, clues, answers and strategies to help players solve puzzles."
-	canonical="https://wordlehinttoday.com/about/"
-/>
-
-
-<main class="about-page">
-
-
-<section class="hero">
-
-<h1>
-About Wordle Hint Today
-</h1>
-
-<p>
-Helping Wordle players solve puzzles with smart hints, useful clues, and spoiler-controlled answers.
-</p>
-
-</section>
-
-
-
-<section class="content-card">
-
-
-<h2>
-What is Wordle Hint Today?
-</h2>
-
-
-<p>
-Wordle Hint Today is an independent Wordle assistance website created for players who enjoy solving daily word puzzles.
-</p>
-
-
-<p>
-Our goal is simple: provide helpful clues before revealing the final answer. Players can choose how much help they need, from small hints to the complete solution.
-</p>
-
-
-</section>
-
-
-
-
-<section class="content-card">
-
-
-<h2>
-How We Help Wordle Players
-</h2>
-
-
-
-<div class="grid">
-
-
-<div class="feature">
-
-<h3>
-Daily Hints
-</h3>
-
-<p>
-Get fresh Wordle clues updated for the daily puzzle.
-</p>
-
-</div>
-
-
-
-<div class="feature">
-
-<h3>
-Progressive Help
-</h3>
-
-<p>
-Reveal hints step by step instead of seeing the answer immediately.
-</p>
-
-</div>
-
-
-
-<div class="feature">
-
-<h3>
-Puzzle History
-</h3>
-
-<p>
-Explore previous Wordle answers and historical puzzle information.
-</p>
-
-</div>
-
-
-</div>
-
-
-</section>
-
-
-
-
-<section class="content-card">
-
-
-<h2>
-Our Approach
-</h2>
-
-
-<p>
-We focus on creating a simple, fast, and enjoyable experience for Wordle fans. Our content is designed to help users continue learning word patterns, improve vocabulary, and enjoy the daily challenge.
-</p>
-
-
-<p>
-All information is presented as an independent resource for puzzle enthusiasts. Wordle Hint Today is not affiliated with or endorsed by The New York Times Company.
-</p>
-
-
-</section>
-
-
-
-
-<section class="cta">
-
-
-<h2>
-Ready for Today's Puzzle?
-</h2>
-
-
-<p>
-Visit our homepage for today's Wordle hints and clues.
-</p>
-
-
-<a href="/">
-Get Today's Hints →
-</a>
-
-
-</section>
-
-
-
-</main>
-
-
-
+    <div class="wrap" style="padding-top:2.25rem">
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "About" }]} />
+
+        <header class="fade-up">
+            <p class="kicker">About</p>
+            <h1 class="title">About Wordle Hint Today</h1>
+            <p class="lede" style="max-width:62ch">
+                Help for Wordle players who want a nudge, not a giveaway: smart hints,
+                useful clues, and answers that stay hidden until you ask for them.
+            </p>
+        </header>
+
+        <div class="prose" style="margin-top:2rem">
+            <h2>What is Wordle Hint Today?</h2>
+            <p>
+                Wordle Hint Today is an independent Wordle assistance website created for
+                players who enjoy solving daily word puzzles. The idea is simple: provide
+                helpful clues <em>before</em> revealing the final answer. You choose how much
+                help you need, from a gentle first-letter nudge to the complete solution.
+            </p>
+
+            <h2>How we help</h2>
+            <h3>Daily hints</h3>
+            <p>
+                Fresh hints and clues for the daily puzzle, published in the game's own
+                timezone and updated the moment a new puzzle lands.
+            </p>
+            <h3>Progressive help</h3>
+            <p>
+                Six clues, revealed one at a time. Most days you will only need the first
+                two or three — the answer stays behind a final confirmation until you are
+                sure you want it.
+            </p>
+            <h3>Puzzle history & statistics</h3>
+            <p>
+                Every past answer since June 2021, organised by month, with difficulty
+                ratings and statistics computed from the archive itself.
+            </p>
+
+            <h2>Our approach</h2>
+            <p>
+                We keep the site fast, plain and honest: no accounts, no noise, no answers
+                printed where you did not ask for them. Hints and difficulty ratings are
+                generated from the game's published data — the same source the game itself
+                uses — and our statistics page shows its working.
+            </p>
+
+            <h2>Independence</h2>
+            <p>
+                Wordle Hint Today is an independent resource for puzzle enthusiasts. It is
+                not affiliated with, sponsored by, or endorsed by The New York Times
+                Company. Wordle is a trademark of The New York Times Company.
+            </p>
+
+            <h2>Ready for today's puzzle?</h2>
+            <p>
+                <a href="/">Get today's hints →</a>
+            </p>
+        </div>
+    </div>
 </Layout>
 
-
-
 <style>
-
-
-.about-page{
-
-max-width:900px;
-
-margin:auto;
-
-padding:3rem 1rem;
-
-}
-
-
-
-.hero{
-
-text-align:center;
-
-margin-bottom:3rem;
-
-}
-
-
-
-.hero h1{
-
-font-family:Georgia,serif;
-
-font-size:3rem;
-
-font-weight:900;
-
-color:#1a1a1b;
-
-margin-bottom:1rem;
-
-}
-
-
-
-.hero p{
-
-font-size:1.2rem;
-
-color:#666;
-
-}
-
-
-
-.content-card{
-
-background:white;
-
-border:1px solid #d3d6da;
-
-border-radius:24px;
-
-padding:2rem;
-
-margin-bottom:2rem;
-
-box-shadow:
-0 10px 25px rgba(0,0,0,.04);
-
-}
-
-
-
-.content-card h2{
-
-font-family:Georgia,serif;
-
-font-size:2rem;
-
-font-weight:900;
-
-margin-bottom:1rem;
-
-color:#1a1a1b;
-
-}
-
-
-
-.content-card p{
-
-line-height:1.8;
-
-color:#444;
-
-margin-bottom:1rem;
-
-}
-
-
-
-
-.grid{
-
-display:grid;
-
-grid-template-columns:
-repeat(3,1fr);
-
-gap:1rem;
-
-margin-top:1.5rem;
-
-}
-
-
-
-.feature{
-
-padding:1.3rem;
-
-background:#f8f8f8;
-
-border-radius:16px;
-
-transition:.25s;
-
-}
-
-
-
-.feature:hover{
-
-transform:translateY(-5px);
-
-}
-
-
-
-.feature h3{
-
-font-weight:900;
-
-margin-bottom:.5rem;
-
-}
-
-
-
-
-.cta{
-
-text-align:center;
-
-background:#1a1a1b;
-
-color:white;
-
-padding:3rem 2rem;
-
-border-radius:24px;
-
-}
-
-
-
-.cta h2{
-
-font-size:2rem;
-
-font-weight:900;
-
-margin-bottom:1rem;
-
-}
-
-
-
-.cta p{
-
-margin-bottom:2rem;
-
-color:#ddd;
-
-}
-
-
-
-.cta a{
-
-display:inline-block;
-
-background:white;
-
-color:#1a1a1b;
-
-padding:.9rem 2rem;
-
-border-radius:12px;
-
-font-weight:800;
-
-}
-
-
-
-
-@media(max-width:700px){
-
-
-.hero h1{
-
-font-size:2.2rem;
-
-}
-
-
-
-.grid{
-
-grid-template-columns:1fr;
-
-}
-
-
-.content-card{
-
-padding:1.4rem;
-
-}
-
-
-}
-
-
+    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
+    @media (max-width: 700px) { .title { font-size: 2.05rem; } }
 </style>

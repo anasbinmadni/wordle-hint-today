@@ -1,166 +1,251 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import SEO from "../components/SEO.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FAQ from "../components/FAQ.astro";
+import answersData from "../lib/answers.json";
+
+export const prerender = false;
+
+const words: string[] = (answersData as { solution: string }[]).map((a) => a.solution);
+const generatedOn = "November 7, 2026";
+
+const appSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Wordle Solver — Wordle Hint Today",
+    url: "https://wordlehinttoday.online/wordle-solver",
+    applicationCategory: "GameApplication",
+    operatingSystem: "Web browser",
+    browserRequirements: "Requires JavaScript",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description:
+        "A Wordle solver and word finder: enter green, yellow and grey letters from your board and get every past-answer word that still fits.",
+};
+
+const faqItems = [
+    {
+        q: "What is a Wordle clue solver?",
+        a: "A Wordle clue solver takes the clues already on your board — green letters in place, yellow letters in the word, grey letters ruled out — and works out which answers are still possible. That is exactly what this tool does, against the full list of past Wordle answers.",
+    },
+    {
+        q: "Which words does the solver search?",
+        a: `It searches every Wordle answer published up to ${generatedOn} — ${words.length.toLocaleString()} words, taken from the official daily data. Wordle answers are drawn from a fixed pool of common words, so if a word has never been an answer, treat it as a guessing word rather than a likely solution.`,
+    },
+    {
+        q: "How do I use the yellow letters row?",
+        a: "Type every letter Wordle showed in yellow (or that you know is in the word but not yet placed). The solver keeps only words containing those letters. If you also know a yellow letter's wrong position, that is what the green boxes are for once it lands.",
+    },
+    {
+        q: "Why is my word list empty?",
+        a: "An empty list means the letters contradict each other — usually a grey letter that is also entered as green or yellow, or a yellow letter you also listed as grey. Remove the conflict and search again.",
+    },
+];
 ---
 
 <Layout
-    title="Wordle Solver - Find Possible Words & Win Today's Puzzle"
-    description="Use our free Wordle solver to find possible five-letter words. Enter known letters, remove incorrect letters, and solve Wordle puzzles faster."
+    title="Wordle Solver & Word Finder — Wordle Help From Your Own Letters"
+    description="Free Wordle solver: enter your green, yellow and grey letters and find every possible answer that still fits. Wordle help that works from your board, not spoilers."
 >
-    <SEO
-        title="Wordle Solver - Free Word Finder Tool"
-        description="Solve Wordle puzzles with our free Wordle solver. Find possible five-letter words using letter patterns and excluded letters."
-        canonical="/wordle-solver"
-    />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(appSchema)} />
 
-    <main class="page">
-        <section class="hero">
-            <h1>Wordle Solver</h1>
-            <p>
-                Need help finding a Wordle word? Use our advanced free solver to discover possible answers, eliminate dead-ends, and keep the challenge fun.
+    <div class="wrap" style="padding-top:2.25rem">
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Wordle Solver" }]} />
+
+        <header class="fade-up">
+            <p class="kicker">Solver · word finder · Wordle help</p>
+            <h1 class="title">Wordle Solver</h1>
+            <p class="lede" style="max-width:62ch">
+                Stuck mid-board? Tell the solver what your guesses have already
+                established — greens in place, yellows in the word, greys ruled
+                out — and it lists every answer that still fits. No spoilers:
+                it works from your letters, not from today's solution.
             </p>
-        </section>
+        </header>
 
-        <section class="solver card">
-            <h2>Find Possible Words</h2>
-            <form id="solver-form">
-                <label for="pattern">Known letters (use _ for unknown positions)</label>
-                <input id="pattern" name="pattern" maxlength="5" pattern="[a-zA-Z_]{5}" placeholder="_ _ _ _ _" required />
-                
-                <label for="excluded">Letters not in the answer</label>
-                <input id="excluded" name="excluded" maxlength="26" placeholder="e.g. a, r, t" />
-                
-                <button type="submit">Find Words</button>
-            </form>
-            <p id="solver-result" aria-live="polite"></p>
-        </section>
-
-        <!-- Tool Client Logic -->
-        <script is:inline>
-            document.addEventListener("DOMContentLoaded", () => {
-                const form = document.querySelector("#solver-form");
-                const result = document.querySelector("#solver-result");
-
-                form?.addEventListener("submit", (event) => {
-                    event.preventDefault();
-                    const data = new FormData(form);
-                    const pattern = String(data.get("pattern") || "").replace(/\s/g, "").toLowerCase();
-                    const excluded = String(data.get("excluded") || "").replace(/[^a-z]/gi, "").toLowerCase();
-                    
-                    if (!/^[a-z_]{5}$/.test(pattern)) {
-                        result.textContent = "Please enter exactly five characters, using _ for unknown positions.";
-                        return;
-                    }
-                    
-                    result.textContent = `Looking for five-letter words matching "${pattern}"${excluded ? ` and excluding "${excluded}"` : ""}. (Client engine processing...)`;
-                });
-            });
-        </script>
-
-        <section class="card">
-            <h2>How To Use The Wordle Solver</h2>
-            <div class="steps">
-                <div>
-                    <h3>1. Enter Known Letters</h3>
-                    <p>Add the green letters you already know in their exact correct positions. Use an underscore (_) for unknown spots.</p>
+        <section class="solver card" aria-label="Wordle solver tool">
+            <div class="solver__group">
+                <p class="solver__label" id="green-label">Green letters — right letter, right place</p>
+                <div class="green-row" role="group" aria-labelledby="green-label">
+                    {[0, 1, 2, 3, 4].map((i) => (
+                        <input
+                            class="green-box"
+                            type="text"
+                            maxlength="1"
+                            inputmode="text"
+                            autocomplete="off"
+                            autocapitalize="characters"
+                            data-green={i}
+                            aria-label={`Green letter, position ${i + 1}`}
+                        />
+                    ))}
                 </div>
-                <div>
-                    <h3>2. Remove Wrong Letters</h3>
-                    <p>Type in all the gray letters that Wordle has confirmed are not part of today's answer.</p>
-                </div>
-                <div>
-                    <h3>3. Find Possible Words</h3>
-                    <p>Hit search! The tool will instantly calculate and show you all the valid matching five-letter dictionary words.</p>
-                </div>
+            </div>
+
+            <div class="solver__group">
+                <label class="solver__label" for="yellow-input">Yellow letters — in the word, wrong place</label>
+                <input id="yellow-input" class="solver__input solver__input--yellow" type="text" placeholder="e.g. AE" autocomplete="off" autocapitalize="characters" />
+            </div>
+
+            <div class="solver__group">
+                <label class="solver__label" for="grey-input">Grey letters — not in the word</label>
+                <input id="grey-input" class="solver__input" type="text" placeholder="e.g. RSTLN" autocomplete="off" autocapitalize="characters" />
+            </div>
+
+            <div class="solver__actions">
+                <button type="button" class="btn btn--primary" id="solve-btn">Find possible words</button>
+                <button type="button" class="btn btn--ghost" id="clear-btn">Clear</button>
+            </div>
+
+            <div class="solver__results" aria-live="polite">
+                <p class="solver__count" id="result-count">Enter your letters, then search {words.length.toLocaleString()} past answers.</p>
+                <ul class="word-list" id="word-list"></ul>
+                <p class="solver__note" id="result-note"></p>
             </div>
         </section>
 
-        <section class="card">
-            <h2>What Is A Wordle Solver?</h2>
-            <p>
-                A Wordle solver is a highly intelligent algorithm and helpful tool that analyzes possible five-letter words based on your current guesses. It helps players narrow down vast dictionary options without immediately revealing the daily answer, keeping the spirit of the game intact.
-            </p>
-            <p>
-                Our custom solver is designed specifically for players who want a gentle nudge or assistance when they are stuck on guess 4 or 5, while still enjoying the puzzle-solving process.
-            </p>
-        </section>
+        <div class="reading">
+            <section class="section" style="padding-top:2.5rem">
+                <h2 class="h2">How the solver works</h2>
+                <p class="body-text">
+                    Wordle help comes in two kinds. A hint tells you something about today's
+                    word; a solver tells you what your own board already rules in and out.
+                    This word finder searches the complete set of answers the game has used
+                    so far and keeps only the words that match every fact you enter: green
+                    letters fixed in their positions, yellow letters present somewhere,
+                    grey letters absent entirely.
+                </p>
+                <p class="body-text">
+                    It is the same job as the old answer-finder tools, done in your browser:
+                    nothing you type leaves the page. When the list gets short — under a
+                    dozen words — read it against what you know about the puzzle's shape
+                    (vowels, repeats) from today's <a href="/today-wordle-clue">clue page</a>,
+                    and the answer is usually one careful guess away. If you want the day's
+                    solution itself, it is on the <a href="/today-wordle-answer">answer page</a>.
+                </p>
+            </section>
 
-        <section class="card">
-            <h2>Tips For Solving Wordle Without Spoilers</h2>
-            <ul>
-                <li><strong>Focus on Vowels:</strong> Start with words containing common vowels like AUDIO or ADIEU.</li>
-                <li><strong>Watch for Doubles:</strong> Pay close attention to repeated letters (e.g., APPLE, SWEET).</li>
-                <li><strong>Smart Elimination:</strong> Use eliminated gray letters carefully to narrow down your next guess.</li>
-                <li><strong>Letter Frequency:</strong> Try different word patterns featuring high-frequency consonants like R, S, T, L, and N.</li>
-            </ul>
-        </section>
+            <hr class="rule" />
+            <FAQ items={faqItems} />
+        </div>
+    </div>
 
-        <section class="card">
-            <h2>Wordle Hint vs Wordle Solver</h2>
-            <p>
-                A <strong>Wordle hint</strong> provides curated, progressive clues about today's specific answer. A <strong>Wordle solver</strong>, on the other hand, acts like a smart dictionary that helps you find all mathematically possible words based on your own unique guesses.
-            </p>
-            <p>
-                Use hints when you want direct guidance for today's puzzle. Use the solver when you need mathematical help narrowing down possibilities.
-            </p>
-            <div class="links">
-                <a href="/today-wordle-hint">Today's Wordle Hints →</a>
-                <a href="/today-wordle-answer">Today's Wordle Answer →</a>
-            </div>
-        </section>
-
-        <FAQ />
-    </main>
-
-    <!-- is:inline added for SEO bots -->
-    <script is:inline type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Wordle Solver",
-        "applicationCategory": "GameApplication",
-        "operatingSystem": "Web",
-        "description": "Free Wordle solver tool to find possible five-letter words based on known and excluded letters."
-    }
-    </script>
+    <script type="application/json" id="solver-words" set:html={JSON.stringify(words)} />
 </Layout>
 
+<script>
+    const wordsEl = document.getElementById("solver-words");
+    const WORDS: string[] = wordsEl ? JSON.parse(wordsEl.textContent || "[]") : [];
+    const greenInputs = [...document.querySelectorAll<HTMLInputElement>("[data-green]")];
+    const yellowInput = document.getElementById("yellow-input") as HTMLInputElement;
+    const greyInput = document.getElementById("grey-input") as HTMLInputElement;
+    const countEl = document.getElementById("result-count")!;
+    const listEl = document.getElementById("word-list")!;
+    const noteEl = document.getElementById("result-note")!;
+
+    const clean = (v: string) => v.toUpperCase().replace(/[^A-Z]/g, "");
+
+    greenInputs.forEach((input, i) => {
+        input.addEventListener("input", () => {
+            input.value = clean(input.value).slice(0, 1);
+            if (input.value && i < 4) greenInputs[i + 1].focus();
+        });
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace" && !input.value && i > 0) greenInputs[i - 1].focus();
+        });
+    });
+
+    function solve() {
+        const green = greenInputs.map((el) => clean(el.value));
+        const yellow = [...new Set(clean(yellowInput.value).split(""))];
+        const grey = [...new Set(clean(greyInput.value).split(""))].filter(
+            (l) => !yellow.includes(l) && !green.includes(l)
+        );
+
+        const matches = WORDS.filter((w) => {
+            for (let i = 0; i < 5; i++) {
+                if (green[i] && w[i] !== green[i]) return false;
+            }
+            for (const l of yellow) if (!w.includes(l)) return false;
+            for (const l of grey) if (w.includes(l)) return false;
+            return true;
+        });
+
+        listEl.replaceChildren();
+        const show = matches.slice(0, 240);
+        for (const w of show) {
+            const li = document.createElement("li");
+            li.textContent = w;
+            listEl.appendChild(li);
+        }
+        countEl.textContent =
+            matches.length === 0
+                ? "No past answer fits those letters. Check for a grey letter that is also green or yellow."
+                : `${matches.length.toLocaleString()} possible word${matches.length === 1 ? "" : "s"} fit your board.`;
+        noteEl.textContent =
+            matches.length > show.length
+                ? `Showing the first ${show.length}. Add more letters to narrow it down.`
+                : "";
+    }
+
+    document.getElementById("solve-btn")?.addEventListener("click", solve);
+    document.getElementById("clear-btn")?.addEventListener("click", () => {
+        greenInputs.forEach((el) => (el.value = ""));
+        yellowInput.value = "";
+        greyInput.value = "";
+        listEl.replaceChildren();
+        noteEl.textContent = "";
+        countEl.textContent = `Enter your letters, then search ${WORDS.length.toLocaleString()} past answers.`;
+        greenInputs[0].focus();
+    });
+    [yellowInput, greyInput, ...greenInputs].forEach((el) =>
+        el?.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") solve();
+        })
+    );
+</script>
+
 <style>
-    .page { max-width: 900px; margin: auto; padding: 3rem 1rem; }
-    
-    .hero { text-align: center; margin-bottom: 2rem; }
-    .hero h1 { font-family: Georgia, serif; font-size: 3.5rem; font-weight: 900; color: #1a1a1b; }
-    .hero p { font-size: 1.2rem; color: #666; max-width: 700px; margin: 1rem auto; line-height: 1.8; }
-    
-    .card { background: white; border: 1px solid #d3d6da; border-radius: 24px; padding: 2.5rem; margin: 2rem 0; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
-    .card h2 { font-family: Georgia, serif; font-size: 2rem; font-weight: 900; margin-bottom: 1rem; color: #1a1a1b; }
-    .card p { line-height: 1.8; color: #444; margin-bottom: 1rem; }
-    
-    /* Solver Form Styles */
-    #solver-form { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; }
-    #solver-form label { font-weight: 700; color: #1a1a1b; margin-top: 0.5rem; }
-    #solver-form input { padding: 1rem; border: 2px solid #ddd; border-radius: 12px; font-size: 1.1rem; letter-spacing: 0.1em; transition: 0.2s; }
-    #solver-form input:focus { outline: none; border-color: #6aaa64; }
-    #solver-form button { margin-top: 1rem; background: #6aaa64; color: white; padding: 1rem; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 900; cursor: pointer; transition: 0.2s; }
-    #solver-form button:hover { background: #5a9455; transform: translateY(-2px); }
-    #solver-result { margin-top: 1.5rem; font-weight: 700; color: #c9b458; }
+    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
+    .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
+    .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
+    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
 
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
-    .steps div { background: #f7f7f7; border: 1px solid #eee; border-radius: 16px; padding: 1.5rem; transition: 0.3s; }
-    .steps div:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-    .steps h3 { font-weight: 900; margin-bottom: 0.8rem; color: #1a1a1b; font-size: 1.1rem; }
-    .steps p { font-size: 0.95rem; margin: 0; }
-    
-    li { margin-bottom: 0.8rem; line-height: 1.7; color: #444; }
-    
-    .links { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
-    .links a { background: #1a1a1b; color: white; padding: 1rem 1.5rem; border-radius: 12px; font-weight: 800; text-decoration: none; transition: 0.2s; }
-    .links a:hover { background: #333; transform: translateY(-2px); }
-
-    @media (max-width: 700px) {
-        .hero h1 { font-size: 2.4rem; }
-        .steps { grid-template-columns: 1fr; }
-        .card { padding: 1.5rem; }
+    .solver { margin-top: 2rem; padding: 1.8rem; max-width: 820px; }
+    .solver__group { margin-bottom: 1.5rem; }
+    .solver__label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.6rem; }
+    .green-row { display: flex; gap: 0.5rem; }
+    .green-box {
+        width: 3.4rem; height: 3.4rem; text-align: center;
+        font-size: 1.6rem; font-weight: 700; text-transform: uppercase;
+        background: var(--color-tile); color: #fff;
+        border: 2px solid var(--color-tile); border-radius: 6px;
+    }
+    .green-box::placeholder { color: #cfe0cd; }
+    .green-box:focus { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+    .solver__input {
+        width: 100%; min-height: 52px; padding: 0.7rem 1rem;
+        font-size: 1.15rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+        border: 2px solid #c9c2ae; border-radius: 8px; background: #fff; color: var(--color-ink);
+    }
+    .solver__input:focus { outline: none; border-color: var(--color-gold); }
+    .solver__input--yellow { border-color: var(--color-gold); background: #fdfaf0; }
+    .solver__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .solver__results { border-top: 1px solid var(--color-hairline); margin-top: 1.6rem; padding-top: 1.3rem; }
+    .solver__count { font-weight: 600; margin-bottom: 0.9rem; }
+    .solver__note { color: var(--color-stone); font-size: 0.92rem; margin-top: 0.8rem; }
+    .word-list {
+        list-style: none; display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+        gap: 0.45rem;
+    }
+    .word-list li {
+        border: 1px solid var(--color-hairline); background: #fff; border-radius: 6px;
+        padding: 0.5rem 0.4rem; text-align: center;
+        font-weight: 700; letter-spacing: 0.14em; font-size: 0.95rem;
+    }
+    @media (max-width: 560px) {
+        .title { font-size: 2.05rem; }
+        .solver { padding: 1.2rem; }
+        .green-box { width: 3rem; height: 3rem; font-size: 1.35rem; }
     }
 </style>

@@ -1,0 +1,189 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQ from "../components/FAQ.astro";
+import { displayDate, todayApiDate } from "../lib/daily";
+import { getConnections } from "../lib/connections";
+
+export const prerender = false;
+
+const apiDate = todayApiDate();
+const conn = await getConnections(apiDate);
+const dateLabel = displayDate(apiDate);
+
+const faqItems = conn
+    ? [
+          {
+              q: "How does this Connections hint page work?",
+              a: "It reveals one group at a time, starting with the most straightforward — the order the game itself uses (yellow, green, blue, purple). Nothing is shown until you ask for it: the category titles and the words are not on the page until you tap Reveal.",
+          },
+          {
+              q: "What do the Connections colours mean?",
+              a: "Each group has a difficulty colour. Yellow is the most direct link, then green, then blue, and purple is the most oblique — often wordplay, like words that can follow the same prefix.",
+          },
+          {
+              q: "How many mistakes can you make in Connections?",
+              a: "Four. A submission that contains three words from one group returns a 'one away' warning; anything else costs one of your four mistakes.",
+          },
+          {
+              q: "Is this page affiliated with The New York Times?",
+              a: "No. Wordle Hint Today is an independent fan publication. Connections is a trademark of The New York Times Company; play the game on the NYT Games site.",
+          },
+      ]
+    : [];
+---
+
+<Layout
+    title={`Connections Hint Today — ${dateLabel} | One Group at a Time`}
+    description="Today's NYT Connections hints, one group at a time: reveal the yellow group first, then green, blue and purple only as you need them. Spoiler-safe by design."
+>
+    <div class="wrap" style="padding-top:2.25rem">
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Connections Hint" }]} />
+
+        {conn ? (
+            <>
+                <header class="fade-up">
+                    <p class="kicker">Connections · {dateLabel} · Puzzle #{conn.id}</p>
+                    <h1 class="title">Connections Hint Today</h1>
+                    <p class="lede" style="max-width:62ch">
+                        Sixteen words, four hidden groups. Reveal one group at a time —
+                        yellow first, purple last — and keep the rest of the puzzle unsolved
+                        for yourself.
+                    </p>
+                </header>
+
+                <section class="card conn-how" aria-label="How to use these hints">
+                    <h2 class="conn-how__h">Before you reveal anything</h2>
+                    <ul>
+                        <li>The groups below come out in the game's own difficulty order: <strong>yellow</strong>, <strong>green</strong>, <strong>blue</strong>, <strong>purple</strong>.</li>
+                        <li>A group's title is the answer to that group — reveal a group only when you would rather know it than keep guessing.</li>
+                        <li>Stuck but not beaten? Look for words that can share a prefix or follow the same word; purple groups love that trick.</li>
+                    </ul>
+                </section>
+
+                <section class="conn-groups" id="conn-groups" aria-label="Today's Connections groups">
+                    {["yellow", "green", "blue", "purple"].map((color, i) => (
+                        <div class="conn-step" data-step>
+                            <div class="conn-step__head">
+                                <span class={`conn-dot conn-dot--${color}`} aria-hidden="true"></span>
+                                <span class="conn-step__label">Group {i + 1} · {color[0].toUpperCase() + color.slice(1)}</span>
+                                <button type="button" class="btn btn--ghost conn-reveal">Reveal group</button>
+                            </div>
+                            <div class="conn-step__body" data-body hidden>
+                                <p class="conn-category" data-category></p>
+                                <div class="conn-words" data-words></div>
+                            </div>
+                        </div>
+                    ))}
+                    <p class="conn-status" data-status role="status"></p>
+                </section>
+
+                <div class="reading">
+                    <section class="section" style="padding-top:2.5rem">
+                        <h2 class="h2">Playing Connections well</h2>
+                        <p class="body-text">
+                            The board is built with decoys: words that seem to belong together
+                            but belong apart. The reliable method is to find the group you are
+                            most certain of and submit only that, however long it takes — and
+                            to treat every "one away" as information, not failure. Our
+                            <a href="/blog/wordle-vs-connections"> Wordle vs Connections</a>
+                            comparison explains the two games' different kinds of thinking.
+                        </p>
+                        <p class="body-text">
+                            Wordle player first? Start with <a href="/">today's Wordle hint</a> —
+                            six clues, same spoiler-safe ladder.
+                        </p>
+                    </section>
+                    <hr class="rule" />
+                    <FAQ items={faqItems} />
+                </div>
+            </>
+        ) : (
+            <section class="card" style="padding:2rem;margin:2rem 0">
+                <h2 class="h2">Today's Connections data is not available yet</h2>
+                <p class="body-text">The new puzzle's data has not been published. Meanwhile, <a href="/">today's Wordle hint</a> is live.</p>
+            </section>
+        )}
+    </div>
+</Layout>
+
+<script>
+    const container = document.getElementById("conn-groups");
+    if (container) {
+        const status = container.querySelector("[data-status]");
+        let data = null;
+        let loading = false;
+        const setStatus = (t) => { if (status) status.textContent = t; };
+
+        async function load() {
+            if (data || loading) return data;
+            loading = true;
+            try {
+                const res = await fetch("/api/connections-today");
+                if (!res.ok) throw new Error("bad response");
+                data = await res.json();
+            } catch {
+                setStatus("Could not load today's groups. Check your connection and try again.");
+            } finally {
+                loading = false;
+            }
+            return data;
+        }
+
+        container.querySelectorAll("[data-step]").forEach((step, idx) => {
+            const btn = step.querySelector(".conn-reveal");
+            btn?.addEventListener("click", async () => {
+                const payload = await load();
+                if (!payload) return;
+                const group = payload.groups?.[idx];
+                if (!group) return;
+                const cat = step.querySelector("[data-category]");
+                const words = step.querySelector("[data-words]");
+                if (cat) cat.textContent = group.category;
+                if (words) {
+                    words.innerHTML = "";
+                    group.cards.forEach((w) => {
+                        const chip = document.createElement("span");
+                        chip.className = "conn-word";
+                        chip.textContent = w;
+                        words.appendChild(chip);
+                    });
+                }
+                const body = step.querySelector("[data-body]");
+                if (body) body.hidden = false;
+                step.classList.add("is-open");
+                btn.remove();
+                const remaining = container.querySelectorAll(".conn-reveal").length;
+                setStatus(remaining === 0 ? "All four groups revealed." : `${remaining} group${remaining === 1 ? "" : "s"} still hidden.`);
+            });
+        });
+    }
+</script>
+
+<style>
+    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
+    .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
+    .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
+    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
+    .conn-how { margin-top: 2rem; padding: 1.6rem 1.8rem; max-width: 760px; }
+    .conn-how__h { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; margin-bottom: 0.8rem; }
+    .conn-how ul { list-style: none; }
+    .conn-how li { padding: 0.45rem 0; border-bottom: 1px solid var(--color-hairline); line-height: 1.6; color: #333; }
+    .conn-how li:last-child { border-bottom: none; }
+    .conn-groups { margin-top: 1.6rem; max-width: 760px; }
+    .conn-step { border: 1px solid var(--color-hairline); border-radius: 8px; background: #fff; margin-bottom: 0.7rem; }
+    .conn-step__head { display: flex; align-items: center; gap: 0.8rem; padding: 0.95rem 1.15rem; }
+    .conn-dot { width: 16px; height: 16px; border-radius: 4px; flex: none; }
+    .conn-dot--yellow { background: #f9df6d; }
+    .conn-dot--green { background: #a0c35a; }
+    .conn-dot--blue { background: #b0c4ef; }
+    .conn-dot--purple { background: #ba81c5; }
+    .conn-step__label { font-weight: 600; font-size: 1.02rem; }
+    .conn-reveal { margin-left: auto; }
+    .conn-step__body { border-top: 1px solid var(--color-hairline); padding: 1rem 1.15rem 1.2rem; }
+    .conn-category { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; margin-bottom: 0.7rem; }
+    .conn-words { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .conn-word { background: var(--color-paper); border: 1px solid var(--color-hairline); border-radius: 6px; padding: 0.4rem 0.8rem; font-weight: 600; letter-spacing: 0.03em; }
+    .conn-status { font-size: 0.9rem; color: var(--color-stone); margin-top: 0.4rem; }
+    @media (max-width: 700px) { .title { font-size: 2.05rem; } }
+</style>

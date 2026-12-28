@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FAQ from "../components/FAQ.astro";
-import { displayDate, todayApiDate } from "../lib/daily";
+import { displayDate, shortDate, todayApiDate } from "../lib/daily";
 import { getConnections } from "../lib/connections";
 
 export const prerender = false;
@@ -34,8 +34,8 @@ const faqItems = conn
 ---
 
 <Layout
-    title={`Connections Hint Today — ${dateLabel} | One Group at a Time`}
-    description="Today's NYT Connections hints, one group at a time: reveal the yellow group first, then green, blue and purple only as you need them. Spoiler-safe by design."
+    title={`Connections Hint Today — ${shortDate(apiDate)} | Group by Group`}
+    description="Today's Connections hints, one group at a time: reveal the yellow group first, then green, blue and purple only as you need them. Spoiler-safe by design."
 >
     <div class="wrap" style="padding-top:2.25rem">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Connections Hint" }]} />

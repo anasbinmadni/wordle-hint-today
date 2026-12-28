@@ -41,6 +41,7 @@ const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Wordle Guides",
+    numberOfItems: posts.length,
     itemListElement: posts.map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
@@ -52,7 +53,7 @@ const itemListSchema = {
 
 <Layout
     title="Wordle Guides & Strategy — Wordle Hint Today Blog"
-    description="Wordle guides and strategy from Wordle Hint Today: how to play, the best starting words, tips and tricks, the full strategy guide, and Wordle vs Connections."
+    description="Wordle guides and strategy from Wordle Hint Today: how to play, the best starting words, tips and tricks, the strategy guide, and Wordle vs Connections."
 >
     <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
 

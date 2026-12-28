@@ -23,8 +23,11 @@ const {
     noindex = false,
 } = Astro.props;
 
+// Self-canonical without query string or trailing slash (trailingSlash:"never").
+const canonicalPath =
+    Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/+$/, "") : Astro.url.pathname;
 const canonical = new URL(
-    Astro.url.pathname,
+    canonicalPath,
     Astro.site ?? "https://wordlehinttoday.online"
 ).href;
 

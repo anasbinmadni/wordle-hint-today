@@ -31,7 +31,8 @@ const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Wordle Past Answers by Month",
-    itemListElement: allMonths.slice(0, 60).map((m, i) => ({
+    numberOfItems: allMonths.length,
+    itemListElement: allMonths.map((m, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: `Wordle Answers — ${m.name} ${m.year}`,
@@ -60,7 +61,7 @@ const faqItems = [
 ---
 
 <Layout
-    title="Past Wordle Answers — Complete Archive by Month (2021–Today)"
+    title="Past Wordle Answers — Archive by Month (2021–Today)"
     description="All past Wordle answers in one archive: browse every month from June 2021 to today, with each day's answer, puzzle number and difficulty rating."
 >
     <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />

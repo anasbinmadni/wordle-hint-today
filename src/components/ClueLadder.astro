@@ -7,9 +7,10 @@ import type { Clue } from "../lib/daily";
  *
  * Spoiler integrity: only clues marked delivery:"ssr" arrive with their
  * content in the HTML. Every later clue is an empty shell here; its
- * content is fetched from `apiUrl` (e.g. /api/today) the first time a
- * reader taps a reveal button. The answer step asks for a second,
- * confirming tap before it even fetches.
+ * content is fetched from `apiUrl` (e.g. /api/today), one clue per request
+ * (`n=<clue>`), the first time a reader taps that clue's reveal button —
+ * so opening clue 3 never downloads the answer. The answer step asks for
+ * a second, confirming tap before it even fetches.
  */
 interface ApiClueMeta {
     n: number;
@@ -111,7 +112,7 @@ const plusSvg = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d
         const apiUrl = ladder.dataset.apiUrl || "";
         const progress = ladder.querySelector<HTMLElement>("[data-progress]");
         const opened = new Set<string>();
-        let payloadPromise: Promise<any> | null = null;
+        const payloads = new Map<string, Promise<any>>();
 
         function updateProgress() {
             if (progress) {
@@ -122,14 +123,19 @@ const plusSvg = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d
             }
         }
 
-        function fetchPayload(): Promise<any> {
-            if (!payloadPromise) {
-                payloadPromise = fetch(apiUrl, { headers: { Accept: "application/json" } }).then((r) => {
+        function fetchPayload(clueNum: string): Promise<any> {
+            let p = payloads.get(clueNum);
+            if (!p) {
+                const url = `${apiUrl}${apiUrl.includes("?") ? "&" : "?"}n=${encodeURIComponent(clueNum)}`;
+                p = fetch(url, { headers: { Accept: "application/json" } }).then((r) => {
                     if (!r.ok) throw new Error("fetch failed");
                     return r.json();
                 });
+                // A failed request may be retried on the next tap.
+                p.catch(() => payloads.delete(clueNum));
+                payloads.set(clueNum, p);
             }
-            return payloadPromise;
+            return p;
         }
 
         function populate(clueData: any, body: HTMLElement) {
@@ -179,7 +185,7 @@ const plusSvg = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d
                     btn.disabled = true;
                     btn.lastChild!.textContent = " Loading…";
                     try {
-                        const payload = await fetchPayload();
+                        const payload = await fetchPayload(clueNum);
                         const clueData = (payload.clues || []).find(
                             (c: any) => String(c.n) === clueNum
                         );

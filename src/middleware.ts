@@ -3,9 +3,13 @@ import { defineMiddleware } from "astro:middleware";
 // Security headers on every SSR/API response (static assets get theirs from
 // Cloudflare/_headers). CSP is scoped to what the site actually uses:
 // self + Google Fonts + inline JSON-LD/interaction scripts.
-export const onRequest = defineMiddleware(async (_context, next) => {
+export const onRequest = defineMiddleware(async (context, next) => {
   const response = await next();
   const h = response.headers;
+  // JSON endpoints are for the page scripts, not for search results. The same
+  // header is also set at the Cloudflare edge; this keeps it if that rule goes.
+  // (Deliberately no robots.txt Disallow: it would hide this header from Google.)
+  if (context.url.pathname.startsWith("/api/")) h.set("X-Robots-Tag", "noindex");
   if (!h.has("Strict-Transport-Security"))
     h.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   h.set("X-Content-Type-Options", "nosniff");

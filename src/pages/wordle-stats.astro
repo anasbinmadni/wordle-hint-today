@@ -64,20 +64,20 @@ const hardest = answers
 const statsSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Wordle Statistics: Letter Frequency & Difficulty Across Every Answer",
-    description: `Statistics computed from all ${total} Wordle answers from ${shortDate(first.date)} to ${shortDate(last.date)}: letter frequency, first letters, difficulty distribution and repeated letters.`,
+    name: `Wordle Statistics: Letter Frequency & Difficulty Through ${shortDate(last.date)}`,
+    description: `Statistics computed from all ${total} Wordle answers from ${shortDate(first.date)} through ${shortDate(last.date)}: letter frequency, first letters, difficulty distribution and repeated letters.`,
     mainEntity: {
         "@type": "Dataset",
         name: "Wordle answers archive",
-        description: `Every Wordle solution from puzzle #${first.number} (${first.date}) to #${last.number} (${last.date}), as published by The New York Times Wordle API.`,
+        description: `Wordle solutions from puzzle #${first.number} (${first.date}) through #${last.number} (${last.date}), as published by The New York Times Wordle API. Later puzzles are not included yet.`,
         temporalCoverage: `${first.date}/${last.date}`,
     },
 };
 ---
 
 <Layout
-    title="Wordle Statistics: Letter Frequency & Difficulty of Every Answer"
-    description={`Wordle statistics from all ${total} answers so far: the most common letters overall and by position, starting letters, the difficulty distribution and how often letters repeat.`}
+    title="Wordle Statistics: Letter Frequency & Answer Difficulty"
+    description={`Wordle statistics from ${total} answers through ${shortDate(last.date)}: the most common letters overall and by position, starting letters, difficulty and repeats.`}
 >
     <script is:inline type="application/ld+json" set:html={JSON.stringify(statsSchema)} />
 
@@ -86,12 +86,12 @@ const statsSchema = {
 
         <header class="fade-up">
             <p class="kicker">Wordle statistics · {total.toLocaleString()} puzzles</p>
-            <h1 class="title">Every Wordle Answer, Counted</h1>
+            <h1 class="title">Wordle Answers, Counted</h1>
             <p class="lede" style="max-width:64ch">
-                These figures are computed from the complete run of answers — puzzle
-                #{first.number} on {shortDate(first.date)} through puzzle #{last.number} on
-                {shortDate(last.date)} — taken from the game's own published data. They
-                update as new answers join the <a href="/past-answers">archive</a>.
+                These figures are computed from the answers from puzzle
+                #{first.number} on {shortDate(first.date)} through puzzle #{last.number} on {shortDate(last.date)}, taken
+                from the game's own published data. Later puzzles are not included
+                yet; find them in the <a href="/past-answers">archive</a>.
             </p>
         </header>
 
@@ -140,8 +140,8 @@ const statsSchema = {
             <section class="section">
                 <h2 class="h2">First letters</h2>
                 <p class="body-text">
-                    S opens more answers than any other letter by a wide margin —
-                    {firstFreq[0].count} of {total.toLocaleString()} puzzles
+                    S opens more answers than any other letter by a wide
+                    margin — {firstFreq[0].count} of {total.toLocaleString()} puzzles
                     ({firstFreq[0].pct.toFixed(1)}%).
                 </p>
                 <div class="table-scroll">
@@ -196,7 +196,7 @@ const statsSchema = {
                     ))}
                 </div>
                 <p class="body-text" style="margin-top:1.4rem">
-                    The five highest-rated answers so far:
+                    The five highest-rated answers through {shortDate(last.date)}:
                 </p>
                 <div class="table-scroll">
                     <table class="data-table">
@@ -220,12 +220,12 @@ const statsSchema = {
             <section class="section">
                 <h2 class="h2">Repeated letters and vowels</h2>
                 <p class="body-text">
-                    {repeatCount} of the {total.toLocaleString()} answers —
-                    {repeatPct.toFixed(1)}% — contain a repeated letter, which is why
-                    "no doubles" thinking ends so many streaks. The average answer holds
-                    {avgVowels.toFixed(2)} vowels, and the most vowel-rich answer so far is
-                    puzzle #{maxVowelRow.number} ({shortDate(maxVowelRow.date)}) with
-                    {Math.max(...analyses.map((x) => x.vowels))} vowels.
+                    {repeatCount} of the {total.toLocaleString()} answers
+                    — {repeatPct.toFixed(1)}% — contain a repeated letter, which is why
+                    "no doubles" thinking ends so many streaks. The average answer
+                    holds {avgVowels.toFixed(2)} vowels, and the most vowel-rich answer in this set is
+                    puzzle #{maxVowelRow.number} ({shortDate(maxVowelRow.date)})
+                    with {Math.max(...analyses.map((x) => x.vowels))} vowels.
                 </p>
                 <p class="body-text">
                     Method: every figure on this page is computed directly from the

@@ -19,17 +19,17 @@ const appSchema = {
     browserRequirements: "Requires JavaScript",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     description:
-        "A Wordle solver and word finder: enter green, yellow and grey letters from your board and get every past-answer word that still fits.",
+        `A Wordle solver and word finder: enter green, yellow and grey letters from your board and get the past answers (through ${generatedOn}) that still fit.`,
 };
 
 const faqItems = [
     {
         q: "What is a Wordle clue solver?",
-        a: "A Wordle clue solver takes the clues already on your board — green letters in place, yellow letters in the word, grey letters ruled out — and works out which answers are still possible. That is exactly what this tool does, against the full list of past Wordle answers.",
+        a: `A Wordle clue solver takes the clues already on your board — green letters in place, yellow letters in the word, grey letters ruled out — and works out which answers are still possible. That is exactly what this tool does, against the Wordle answers published through ${generatedOn}.`,
     },
     {
         q: "Which words does the solver search?",
-        a: `It searches every Wordle answer published up to ${generatedOn} — ${words.length.toLocaleString()} words, taken from the official daily data. Wordle answers are drawn from a fixed pool of common words, so if a word has never been an answer, treat it as a guessing word rather than a likely solution.`,
+        a: `It searches the Wordle answers published through ${generatedOn} — ${words.length.toLocaleString()} words, taken from the official daily data. Wordle answers are drawn from a fixed pool of common words, so if a word has never been an answer, treat it as a guessing word rather than a likely solution.`,
     },
     {
         q: "How do I use the yellow letters row?",
@@ -43,8 +43,8 @@ const faqItems = [
 ---
 
 <Layout
-    title="Wordle Solver & Word Finder — Wordle Help From Your Own Letters"
-    description="Free Wordle solver: enter your green, yellow and grey letters and find every possible answer that still fits. Wordle help that works from your board, not spoilers."
+    title="Wordle Solver & Word Finder — Wordle Help From Your Letters"
+    description={`Free Wordle solver: enter your green, yellow and grey letters to see which past answers (through ${generatedOn}) still fit. No spoilers.`}
 >
     <script is:inline type="application/ld+json" set:html={JSON.stringify(appSchema)} />
 
@@ -57,7 +57,7 @@ const faqItems = [
             <p class="lede" style="max-width:62ch">
                 Stuck mid-board? Tell the solver what your guesses have already
                 established — greens in place, yellows in the word, greys ruled
-                out — and it lists every answer that still fits. No spoilers:
+                out — and it lists the past answers (through {generatedOn}) that still fit. No spoilers:
                 it works from your letters, not from today's solution.
             </p>
         </header>
@@ -109,8 +109,8 @@ const faqItems = [
                 <p class="body-text">
                     Wordle help comes in two kinds. A hint tells you something about today's
                     word; a solver tells you what your own board already rules in and out.
-                    This word finder searches the complete set of answers the game has used
-                    so far and keeps only the words that match every fact you enter: green
+                    This word finder searches the answers the game used through
+                    {generatedOn} and keeps only the words that match every fact you enter: green
                     letters fixed in their positions, yellow letters present somewhere,
                     grey letters absent entirely.
                 </p>

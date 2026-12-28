@@ -4,18 +4,19 @@ import tailwindcss from '@tailwindcss/vite';
 
 import cloudflare from '@astrojs/cloudflare';
 
-import sitemap from '@astrojs/sitemap';
-
-
 export default defineConfig({
 
 site:"https://wordlehinttoday.online",
 
 output:"server",
 
+// One URL per page: /blog/ 301s to /blog (canonical tags match).
+trailingSlash:"never",
+
 redirects:{
-"/today-wordle-hint":"/",
-"/SolverTool":"/wordle-solver"
+// Status pinned explicitly (permanent) so it cannot drift with Astro defaults.
+"/today-wordle-hint":{ status:301, destination:"/" },
+"/SolverTool":{ status:301, destination:"/wordle-solver" }
 },
 
 adapter:cloudflare({
@@ -27,10 +28,6 @@ enabled:false
 imageService:"passthrough"
 
 }),
-
-integrations:[
-sitemap()
-],
 
 vite:{
 plugins:[

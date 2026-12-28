@@ -36,7 +36,8 @@ export const GET: APIRoute = async () => {
         {
             headers: {
                 "Content-Type": "application/json",
-                "Cache-Control": "public, max-age=120",
+                // Carries today's groups: never stored by shared caches.
+                "Cache-Control": "private, max-age=120",
             },
         }
     );

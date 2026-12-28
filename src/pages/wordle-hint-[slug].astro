@@ -17,16 +17,39 @@ import {
 export const prerender = false;
 
 const { slug } = Astro.params;
-if (!slug) return Astro.redirect("/past-answers");
+// Malformed, impossible or future dates are real 404s (not redirects).
+if (!slug) return Astro.rewrite("/404");
 
 const parts = slug.split("-");
 const year = parts.at(-3);
 const month = parts.at(-2);
 const day = parts.at(-1);
 const apiDate = `${year}-${month}-${day}`;
+const parsed = new Date(`${apiDate}T12:00:00Z`);
 
-if (!/^\d{4}-\d{2}-\d{2}$/.test(apiDate) || apiDate < "2021-06-19" || apiDate > todayApiDate()) {
-    return Astro.redirect("/404");
+if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(apiDate) ||
+    Number.isNaN(parsed.getTime()) || // e.g. 2026-13-40
+    parsed.toISOString().slice(0, 10) !== apiDate || // e.g. 2026-02-30
+    apiDate < "2021-06-19" ||
+    apiDate > todayApiDate()
+) {
+    return Astro.rewrite("/404");
+}
+
+// While a puzzle is "today", its dated page would duplicate the homepage and
+// print letter facts beyond clues 1-2 in HTML. Send readers to the homepage
+// (temporary: the dated page goes live from tomorrow). Reversible choice —
+// see handover 2026-12-28.
+if (apiDate === todayApiDate()) {
+    return Astro.redirect("/", 302);
+}
+
+// One URL per puzzle: a wrong or non-numeric puzzle number before the date
+// 301s to the canonical dated URL instead of rendering a duplicate.
+const canonicalSlug = datedSlug(puzzleNumberForDate(apiDate), apiDate);
+if (`/wordle-hint-${slug}` !== canonicalSlug) {
+    return Astro.redirect(canonicalSlug, 301);
 }
 
 const daily = await getDaily(apiDate);
@@ -50,7 +73,8 @@ const monthLabel = new Date(`${apiDate}T12:00:00Z`).toLocaleDateString("en-US", 
 
 const prevDate = shiftApiDate(apiDate, -1);
 const nextDate = shiftApiDate(apiDate, 1);
-const showNext = nextDate <= todayApiDate();
+// Today's dated page redirects to "/", which the "Today's hint" button covers.
+const showNext = nextDate < todayApiDate();
 const prevSlug = datedSlug(puzzleNumberForDate(prevDate), prevDate);
 const nextSlug = datedSlug(puzzleNumberForDate(nextDate), nextDate);
 
@@ -61,7 +85,7 @@ const articleSchema = {
     description: `Wordle #${num} (${shortDate(apiDate)}): progressive hints, letter clues, difficulty analysis and the final answer.`,
     datePublished: apiDate,
     dateModified: apiDate,
-    author: { "@type": "Organization", name: "Wordle Hint Today" },
+    author: { "@id": "https://wordlehinttoday.online/#organization" },
     publisher: { "@id": "https://wordlehinttoday.online/#organization" },
     mainEntityOfPage: `https://wordlehinttoday.online${datedSlug(num, apiDate)}`,
 };
@@ -103,8 +127,8 @@ const articleSchema = {
                 <h2 class="h2">About Wordle #{num}</h2>
                 <p class="body-text">
                     Wordle #{num} was the puzzle for {dateLabel}. Our letter-pattern rating
-                    scores it {a.difficultyLabel} ({a.difficultyScore}/10): the word holds
-                    {a.vowels} vowel{a.vowels === 1 ? "" : "s"} and {a.consonants} consonants,
+                    scores it {a.difficultyLabel} ({a.difficultyScore}/10):
+                    the word holds {a.vowels} vowel{a.vowels === 1 ? "" : "s"} and {a.consonants} consonants,
                     starts with {a.firstLetter} and ends with {a.lastLetter}.
                     {a.hasRepeating
                         ? ` It repeats the letter ${a.repeatedLetters.join(", ")}, a pattern that proved tricky for many players because standard elimination guesses assume five distinct letters.`
@@ -112,6 +136,11 @@ const articleSchema = {
                     {a.rareLetters.length
                         ? ` The uncommon letter ${a.rareLetters.join(", ")} adds to the challenge.`
                         : " It relies on common consonants throughout, avoiding rare letters like Q, Z or X."}
+                </p>
+                <p class="body-text">
+                    Playing today's puzzle instead? The <a href="/today-wordle-clue">clue-only page</a>
+                    has today's Wordle clues without the answer, and the
+                    <a href="/wordle-solver">Wordle solver</a> works from the letters already on your board.
                 </p>
                 <div style="max-width:420px">
                     <DifficultyMeter score={a.difficultyScore} label={a.difficultyLabel} />
@@ -121,7 +150,7 @@ const articleSchema = {
             <hr class="rule" />
 
             <nav class="day-nav" aria-label="Neighbouring puzzles">
-                <a href={prevSlug} class="btn btn--ghost">Wordle #{num - 1} · {shortDate(prevDate)}</a>
+                {num > 0 && <a href={prevSlug} class="btn btn--ghost">Wordle #{num - 1} · {shortDate(prevDate)}</a>}
                 <a href="/" class="btn btn--primary">Today's hint</a>
                 {showNext && <a href={nextSlug} class="btn btn--ghost">Wordle #{num + 1} · {shortDate(nextDate)}</a>}
             </nav>
@@ -133,6 +162,7 @@ const articleSchema = {
     .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
     .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
     .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
+    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
     .day-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; padding: 2rem 0 1rem; }
     @media (max-width: 700px) { .title { font-size: 2.05rem; } }
 </style>

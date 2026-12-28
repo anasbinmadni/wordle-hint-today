@@ -27,7 +27,7 @@ const webPageSchema = today
           name: `Today's Wordle Answer — ${shortDate(today.apiDate)}`,
           url: "https://wordlehinttoday.online/today-wordle-answer",
           description: `The Wordle answer for ${shortDate(today.apiDate)} (puzzle #${num}) is ${today.analysis.word}.`,
-          speakableSpecification: {
+          speakable: {
               "@type": "SpeakableSpecification",
               cssSelector: [".direct-answer"],
           },
@@ -59,7 +59,7 @@ const faqItems = today
 ---
 
 <Layout
-    title={today ? `Today's Wordle Answer — ${shortDate(today.apiDate)} | Puzzle #${num} Solution` : "Today's Wordle Answer"}
+    title={today ? `Today's Wordle Answer — ${shortDate(today.apiDate)} | Puzzle #${num}` : "Today's Wordle Answer"}
     description="Today's Wordle answer, stated plainly: the solution for today's puzzle, with its puzzle number, date, difficulty rating and yesterday's answer."
 >
     {webPageSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />}
@@ -105,8 +105,8 @@ const faqItems = today
                     <section class="section" style="padding-top:2.5rem">
                         <h2 class="h2">About today's solution</h2>
                         <p class="body-text">
-                            Puzzle #{num} was published on {dateLabel}. Its answer,
-                            {today.analysis.word}, uses {today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}
+                            Puzzle #{num} was published on {dateLabel}.
+                            Its answer, {today.analysis.word}, uses {today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}
                             and {today.analysis.consonants} consonants.
                             {today.analysis.hasRepeating
                                 ? ` It repeats the letter ${today.analysis.repeatedLetters.join(", ")}, which is where many players lose a guess — most of us test five different letters at a time.`

@@ -29,6 +29,9 @@ const apiClues = today
 const dateLabel = today ? displayDate(today.apiDate) : "";
 const num = today?.data.days_since_launch;
 
+// The page's one Q&A block (the old "Questions players ask today" section
+// is folded in here). Answer-intent questions live on /today-wordle-answer and
+// "Is today's Wordle hard?" on /today-wordle-difficulty — one page per question.
 const faqItems = today
     ? [
           {
@@ -51,23 +54,19 @@ const faqItems = today
               q: "Where can I find previous Wordle answers?",
               a: "Every past answer is in our archive, organised by month back to the game's first puzzle in June 2021. See Past Answers in the menu.",
           },
-          {
-              q: "Is today's Wordle hard?",
-              a: `Puzzle #${num} is rated ${today.analysis.difficultyLabel} (${today.analysis.difficultyScore}/10) by our letter-pattern rating, which weighs repeated letters, uncommon letters and vowel count. The difficulty page breaks the rating down.`,
-          },
       ]
     : [];
 ---
 
 <Layout
-    title={today ? `Wordle Hint Today — ${shortDate(today.apiDate)} | Puzzle #${num} Clues` : "Wordle Hint Today — Daily Clues & Hints"}
+    title={today ? `Wordle Hint Today — ${shortDate(today.apiDate)} | Puzzle #${num} Hints` : "Wordle Hint Today — Daily Hints, Spoiler-Free"}
     description="Today's Wordle hint in six progressive clues: vowels, first letter, pattern and — only if you ask — the answer. Spoiler-free by design, updated daily."
 >
     <div class="wrap">
         <!-- Masthead story head -->
         <section class="head fade-up">
             <p class="kicker">The daily Wordle hint · {dateLabel}</p>
-            <h1 class="head__title">Wordle Hint Today</h1>
+            <h1 class="head__title">Today's Wordle Hint</h1>
             <p class="lede head__lede">
                 Six clues for today's puzzle, in the order you would want them.
                 Start at the top, stop the moment you have enough — the answer
@@ -177,41 +176,6 @@ const faqItems = today
 
                         <hr class="rule" />
 
-                        <section class="section">
-                            <h2 class="h2">Questions players ask today</h2>
-                            <div class="qa">
-                                <h3>What is today's Wordle hint?</h3>
-                                <p>
-                                    For puzzle #{num} ({dateLabel}): the answer starts with
-                                    {today.analysis.firstLetter}, contains {today.analysis.vowels}
-                                    vowel{today.analysis.vowels === 1 ? "" : "s"}, and is rated
-                                    {today.analysis.difficultyLabel} ({today.analysis.difficultyScore}/10).
-                                    The ladder at the top of this page walks you from there to the full answer.
-                                </p>
-                            </div>
-                            <div class="qa">
-                                <h3>What is today's Wordle answer?</h3>
-                                <p>
-                                    If you have used your guesses and want the solution, it is on our
-                                    <a href="/today-wordle-answer"> today's Wordle answer</a> page — stated
-                                    plainly, with the puzzle number and date, so there is no ambiguity about
-                                    which day it belongs to.
-                                </p>
-                            </div>
-                            <div class="qa">
-                                <h3>What was yesterday's Wordle answer?</h3>
-                                <p>
-                                    {yesterday ? (
-                                        <>Yesterday's answer ({shortDate(yesterday.apiDate)}, puzzle #{yesterday.data.days_since_launch}) was <strong>{yesterday.analysis.word}</strong>. Its full clue page is in the <a href={datedSlug(yesterday.data.days_since_launch, yesterday.apiDate)}>archive</a>.</>
-                                    ) : (
-                                        <>Yesterday's answer is listed in the <a href="/past-answers">past answers archive</a>.</>
-                                    )}
-                                </p>
-                            </div>
-                        </section>
-
-                        <hr class="rule" />
-
                         <FAQ items={faqItems} />
                     </div>
 
@@ -310,11 +274,6 @@ const faqItems = today
 
     .table-scroll { overflow-x: auto; }
     .compare td:first-child { white-space: nowrap; }
-
-    .qa { margin-bottom: 1.6rem; }
-    .qa h3 { font-size: 1.22rem; font-weight: 600; margin-bottom: 0.45rem; }
-    .qa p { line-height: 1.7; color: #2b2b2d; max-width: 68ch; }
-    .qa a { text-decoration: underline; text-underline-offset: 3px; }
 
     @media (max-width: 760px) {
         .head__title { font-size: 2.05rem; }

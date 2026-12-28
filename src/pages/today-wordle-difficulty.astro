@@ -52,7 +52,7 @@ const faqItems = today && a
 ---
 
 <Layout
-    title={today ? `Wordle Difficulty Today — ${shortDate(today.apiDate)} | Is Puzzle #${num} Hard?` : "Wordle Difficulty Today"}
+    title={today ? `Wordle Difficulty Today — ${shortDate(today.apiDate)} | Puzzle #${num}` : "Wordle Difficulty Today"}
     description="Today's Wordle difficulty rating, explained: the score, the letter pattern behind it, and how today compares with the last two weeks of puzzles."
 >
     <div class="wrap" style="padding-top:2.25rem">
@@ -79,11 +79,11 @@ const faqItems = today && a
                         </div>
                         <div>
                             <span class="glance__label">Repeated letters</span>
-                            <p><strong>{a.hasRepeating ? `Yes — ${a.repeatedLetters.join(", ")} repeats` : "None"}</strong> — {a.hasRepeating ? "the single most common reason a streak ends." : "every letter is distinct, so varied guesses cover ground quickly."}</p>
+                            <p><strong>{a.hasRepeating ? `Yes — ${a.repeatedLetters.length === 1 ? "one letter repeats" : `${a.repeatedLetters.length} letters repeat`}` : "None"}</strong> — {a.hasRepeating ? "the single most common reason a streak ends." : "every letter is distinct, so varied guesses cover ground quickly."}</p>
                         </div>
                         <div>
                             <span class="glance__label">Uncommon letters</span>
-                            <p><strong>{a.rareLetters.length ? a.rareLetters.join(", ") : "None"}</strong> — {a.rareLetters.length ? "letters most players test late, if at all." : "the word is built entirely from common letters."}</p>
+                            <p><strong>{a.rareLetters.length ? `${a.rareLetters.length === 1 ? "One" : a.rareLetters.length}` : "None"}</strong> — {a.rareLetters.length ? "letters most players test late, if at all." : "the word is built entirely from common letters."}</p>
                         </div>
                     </div>
                     <p class="diff-links">
@@ -118,7 +118,7 @@ const faqItems = today && a
                                         <td>#{d.data.days_since_launch}</td>
                                         <td>{d.analysis.difficultyLabel}</td>
                                         <td>{d.analysis.difficultyScore}/10</td>
-                                        <td><a href={datedSlug(d.data.days_since_launch, d.apiDate)}>Clues & answer</a></td>
+                                        <td><a href={datedSlug(d.data.days_since_launch, d.apiDate)}>Wordle #{d.data.days_since_launch} clues &amp; answer</a></td>
                                     </tr>
                                 ))}
                             </tbody>

@@ -41,7 +41,8 @@ export const GET: APIRoute = async ({ url }) => {
         {
             headers: {
                 "Content-Type": "application/json",
-                "Cache-Control": "public, max-age=3600",
+                // Today's date carries today's answer: keep it out of shared caches.
+                "Cache-Control": date === todayApiDate() ? "private, max-age=120" : "public, max-age=3600",
             },
         }
     );

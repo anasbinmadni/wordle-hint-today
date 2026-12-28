@@ -13,9 +13,11 @@ import {
 
 export const prerender = false;
 
+// Starts at yesterday: today's answer is never printed on archive surfaces
+// (it lives only on /today-wordle-answer and behind the ladder's confirm).
 const todayStr = todayApiDate();
 const days: DailyPuzzle[] = [];
-for (let i = 0; i < 30; i++) {
+for (let i = 1; i <= 30; i++) {
     const d = await getDaily(shiftApiDate(todayStr, -i));
     if (d) days.push(d);
 }
@@ -23,30 +25,32 @@ for (let i = 0; i < 30; i++) {
 const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Wordle Archive — The Last 30 Days",
+    name: "Recent Wordle Answers — The Last 30 Days",
+    numberOfItems: days.length,
     itemListElement: days.map((d, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        name: `Wordle #${d.data.days_since_launch} — ${shortDate(d.apiDate)}: ${d.analysis.word}`,
+        name: `Wordle #${d.data.days_since_launch} — ${shortDate(d.apiDate)}`,
         url: `https://wordlehinttoday.online${datedSlug(d.data.days_since_launch, d.apiDate)}`,
     })),
 };
 ---
 
 <Layout
-    title="Wordle Archive — Answers for the Last 30 Days"
-    description="The Wordle archive for the last 30 days: each day's answer, puzzle number and difficulty, with a full clue page for every puzzle."
+    title="Recent Wordle Answers — The Last 30 Days"
+    description="Recent Wordle answers from the last 30 days: each day's answer, puzzle number and difficulty, with a full clue page for every puzzle."
 >
     <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
 
     <div class="wrap" style="padding-top:2.25rem">
-        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Wordle Archive" }]} />
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Recent Answers" }]} />
 
         <header class="fade-up">
-            <p class="kicker">Wordle archive · Updated daily</p>
-            <h1 class="title">The Last 30 Days of Wordle</h1>
+            <p class="kicker">Recent answers · Updated daily</p>
+            <h1 class="title">Recent Wordle Answers: The Last 30 Days</h1>
             <p class="lede" style="max-width:62ch">
-                Recent answers at a glance — today's first, then the month behind it.
+                Recent answers at a glance — yesterday's first, then the month behind it.
+                Today's puzzle is not listed here; get <a href="/">today's hints</a> instead.
                 For anything older, the <a href="/past-answers">past answers archive</a> runs
                 month by month back to June 2021.
             </p>
@@ -58,13 +62,13 @@ const itemListSchema = {
                     <tr><th>Date</th><th>Puzzle</th><th>Answer</th><th>Difficulty</th><th></th></tr>
                 </thead>
                 <tbody>
-                    {days.map((d, idx) => (
+                    {days.map((d) => (
                         <tr>
-                            <td class="nowrap">{shortDate(d.apiDate)}{idx === 0 ? " · Today" : ""}</td>
+                            <td class="nowrap">{shortDate(d.apiDate)}</td>
                             <td>#{d.data.days_since_launch}</td>
                             <td><Tiles word={d.analysis.word} size="sm" /></td>
                             <td>{d.analysis.difficultyLabel} · {d.analysis.difficultyScore}/10</td>
-                            <td class="nowrap"><a href={datedSlug(d.data.days_since_launch, d.apiDate)}>Clues & analysis</a></td>
+                            <td class="nowrap"><a href={datedSlug(d.data.days_since_launch, d.apiDate)}>Wordle #{d.data.days_since_launch} clues</a></td>
                         </tr>
                     ))}
                 </tbody>

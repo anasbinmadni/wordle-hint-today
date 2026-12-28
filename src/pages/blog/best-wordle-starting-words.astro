@@ -2,7 +2,8 @@
 import Article from "../../layouts/Article.astro";
 import Tiles from "../../components/Tiles.astro";
 
-export const prerender = false;
+// Static content: prerendered at build time, served from the asset layer.
+export const prerender = true;
 
 const openers = [
     { word: "CRANE", note: "Three of the most common consonants plus A and E. The all-round favourite." },

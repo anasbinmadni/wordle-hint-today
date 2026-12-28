@@ -1,7 +1,8 @@
 ---
 import Article from "../../layouts/Article.astro";
 
-export const prerender = false;
+// Static content: prerendered at build time, served from the asset layer.
+export const prerender = true;
 ---
 
 <Article

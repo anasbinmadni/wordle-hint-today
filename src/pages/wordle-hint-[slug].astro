@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import ClueLadder from "../components/ClueLadder.astro";
@@ -88,6 +89,9 @@ const articleSchema = {
     author: { "@id": "https://wordlehinttoday.online/#organization" },
     publisher: { "@id": "https://wordlehinttoday.online/#organization" },
     mainEntityOfPage: `https://wordlehinttoday.online${datedSlug(num, apiDate)}`,
+    isPartOf: { "@id": "https://wordlehinttoday.online/#website" },
+    about: { "@id": "https://wordlehinttoday.online/#wordle" },
+    inLanguage: "en-US",
 };
 ---
 
@@ -97,7 +101,7 @@ const articleSchema = {
     type="article"
     publishedTime={apiDate}
 >
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script is:inline type="application/ld+json" set:html={jsonLd(articleSchema)} />
 
     <div class="wrap" style="padding-top:2.25rem">
         <Breadcrumbs
@@ -109,8 +113,8 @@ const articleSchema = {
             ]}
         />
 
-        <header class="fade-up">
-            <p class="kicker">{dateLabel} · Puzzle #{num}</p>
+        <header>
+            <p class="kicker"><time datetime={apiDate}>{dateLabel}</time> · Puzzle #{num}</p>
             <h1 class="title">Wordle #{num} Hints &amp; Answer</h1>
             <p class="lede" style="max-width:62ch">
                 The clue ladder for {shortDate(apiDate)}, exactly as it ran on the day —
@@ -138,6 +142,9 @@ const articleSchema = {
                         : " It relies on common consonants throughout, avoiding rare letters like Q, Z or X."}
                 </p>
                 <p class="body-text">
+                    Wordle #{num} is one of the puzzles in the
+                    <a href={`/archive/${year}/${month}`}>{monthLabel} Wordle answers</a>, where
+                    every day of the month is listed with its rating.
                     Playing today's puzzle instead? The <a href="/today-wordle-clue">clue-only page</a>
                     has today's Wordle clues without the answer, and the
                     <a href="/wordle-solver">Wordle solver</a> works from the letters already on your board.

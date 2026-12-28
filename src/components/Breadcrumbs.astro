@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from "../lib/jsonld";
 interface Props {
     items: {
         name: string;
@@ -22,7 +23,7 @@ const schema = {
 };
 ---
 
-<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+<script is:inline type="application/ld+json" set:html={jsonLd(schema)} />
 
 <nav class="crumbs" aria-label="Breadcrumb">
     {items.map((item, index) => (
@@ -44,7 +45,7 @@ const schema = {
         flex-wrap: wrap;
         align-items: center;
         font-size: 0.9rem;
-        color: var(--color-stone);
+        color: var(--color-muted);
         margin-bottom: 1.75rem;
     }
     .crumbs a {

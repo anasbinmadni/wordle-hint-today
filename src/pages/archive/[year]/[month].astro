@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from "../../../lib/jsonld";
 import Layout from "../../../layouts/Layout.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Tiles from "../../../components/Tiles.astro";
@@ -39,12 +40,12 @@ const isCurrentMonth = numYear === ty && numMonth === tm;
 // Current month stops at yesterday so today's answer never appears here.
 const limitDay = isCurrentMonth ? td - 1 : daysInMonth;
 
-const puzzles: DailyPuzzle[] = [];
-for (let d = 1; d <= limitDay; d++) {
-    const apiDate = `${year}-${month}-${String(d).padStart(2, "0")}`;
-    const daily = await getDaily(apiDate);
-    if (daily) puzzles.push(daily);
-}
+// Up to 31 independent lookups in parallel; newest first.
+const puzzles: DailyPuzzle[] = (await Promise.all(
+    Array.from({ length: Math.max(0, limitDay) }, (_, i) =>
+        getDaily(`${year}-${month}-${String(i + 1).padStart(2, "0")}`)
+    )
+)).filter((d): d is DailyPuzzle => d !== null);
 puzzles.reverse();
 
 const hardCount = puzzles.filter((p) => p.analysis.difficultyLabel === "Hard").length;
@@ -74,7 +75,7 @@ const mm = (n: number) => String(n).padStart(2, "0");
     title={`Wordle Answers for ${monthName} ${year} — Full Month Archive`}
     description={`Every Wordle answer for ${monthName} ${year}: each day's solution, puzzle number and difficulty rating, with a clue page for every puzzle.`}
 >
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+    <script is:inline type="application/ld+json" set:html={jsonLd(itemListSchema)} />
 
     <div class="wrap" style="padding-top:2.25rem">
         <Breadcrumbs
@@ -85,7 +86,7 @@ const mm = (n: number) => String(n).padStart(2, "0");
             ]}
         />
 
-        <header class="fade-up">
+        <header>
             <p class="kicker">Month archive · {puzzles.length} puzzles</p>
             <h1 class="title">Wordle Answers for {monthName} {year}</h1>
             <p class="lede" style="max-width:62ch">

@@ -1,0 +1,14 @@
+# Prerendered pages are served by the asset layer, whose own trailing-slash
+# redirect is a 307. Pin the permanent 301 (same as SSR pages, trailingSlash:never).
+/about/ /about 301
+/contact/ /contact 301
+/privacy-policy/ /privacy-policy 301
+/terms-of-service/ /terms-of-service 301
+/wordle-solver/ /wordle-solver 301
+/wordle-stats/ /wordle-stats 301
+/blog/ /blog 301
+/blog/wordle-strategy-guide/ /blog/wordle-strategy-guide 301
+/blog/how-to-play-wordle/ /blog/how-to-play-wordle 301
+/blog/best-wordle-starting-words/ /blog/best-wordle-starting-words 301
+/blog/wordle-tips-and-tricks/ /blog/wordle-tips-and-tricks 301
+/blog/wordle-vs-connections/ /blog/wordle-vs-connections 301

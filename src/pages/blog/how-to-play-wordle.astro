@@ -2,7 +2,8 @@
 import Article from "../../layouts/Article.astro";
 import Tiles from "../../components/Tiles.astro";
 
-export const prerender = false;
+// Static content: prerendered at build time, served from the asset layer.
+export const prerender = true;
 ---
 
 <Article

@@ -1,8 +1,10 @@
 ---
+import { jsonLd } from "../../lib/jsonld";
 import Layout from "../../layouts/Layout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 
-export const prerender = false;
+// Static content: prerendered at build time, served from the asset layer.
+export const prerender = true;
 
 const posts = [
     {
@@ -55,12 +57,12 @@ const itemListSchema = {
     title="Wordle Guides & Strategy — Wordle Hint Today Blog"
     description="Wordle guides and strategy from Wordle Hint Today: how to play, the best starting words, tips and tricks, the strategy guide, and Wordle vs Connections."
 >
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+    <script is:inline type="application/ld+json" set:html={jsonLd(itemListSchema)} />
 
     <div class="wrap" style="padding-top:2.25rem">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Guides" }]} />
 
-        <header class="fade-up">
+        <header>
             <p class="kicker">Guides</p>
             <h1 class="title">Wordle Guides &amp; Strategy</h1>
             <p class="lede" style="max-width:62ch">
@@ -106,14 +108,14 @@ const itemListSchema = {
         padding: 1.35rem 0.4rem; border-bottom: 1px solid var(--color-hairline);
         text-decoration: none; color: var(--color-ink);
     }
-    .post-row:hover .post-main strong { color: var(--color-pine); }
+    .post-row:hover .post-main strong { color: var(--color-navy); }
     .post-tag {
-        font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-gold);
+        font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-navy);
     }
     .post-main { display: flex; flex-direction: column; gap: 0.3rem; }
     .post-main strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
     .post-main span { color: #4a4a4c; line-height: 1.6; max-width: 62ch; }
-    .post-arrow { color: var(--color-stone); font-size: 1.2rem; }
+    .post-arrow { color: var(--color-muted); font-size: 1.2rem; }
     @media (max-width: 640px) {
         .title { font-size: 2.05rem; }
         .post-row { grid-template-columns: 1fr 24px; }

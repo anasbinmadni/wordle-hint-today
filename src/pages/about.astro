@@ -2,7 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 
-export const prerender = false;
+// Static content: prerendered at build time, served from the asset layer.
+export const prerender = true;
 ---
 
 <Layout
@@ -12,7 +13,7 @@ export const prerender = false;
     <div class="wrap" style="padding-top:2.25rem">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "About" }]} />
 
-        <header class="fade-up">
+        <header>
             <p class="kicker">About</p>
             <h1 class="title">About Wordle Hint Today</h1>
             <p class="lede" style="max-width:62ch">
@@ -55,6 +56,14 @@ export const prerender = false;
                 generated from the game's published data — the same source the game itself
                 uses — and our statistics page shows its working.
             </p>
+
+            <h2>What this site is, and what it is not</h2>
+            <ul>
+                <li><strong>It is</strong> a help site for the daily Wordle puzzle: hints, clues, the day's answer on its own page, a solver, an archive and guides.</li>
+                <li><strong>It is not</strong> the game. Wordle is made and published by The New York Times, and you play it on <a href="https://www.nytimes.com/games/wordle/index.html" rel="noopener">the New York Times website or app</a>.</li>
+                <li><strong>It is not</strong> run by, or speaking for, The New York Times or any newspaper that publishes its own Wordle hints.</li>
+                <li><strong>The difficulty rating is ours.</strong> It is a letter-pattern score from 1 to 10. Its method is set out on the <a href="/today-wordle-difficulty">difficulty page</a>. It is not an official rating.</li>
+            </ul>
 
             <h2>Independence</h2>
             <p>

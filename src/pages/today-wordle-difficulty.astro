@@ -17,13 +17,12 @@ export const prerender = false;
 
 const today = await getToday();
 
-const recent: DailyPuzzle[] = [];
-if (today) {
-    for (let i = 1; i <= 14; i++) {
-        const d = await getDaily(shiftApiDate(today.apiDate, -i));
-        if (d) recent.push(d);
-    }
-}
+// The 14 lookups are independent: fetch them in parallel, keep date order.
+const recent: DailyPuzzle[] = today
+    ? (await Promise.all(
+          Array.from({ length: 14 }, (_, i) => getDaily(shiftApiDate(today.apiDate, -(i + 1))))
+      )).filter((d): d is DailyPuzzle => d !== null)
+    : [];
 
 const num = today?.data.days_since_launch;
 const dateLabel = today ? displayDate(today.apiDate) : "";
@@ -45,7 +44,7 @@ const faqItems = today && a
           },
           {
               q: "Where can I see difficulty for past puzzles?",
-              a: "Every dated page in the archive carries its puzzle's rating, and the statistics page summarises the full run of puzzles since June 2021.",
+              a: "Every dated page in the archive carries its puzzle's rating, and every month page lists the rating beside each day. The statistics page summarises the ratings for puzzles from June 2021 through November 7, 2026.",
           },
       ]
     : [];
@@ -60,7 +59,7 @@ const faqItems = today && a
 
         {today && a ? (
             <>
-                <header class="fade-up">
+                <header>
                     <p class="kicker">Difficulty index · {dateLabel}</p>
                     <h1 class="title">Wordle Difficulty Today</h1>
                     <p class="lede" style="max-width:62ch">
@@ -125,8 +124,8 @@ const faqItems = today && a
                         </table>
                     </div>
                     <p class="body-text reading" style="margin-top:1.2rem">
-                        The full distribution since the game began — how many puzzles rate
-                        Easy, Moderate or Hard — is on the
+                        The distribution from June 2021 through November 7, 2026 (how many
+                        puzzles rate Easy, Moderate or Hard) is on the
                         <a href="/wordle-stats"> Wordle statistics page</a>.
                     </p>
                 </section>
@@ -150,7 +149,7 @@ const faqItems = today && a
     .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
     .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
     .body-text a { text-decoration: underline; text-underline-offset: 3px; }
-    .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-stone); display: block; margin-bottom: 0.35rem; }
+    .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-muted); display: block; margin-bottom: 0.35rem; }
     .diff-card { margin-top: 2rem; padding: 1.8rem 2rem; max-width: 820px; }
     .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.6rem; border-top: 1px solid var(--color-hairline); padding-top: 1.4rem; }
     .diff-grid p { font-size: 0.97rem; line-height: 1.6; color: #3d3d3f; }

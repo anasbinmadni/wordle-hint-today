@@ -1,10 +1,12 @@
 ---
+import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FAQ from "../components/FAQ.astro";
 import answersData from "../lib/answers.json";
 
-export const prerender = false;
+// Static content: prerendered at build time, served from the asset layer.
+export const prerender = true;
 
 const words: string[] = (answersData as { solution: string }[]).map((a) => a.solution);
 const generatedOn = "November 7, 2026";
@@ -46,12 +48,12 @@ const faqItems = [
     title="Wordle Solver & Word Finder — Wordle Help From Your Letters"
     description={`Free Wordle solver: enter your green, yellow and grey letters to see which past answers (through ${generatedOn}) still fit. No spoilers.`}
 >
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(appSchema)} />
+    <script is:inline type="application/ld+json" set:html={jsonLd(appSchema)} />
 
     <div class="wrap" style="padding-top:2.25rem">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Wordle Solver" }]} />
 
-        <header class="fade-up">
+        <header>
             <p class="kicker">Solver · word finder · Wordle help</p>
             <h1 class="title">Wordle Solver</h1>
             <p class="lede" style="max-width:62ch">
@@ -129,7 +131,7 @@ const faqItems = [
         </div>
     </div>
 
-    <script type="application/json" id="solver-words" set:html={JSON.stringify(words)} />
+    <script type="application/json" id="solver-words" set:html={jsonLd(words)} />
 </Layout>
 
 <script>
@@ -232,7 +234,7 @@ const faqItems = [
     .solver__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
     .solver__results { border-top: 1px solid var(--color-hairline); margin-top: 1.6rem; padding-top: 1.3rem; }
     .solver__count { font-weight: 600; margin-bottom: 0.9rem; }
-    .solver__note { color: var(--color-stone); font-size: 0.92rem; margin-top: 0.8rem; }
+    .solver__note { color: var(--color-muted); font-size: 0.92rem; margin-top: 0.8rem; }
     .word-list {
         list-style: none; display: grid;
         grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));

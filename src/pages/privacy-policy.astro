@@ -2,20 +2,21 @@
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 
-export const prerender = false;
+// Static content: prerendered at build time, served from the asset layer.
+export const prerender = true;
 ---
 
 <Layout
     title="Privacy Policy — Wordle Hint Today"
-    description="The Wordle Hint Today privacy policy: what information the site collects, how cookies and analytics are used, advertising, data security and your choices."
+    description="The Wordle Hint Today privacy policy: what the site collects (very little), cookies, planned Google AdSense advertising, data security and your choices."
 >
     <div class="wrap" style="padding-top:2.25rem">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Privacy Policy" }]} />
 
-        <header class="fade-up">
+        <header>
             <p class="kicker">Legal</p>
             <h1 class="title">Privacy Policy</h1>
-            <p class="lede" style="max-width:62ch">Last updated: September 2026</p>
+            <p class="lede" style="max-width:62ch">Last updated: <time datetime="2026-12-28">December 28, 2026</time></p>
         </header>
 
         <div class="prose" style="margin-top:2rem">
@@ -29,27 +30,44 @@ export const prerender = false;
 
             <h2>Information we collect</h2>
             <p>
-                We do not require users to create accounts or provide personal information
-                to access our Wordle hints and puzzle content. Like most websites, we may
-                collect limited technical information such as browser type, device
-                information, pages visited, and general usage data to improve website
-                performance.
+                You do not need an account to use this site, and we do not ask for your
+                name, email or any other personal details. The site does not set cookies
+                and does not run analytics or tracking scripts. The hints, the clue pages
+                and the solver work entirely in your browser: what you type into the
+                solver never leaves the page.
+            </p>
+            <p>
+                Like every website, our hosting provider (Cloudflare) processes technical
+                request data such as your IP address, browser type and the page requested,
+                in order to deliver the site and protect it from abuse. We do not use that
+                data to identify you.
+            </p>
+            <p>
+                If you email us, we receive your email address and message and use them
+                only to reply.
             </p>
 
-            <h2>Cookies and analytics</h2>
+            <h2>Cookies</h2>
             <p>
-                Wordle Hint Today may use cookies and similar technologies to improve user
-                experience, understand website traffic, and provide relevant content.
-                Third-party services such as analytics providers or advertising partners
-                may use cookies according to their own privacy policies.
+                We do not set cookies today. If that changes, for example when advertising
+                starts (see below), this policy will be updated first and will list the
+                cookies and how to control them.
             </p>
 
             <h2>Advertising</h2>
             <p>
-                We may display advertisements from third-party advertising partners in the
-                future. These partners may use cookies or similar technologies to provide
-                relevant advertisements. Users can manage cookie preferences through their
-                browser settings.
+                The site shows no advertising at the moment. We plan to show ads in the
+                future through Google AdSense. When we do:
+            </p>
+            <ul>
+                <li>Third-party vendors, including Google, will use cookies to serve ads based on your prior visits to this website or other websites.</li>
+                <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the internet.</li>
+                <li>You can opt out of personalised advertising in Google's <a href="https://adssettings.google.com" rel="noopener">Ads Settings</a>, or opt out of some third-party vendors' use of cookies at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.</li>
+                <li>Visitors in the European Economic Area, the UK and Switzerland will be asked for consent before any advertising cookies are used.</li>
+            </ul>
+            <p>
+                More detail is in Google's page on
+                <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.
             </p>
 
             <h2>External links</h2>

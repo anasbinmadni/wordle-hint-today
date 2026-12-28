@@ -16,7 +16,7 @@ const nav = [
     { href: "/blog", label: "Guides" },
 ];
 
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\.html$/, ""); // prerendered pages build as /about.html
 const isActive = (href: string) =>
     href === "/" ? path === "/" : path.startsWith(href);
 ---
@@ -24,11 +24,12 @@ const isActive = (href: string) =>
 <header class="masthead">
     <div class="wrap masthead__inner">
         <a href="/" class="wordmark" aria-label="Wordle Hint Today — home">
-            <span class="tiles tiles--mini" aria-hidden="true">
-                <span class="tile tile--sm tile--green">W</span>
-                <span class="tile tile--sm tile--gold">H</span>
-                <span class="tile tile--sm tile--grey">T</span>
-            </span>
+            <svg class="wordmark__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <rect width="64" height="64" rx="14" fill="#1B2540" />
+                <rect x="10" y="40" width="13" height="13" rx="2.5" fill="#FAF8F3" fill-opacity="0.55" />
+                <rect x="25.5" y="25.5" width="13" height="13" rx="2.5" fill="#FAF8F3" fill-opacity="0.85" />
+                <rect x="41" y="11" width="13" height="13" rx="2.5" fill="#C9AE52" />
+            </svg>
             <span class="wordmark__text">Wordle Hint <em>Today</em></span>
         </a>
         {(dateLabel || puzzleNumber) && (
@@ -67,6 +68,7 @@ const isActive = (href: string) =>
     }
 
     .wordmark {
+        min-height: 44px;
         display: inline-flex;
         align-items: center;
         gap: 0.65rem;
@@ -74,11 +76,7 @@ const isActive = (href: string) =>
         color: var(--color-ink);
     }
 
-    .tiles--mini .tile {
-        width: 1.5rem;
-        height: 1.5rem;
-        font-size: 0.8rem;
-    }
+    .wordmark__mark { width: 2rem; height: 2rem; flex: none; }
 
     .wordmark__text {
         font-family: var(--font-display);
@@ -89,8 +87,9 @@ const isActive = (href: string) =>
     }
 
     .wordmark__text em {
-        font-style: italic;
-        color: var(--color-pine);
+        font-style: normal;
+        font-weight: 500;
+        color: var(--color-navy);
     }
 
     .masthead__meta {
@@ -98,7 +97,7 @@ const isActive = (href: string) =>
         font-weight: 600;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        color: var(--color-stone);
+        color: var(--color-muted);
         text-align: right;
         white-space: nowrap;
     }
@@ -133,8 +132,8 @@ const isActive = (href: string) =>
     .navlink:hover { color: var(--color-ink); }
 
     .navlink--active {
-        color: var(--color-pine);
-        border-bottom-color: var(--color-gold);
+        color: var(--color-navy);
+        border-bottom-color: var(--color-navy);
         font-weight: 600;
     }
 

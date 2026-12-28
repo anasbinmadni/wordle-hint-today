@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Tiles from "../components/Tiles.astro";
@@ -16,11 +17,10 @@ export const prerender = false;
 // Starts at yesterday: today's answer is never printed on archive surfaces
 // (it lives only on /today-wordle-answer and behind the ladder's confirm).
 const todayStr = todayApiDate();
-const days: DailyPuzzle[] = [];
-for (let i = 1; i <= 30; i++) {
-    const d = await getDaily(shiftApiDate(todayStr, -i));
-    if (d) days.push(d);
-}
+// 30 independent lookups in parallel (order preserved by Promise.all).
+const days: DailyPuzzle[] = (await Promise.all(
+    Array.from({ length: 30 }, (_, i) => getDaily(shiftApiDate(todayStr, -(i + 1))))
+)).filter((d): d is DailyPuzzle => d !== null);
 
 const itemListSchema = {
     "@context": "https://schema.org",
@@ -40,12 +40,12 @@ const itemListSchema = {
     title="Recent Wordle Answers — The Last 30 Days"
     description="Recent Wordle answers from the last 30 days: each day's answer, puzzle number and difficulty, with a full clue page for every puzzle."
 >
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+    <script is:inline type="application/ld+json" set:html={jsonLd(itemListSchema)} />
 
     <div class="wrap" style="padding-top:2.25rem">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Recent Answers" }]} />
 
-        <header class="fade-up">
+        <header>
             <p class="kicker">Recent answers · Updated daily</p>
             <h1 class="title">Recent Wordle Answers: The Last 30 Days</h1>
             <p class="lede" style="max-width:62ch">

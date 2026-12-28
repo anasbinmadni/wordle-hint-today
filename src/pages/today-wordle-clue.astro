@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import ClueLadder from "../components/ClueLadder.astro";
@@ -24,8 +25,8 @@ const faqItems = today
               a: `Today's opening clue for puzzle #${num}: the answer starts with ${today.analysis.firstLetter} and contains ${today.analysis.vowels} vowel${today.analysis.vowels === 1 ? "" : "s"}. More clues are in the ladder above — this page never shows the answer.`,
           },
           {
-              q: "What is today's Wordle clue for the first letter?",
-              a: `The first-letter clue for puzzle #${num} is ${today.analysis.firstLetter}. It is clue two in the ladder, and it is as far as many players need to go.`,
+              q: "What does today's Wordle start with?",
+              a: `Today's Wordle, puzzle #${num}, starts with the letter ${today.analysis.firstLetter}. That is clue two in the ladder above, and for many players it is all the help they need.`,
           },
           {
               q: "Does this page ever show the answer?",
@@ -37,23 +38,43 @@ const faqItems = today
           },
       ]
     : [];
+
+// speakable targets the instant answer only (difficulty + vowels, no letters).
+const webPageSchema = today
+    ? {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          url: "https://wordlehinttoday.online/today-wordle-clue",
+          name: `Today's Wordle Clue — ${shortDate(today.apiDate)}, Puzzle #${num}`,
+          isPartOf: { "@id": "https://wordlehinttoday.online/#website" },
+          about: { "@id": "https://wordlehinttoday.online/#wordle" },
+          datePublished: today.apiDate,
+          dateModified: today.apiDate,
+          speakable: { "@type": "SpeakableSpecification", cssSelector: [".instant-answer"] },
+      }
+    : null;
 ---
 
 <Layout
     title={today ? `Wordle Clue Today — ${shortDate(today.apiDate)} | First Letter Clue` : "Wordle Clue Today — Clues Only, No Answer"}
     description="Today's Wordle clue only: first letter, last letter, vowels and letter pattern for today's puzzle — every clue, and the answer is never shown."
 >
+    {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
+
     <div class="wrap" style="padding-top:2.25rem">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Today's Wordle Clue" }]} />
 
-        <header class="fade-up">
-            <p class="kicker">Clue only · {dateLabel} · Puzzle #{num}</p>
+        <header>
+            <p class="kicker">Clue only{today ? ` · ${dateLabel} · Puzzle #${num}` : ""}</p>
             <h1 class="title">Today's Wordle Clue</h1>
-            <p class="lede" style="max-width:62ch">
-                For players who want a nudge and nothing more. This page carries
-                every clue for today's puzzle — first letter, last letter, pattern —
-                and the answer is never printed here, not even hidden in the page.
-            </p>
+            {today && (
+                <p class="lede instant-answer" style="max-width:62ch">
+                    Today's Wordle clue, puzzle #{num}: a {today.analysis.difficultyLabel.toLowerCase()} word
+                    ({today.analysis.difficultyScore}/10) with {today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}.
+                    Tap clue 2 for the first letter, then clue 3 for the last. The answer is never
+                    on this page, not even hidden in the code.
+                </p>
+            )}
         </header>
 
         {today ? (

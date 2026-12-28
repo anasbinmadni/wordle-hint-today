@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from "../lib/jsonld";
 import Layout from "./Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FAQ, { type FaqItem } from "../components/FAQ.astro";
@@ -17,7 +18,8 @@ interface Props {
     slug: string; // e.g. /blog/how-to-play-wordle
     published: string; // ISO date
     modified: string; // ISO date
-    displayDate: string; // e.g. "September 2026"
+    /** Unused: visible dates are derived from published/modified. Kept so callers need no change. */
+    displayDate?: string;
     toc: { id: string; label: string }[];
     faqItems: FaqItem[];
     faqHeading: string;
@@ -32,12 +34,18 @@ const {
     slug,
     published,
     modified,
-    displayDate,
     toc,
     faqItems,
     faqHeading,
     related,
 } = Astro.props;
+
+// Visible dates come from the same ISO values as the schema, so the page
+// never says "Updated September" while dateModified says November.
+const monthYear = (iso: string) =>
+    new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+const updatedLabel = monthYear(modified);
+const publishedLabel = monthYear(published);
 
 const articleSchema = {
     "@context": "https://schema.org",
@@ -54,16 +62,16 @@ const articleSchema = {
 ---
 
 <Layout title={title} description={description} type="article" publishedTime={published} modifiedTime={modified}>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script is:inline type="application/ld+json" set:html={jsonLd(articleSchema)} />
 
     <article class="wrap" style="padding-top:2.25rem">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Guides", url: "/blog" }, { name: headline }]} />
 
-        <header class="art-head fade-up">
-            <p class="kicker">Guide · Updated {displayDate}</p>
+        <header class="art-head">
+            <p class="kicker">Guide · Updated <time datetime={modified}>{updatedLabel}</time></p>
             <h1 class="art-title">{headline}</h1>
             <p class="lede art-standfirst">{standfirst}</p>
-            <p class="art-byline">By the Wordle Hint Today team · {displayDate}</p>
+            <p class="art-byline">By the Wordle Hint Today team · First published <time datetime={published}>{publishedLabel}</time></p>
         </header>
 
         <div class="art-cols">
@@ -108,7 +116,7 @@ const articleSchema = {
     .art-head { max-width: 780px; }
     .art-title { font-size: 2.7rem; line-height: 1.12; font-weight: 600; margin: 0.7rem 0 1rem; }
     .art-standfirst { font-size: 1.22rem; }
-    .art-byline { margin-top: 1.1rem; font-size: 0.88rem; color: var(--color-stone); letter-spacing: 0.02em; }
+    .art-byline { margin-top: 1.1rem; font-size: 0.88rem; color: var(--color-muted); letter-spacing: 0.02em; }
 
     .art-cols {
         display: grid;
@@ -122,18 +130,18 @@ const articleSchema = {
     }
     .art-toc__h {
         font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
-        text-transform: uppercase; color: var(--color-stone); margin-bottom: 0.7rem;
+        text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.7rem;
     }
     .art-toc ul { list-style: none; }
-    .art-toc li { padding: 0.32rem 0; border-bottom: 1px solid var(--color-hairline); }
-    .art-toc a { color: var(--color-ink); text-decoration: none; font-size: 0.94rem; }
-    .art-toc a:hover { color: var(--color-pine); text-decoration: underline; text-underline-offset: 3px; }
+    .art-toc li { border-bottom: 1px solid var(--color-hairline); }
+    .art-toc a { display: flex; align-items: center; min-height: 44px; color: var(--color-ink); text-decoration: none; font-size: 0.94rem; }
+    .art-toc a:hover { color: var(--color-navy); text-decoration: underline; text-underline-offset: 3px; }
     .art-toc__cta {
         margin-top: 1.4rem; border-top: 2px solid var(--color-ink); padding-top: 1rem;
         display: flex; flex-direction: column; gap: 0.35rem;
     }
     .art-toc__cta p { font-weight: 600; font-size: 0.94rem; }
-    .art-toc__cta a { color: var(--color-pine); font-weight: 600; font-size: 0.94rem; text-decoration: none; }
+    .art-toc__cta a { display: flex; align-items: center; min-height: 44px; color: var(--color-navy); font-weight: 600; font-size: 0.94rem; text-decoration: none; }
     .art-toc__cta a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .related { margin-top: 3rem; }
@@ -145,9 +153,9 @@ const articleSchema = {
         padding: 1.1rem 1.2rem; text-decoration: none; color: var(--color-ink);
         transition: border-color 160ms ease;
     }
-    .related__card:hover { border-color: var(--color-pine); }
+    .related__card:hover { border-color: var(--color-navy); }
     .related__card strong { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; }
-    .related__card span { font-size: 0.9rem; color: var(--color-stone); line-height: 1.5; }
+    .related__card span { font-size: 0.9rem; color: var(--color-muted); line-height: 1.5; }
 
     @media (max-width: 700px) { .art-title { font-size: 2.1rem; } }
 </style>

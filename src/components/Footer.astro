@@ -12,7 +12,7 @@ const daily = [
 
 const archive = [
     { href: "/past-answers", label: "Past Wordle Answers" },
-    { href: "/wordle-archive", label: "Wordle Archive" },
+    { href: "/wordle-archive", label: "Recent Wordle Answers" },
     { href: "/wordle-stats", label: "Wordle Answer Statistics" },
     { href: "/blog", label: "Guides & Strategy" },
     { href: "/blog/best-wordle-starting-words", label: "Best Starting Words" },
@@ -57,8 +57,8 @@ const site = [
 
 <style>
     .footer {
-        background: var(--color-ink);
-        color: #d8d3c3;
+        background: var(--color-navy);
+        color: #D8D3C3;
         margin-top: 5rem;
     }
 
@@ -78,12 +78,12 @@ const site = [
         margin-bottom: 0.9rem;
     }
 
-    .footer__wordmark em { font-style: italic; color: #a7c4a9; }
+    .footer__wordmark em { font-style: normal; font-weight: 500; color: var(--color-gold-soft); }
 
     .footer__blurb {
         font-size: 0.95rem;
         line-height: 1.7;
-        color: #b9b4a4;
+        color: #B9BCC8;
         max-width: 38ch;
     }
 
@@ -93,15 +93,18 @@ const site = [
         font-weight: 600;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: var(--color-gold);
-        margin-bottom: 1rem;
+        color: var(--color-gold-soft);
+        margin-bottom: 0.5rem;
     }
 
     .footer ul { list-style: none; }
-    .footer li { margin-bottom: 0.55rem; }
+    .footer li { margin: 0; }
 
     .footer a {
-        color: #d8d3c3;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: #D8D3C3;
         text-decoration: none;
         font-size: 0.95rem;
     }
@@ -109,12 +112,12 @@ const site = [
     .footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 
     .footer__base {
-        border-top: 1px solid #34332e;
+        border-top: 1px solid #2C3756;
         padding-top: 1.5rem;
         padding-bottom: 2rem;
         font-size: 0.82rem;
         line-height: 1.6;
-        color: #97917f;
+        color: #9AA2B5;
     }
 
     @media (max-width: 860px) {

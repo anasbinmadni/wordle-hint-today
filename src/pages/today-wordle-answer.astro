@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import DifficultyMeter from "../components/DifficultyMeter.astro";
@@ -8,15 +9,17 @@ import {
     datedSlug,
     displayDate,
     getDaily,
-    getToday,
     shiftApiDate,
+    todayApiDate,
     shortDate,
 } from "../lib/daily";
 
 export const prerender = false;
 
-const today = await getToday();
-const yesterday = today ? await getDaily(shiftApiDate(today.apiDate, -1)) : null;
+// Today and yesterday in parallel (both keyed off the ET date).
+const todayStr = todayApiDate();
+const [today, yesterdayRaw] = await Promise.all([getDaily(todayStr), getDaily(shiftApiDate(todayStr, -1))]);
+const yesterday = today ? yesterdayRaw : null;
 const num = today?.data.days_since_launch;
 const dateLabel = today ? displayDate(today.apiDate) : "";
 
@@ -27,6 +30,11 @@ const webPageSchema = today
           name: `Today's Wordle Answer — ${shortDate(today.apiDate)}`,
           url: "https://wordlehinttoday.online/today-wordle-answer",
           description: `The Wordle answer for ${shortDate(today.apiDate)} (puzzle #${num}) is ${today.analysis.word}.`,
+          isPartOf: { "@id": "https://wordlehinttoday.online/#website" },
+          about: { "@id": "https://wordlehinttoday.online/#wordle" },
+          // The answer changes daily, so the page genuinely changes daily.
+          datePublished: today.apiDate,
+          dateModified: today.apiDate,
           speakable: {
               "@type": "SpeakableSpecification",
               cssSelector: [".direct-answer"],
@@ -62,26 +70,26 @@ const faqItems = today
     title={today ? `Today's Wordle Answer — ${shortDate(today.apiDate)} | Puzzle #${num}` : "Today's Wordle Answer"}
     description="Today's Wordle answer, stated plainly: the solution for today's puzzle, with its puzzle number, date, difficulty rating and yesterday's answer."
 >
-    {webPageSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />}
+    {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
 
     <div class="wrap" style="padding-top:2.25rem">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Today's Wordle Answer" }]} />
 
         {today ? (
             <>
-                <header class="fade-up">
+                <header>
                     <p class="kicker">The answer page · {dateLabel}</p>
                     <h1 class="title">Today's Wordle Answer</h1>
                     <p class="lede" style="max-width:62ch">
                         No ladder, no teasing. If you are out of guesses — or simply
-                        checking — here is todays Wordle answer, stated plainly.
+                        checking — here is today's Wordle answer, stated plainly.
                     </p>
                 </header>
 
                 <section class="answer-card card" aria-label="Today's answer">
-                    <p class="kicker" style="color:var(--color-gold)">Puzzle #{num} · {shortDate(today.apiDate)}</p>
+                    <p class="kicker" style="color:var(--color-navy)">Puzzle #{num} · {shortDate(today.apiDate)}</p>
                     <p class="direct-answer">
-                        The Wordle answer for {shortDate(today.apiDate)} is
+                        The Wordle answer for {shortDate(today.apiDate)} is{" "}
                         <strong>{today.analysis.word}</strong>.
                     </p>
                     <Tiles word={today.analysis.word} size="lg" />
@@ -156,7 +164,7 @@ const faqItems = today
     .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
     .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
     .body-text a { text-decoration: underline; text-underline-offset: 3px; }
-    .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-stone); display: block; margin-bottom: 0.35rem; }
+    .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-muted); display: block; margin-bottom: 0.35rem; }
 
     .answer-card { margin-top: 2rem; padding: 2rem 2.2rem; max-width: 760px; }
     .direct-answer { font-size: 1.35rem; line-height: 1.55; margin: 0.8rem 0 1.4rem; max-width: 34ch; }

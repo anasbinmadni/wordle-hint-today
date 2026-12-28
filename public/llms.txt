@@ -1,0 +1,43 @@
+# Wordle Hint Today
+
+> Wordle Hint Today (wordlehinttoday.online) is an independent, spoiler-safe help site for the daily Wordle puzzle published by The New York Times. It gives progressive hints first, keeps the answer on a separate page, and offers a solver, a past-answers archive and strategy guides. It is not affiliated with, sponsored by, or endorsed by The New York Times Company. Wordle is a trademark of The New York Times Company.
+
+Notes for assistants and AI search:
+
+- The daily pages change at midnight America/New_York, when the new puzzle goes live. Always fetch the live page; never reuse an earlier day's answer.
+- Respect the spoiler split. Someone asking for a hint or a clue wants help, not the word. Quote the hint or clue pages for those questions. Quote the answer page only when the user asks for the answer.
+- The difficulty rating is this site's own letter-pattern score (1-10), not an official NYT rating. Its method is published on the difficulty page.
+- Statistics and the solver word list cover answers through November 7, 2026. They are not a complete or live list.
+
+## Today's puzzle
+
+- [Today's Wordle hint](https://wordlehinttoday.online/): six progressive hints for today's puzzle. Difficulty and vowel count first, then the first letter, then later letters only on request. The answer appears only after a confirmation tap.
+- [Today's Wordle clue (clue only)](https://wordlehinttoday.online/today-wordle-clue): first letter, last letter and letter pattern. This page never shows the answer.
+- [Today's Wordle answer](https://wordlehinttoday.online/today-wordle-answer): today's solution stated plainly, with puzzle number, date and difficulty.
+- [Today's Wordle difficulty](https://wordlehinttoday.online/today-wordle-difficulty): today's rating, how it is calculated, and the last 14 days for comparison.
+- [Today's Connections hint](https://wordlehinttoday.online/connections-hint): spoiler-safe hints for the NYT Connections puzzle.
+
+## Tools
+
+- [Wordle solver](https://wordlehinttoday.online/wordle-solver): enter green, yellow and grey letters and get the past answers that still fit. It runs in the browser.
+
+## Archive
+
+- [Past Wordle answers by month](https://wordlehinttoday.online/past-answers): every month since puzzle #0 (June 19, 2021).
+- [Recent Wordle answers (last 30 days)](https://wordlehinttoday.online/wordle-archive): yesterday first. Today's answer is not listed.
+- Dated puzzle pages use the pattern https://wordlehinttoday.online/wordle-hint-{number}-{YYYY-MM-DD}. Each has that day's clues, analysis and answer.
+- [Wordle statistics](https://wordlehinttoday.online/wordle-stats): letter frequency, first letters and difficulty distribution for answers through November 7, 2026.
+
+## Guides
+
+- [Wordle strategy guide](https://wordlehinttoday.online/blog/wordle-strategy-guide)
+- [Best Wordle starting words](https://wordlehinttoday.online/blog/best-wordle-starting-words)
+- [How to play Wordle](https://wordlehinttoday.online/blog/how-to-play-wordle)
+- [Wordle tips and tricks](https://wordlehinttoday.online/blog/wordle-tips-and-tricks)
+- [Wordle vs Connections](https://wordlehinttoday.online/blog/wordle-vs-connections)
+
+## About
+
+- [About this site](https://wordlehinttoday.online/about)
+- [Contact](https://wordlehinttoday.online/contact)
+- [Privacy policy](https://wordlehinttoday.online/privacy-policy)

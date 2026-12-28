@@ -24,15 +24,17 @@ interface Props {
     apiClues: ApiClueMeta[];
     apiUrl: string;
     id?: string;
+    /** "hint" on the homepage (hint intent), "clue" on clue/dated pages. */
+    noun?: "hint" | "clue";
 }
 
-const { ssrClues, apiClues, apiUrl, id = "ladder" } = Astro.props;
+const { ssrClues, apiClues, apiUrl, id = "ladder", noun = "clue" } = Astro.props;
 const total = ssrClues.length + apiClues.length;
 
 const plusSvg = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 ---
 
-<div class="ladder" data-ladder id={id} data-api-url={apiUrl} data-total={total}>
+<div class="ladder" data-ladder id={id} data-api-url={apiUrl} data-total={total} data-noun={noun}>
     {ssrClues.map((clue) => (
         <article class="clue card" data-clue={clue.n}>
             <div class="clue__num" aria-hidden="true">{clue.n}</div>
@@ -42,7 +44,7 @@ const plusSvg = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d
             </div>
             <div class="clue__action">
                 <button type="button" class="reveal-btn" data-reveal aria-expanded="false">
-                    <span set:html={plusSvg} /> Reveal clue
+                    <span set:html={plusSvg} /> Reveal {noun}
                 </button>
             </div>
             <div class="clue__body">
@@ -70,7 +72,7 @@ const plusSvg = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d
             </div>
             <div class="clue__action">
                 <button type="button" class="reveal-btn" data-reveal aria-expanded="false">
-                    <span set:html={plusSvg} /> {clue.kind === "answer" ? "Reveal the answer" : "Reveal clue"}
+                    <span set:html={plusSvg} /> {clue.kind === "answer" ? "Reveal the answer" : `Reveal ${noun}`}
                 </button>
             </div>
             <div class="clue__body" data-clue-body></div>
@@ -78,14 +80,14 @@ const plusSvg = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d
     ))}
 
     <p class="ladder-progress" data-progress aria-live="polite">
-        0 of {total} clues revealed — each clue makes the next guess easier, and nothing is spoiled until you ask.
+        0 of {total} {noun}s revealed. Each one makes the next guess easier, and nothing is spoiled until you ask.
     </p>
 </div>
 
 <style>
     .ladder-progress {
         font-size: 0.92rem;
-        color: var(--color-stone);
+        color: var(--color-muted);
         padding: 0.25rem 0.25rem 0;
     }
 </style>
@@ -110,6 +112,7 @@ const plusSvg = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d
     document.querySelectorAll<HTMLElement>("[data-ladder]").forEach((ladder) => {
         const total = Number(ladder.dataset.total || "0");
         const apiUrl = ladder.dataset.apiUrl || "";
+        const noun = ladder.dataset.noun || "clue";
         const progress = ladder.querySelector<HTMLElement>("[data-progress]");
         const opened = new Set<string>();
         const payloads = new Map<string, Promise<any>>();
@@ -118,8 +121,8 @@ const plusSvg = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d
             if (progress) {
                 progress.textContent =
                     opened.size === 0
-                        ? `0 of ${total} clues revealed — each clue makes the next guess easier, and nothing is spoiled until you ask.`
-                        : `${opened.size} of ${total} clues revealed.`;
+                        ? `0 of ${total} ${noun}s revealed. Each one makes the next guess easier, and nothing is spoiled until you ask.`
+                        : `${opened.size} of ${total} ${noun}s revealed.`;
             }
         }
 
@@ -195,7 +198,7 @@ const plusSvg = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d
                         btn.disabled = false;
                         btn.innerHTML = original;
                         armed = false;
-                        if (progress) progress.textContent = "That clue could not be loaded. Check your connection and try again.";
+                        if (progress) progress.textContent = `That ${noun} could not be loaded. Check your connection and try again.`;
                         return;
                     }
                     btn.disabled = false;

@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from "../lib/jsonld";
 import "../styles/global.css";
 import SEO from "../components/SEO.astro";
 import Header from "../components/Header.astro";
@@ -24,17 +25,22 @@ const {
 } = Astro.props;
 
 // Self-canonical without query string or trailing slash (trailingSlash:"never").
+// Prerendered pages are built as about.html (build.format "file"), so at build
+// time the pathname ends in ".html": strip it, the public URL is /about.
 const canonicalPath =
-    Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/+$/, "") : Astro.url.pathname;
+    Astro.url.pathname.length > 1
+        ? Astro.url.pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/"
+        : Astro.url.pathname;
 const canonical = new URL(
     canonicalPath,
     Astro.site ?? "https://wordlehinttoday.online"
 ).href;
 
 // Masthead meta: today's date + puzzle number (spoiler-safe facts).
+// Prerendered (static) pages skip this: a build-time date would be stale.
 let puzzleNumber: number | undefined;
 let dateLabel: string | undefined;
-try {
+if (!Astro.isPrerendered) try {
     const today = await getToday();
     if (today) {
         puzzleNumber = today.data.days_since_launch;
@@ -52,9 +58,14 @@ const websiteSchema = {
             "@id": "https://wordlehinttoday.online/#organization",
             name: "Wordle Hint Today",
             url: "https://wordlehinttoday.online",
+            description:
+                "An independent, spoiler-safe help site for the daily Wordle puzzle. Not affiliated with, sponsored by, or endorsed by The New York Times Company.",
+            email: "hello@wordlehinttoday.online",
             logo: {
                 "@type": "ImageObject",
-                url: "https://wordlehinttoday.online/logo.webp",
+                url: "https://wordlehinttoday.online/icon-512.png",
+                width: 512,
+                height: 512,
             },
         },
         {
@@ -63,9 +74,18 @@ const websiteSchema = {
             url: "https://wordlehinttoday.online",
             name: "Wordle Hint Today",
             description:
-                "Daily Wordle hints, clues, answers and solving guides.",
+                "Spoiler-safe daily Wordle hints and clues, today's answer on a separate page, a solver, a past-answers archive and strategy guides.",
             publisher: { "@id": "https://wordlehinttoday.online/#organization" },
+            // Entity clarity: the site is ABOUT the NYT game; it is not the game.
+            about: { "@id": "https://wordlehinttoday.online/#wordle" },
             inLanguage: "en-US",
+        },
+        {
+            "@type": "Game",
+            "@id": "https://wordlehinttoday.online/#wordle",
+            name: "Wordle",
+            description: "A daily five-letter word-guessing game published by The New York Times.",
+            publisher: { "@type": "Organization", name: "The New York Times Company" },
         },
     ],
 };
@@ -87,16 +107,15 @@ const websiteSchema = {
             noindex={noindex}
         />
 
-        <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+        <script is:inline type="application/ld+json" set:html={jsonLd(websiteSchema)} />
 
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" type="image/webp" href="/logo.webp" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <!-- Only the display face is preloaded: measured at 360px/1.6 Mbps, preloading
+             both fonts delayed LCP; none caused font-swap layout shift (CLS up to 0.04). -->
+        <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
     </head>
 
     <body class="min-h-screen flex flex-col">

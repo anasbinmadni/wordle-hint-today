@@ -41,18 +41,19 @@ const schema = {
 <style>
     .crumbs {
         display: flex;
-        gap: 0.55rem;
+        gap: var(--s1);
         flex-wrap: wrap;
         align-items: center;
-        font-size: 0.9rem;
+        font-size: 0.875rem;
         color: var(--color-muted);
-        margin-bottom: 1.75rem;
+        margin-bottom: var(--s2);
     }
     .crumbs a {
-        color: var(--color-ink);
+        color: var(--color-muted);
         font-weight: 500;
         text-decoration: none;
     }
     .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .crumbs__sep { color: var(--color-gold); }
+    .crumbs__sep { color: var(--color-hairline); }
+    .crumbs a:hover { color: var(--color-ink); }
 </style>

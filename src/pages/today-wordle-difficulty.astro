@@ -72,7 +72,7 @@ const webPageSchema = today && a
 >
     {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
 
-    <div class="wrap" style="padding-top:2.25rem">
+    <div class="wrap page-top">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Today's Difficulty" }]} />
 
         {today && a ? (
@@ -110,7 +110,7 @@ const webPageSchema = today && a
                     </p>
                 </section>
 
-                <section class="section" style="padding-top:2.5rem">
+                <section class="section">
                     <h2 class="h2">The last fourteen days</h2>
                     <p class="body-text reading">
                         One rating on its own is hard to judge. Here is today beside the
@@ -141,7 +141,7 @@ const webPageSchema = today && a
                             </tbody>
                         </table>
                     </div>
-                    <p class="body-text reading" style="margin-top:1.2rem">
+                    <p class="body-text reading" style="margin-top:var(--s2)">
                         The distribution from June 2021 through November 7, 2026 (how many
                         puzzles rate Easy, Moderate or Hard) is on the
                         <a href="/wordle-stats"> Wordle statistics page</a>.
@@ -154,7 +154,7 @@ const webPageSchema = today && a
                 </div>
             </>
         ) : (
-            <section class="card" style="padding:2rem;margin-bottom:2rem">
+            <section class="card" style="padding:var(--s3);margin-bottom:var(--s4)">
                 <h2 class="h2">Today's rating is not available yet</h2>
                 <p class="body-text">The new puzzle's data has not been published. Past ratings are in the <a href="/past-answers">archive</a>.</p>
             </section>
@@ -163,21 +163,15 @@ const webPageSchema = today && a
 </Layout>
 
 <style>
-    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
-    .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
-    .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
-    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
-    .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-muted); display: block; margin-bottom: 0.35rem; }
-    .diff-card { margin-top: 2rem; padding: 1.8rem 2rem; max-width: 820px; }
-    .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.6rem; border-top: 1px solid var(--color-hairline); padding-top: 1.4rem; }
-    .diff-grid p { font-size: 0.97rem; line-height: 1.6; color: #3d3d3f; }
-    .diff-links { margin-top: 1.4rem; font-size: 0.98rem; }
+    .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-muted); display: block; margin-bottom: 0.25rem; }
+    .diff-card { margin-top: 2rem; padding: 2rem 2rem; max-width: 820px; }
+    .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--color-hairline); padding-top: 1.5rem; }
+    .diff-grid p { font-size: 0.97rem; line-height: 1.6; color: var(--color-muted); }
+    .diff-links { margin-top: 1.5rem; font-size: 0.98rem; }
     .diff-links a { text-decoration: underline; text-underline-offset: 3px; }
-    .table-scroll { overflow-x: auto; }
-    .today-row td { background: #fff; font-weight: 500; }
+    .today-row td { background: var(--color-card); font-weight: 500; }
     @media (max-width: 700px) {
-        .title { font-size: 2.05rem; }
-        .diff-card { padding: 1.3rem 1.1rem; }
+        .diff-card { padding: 1.5rem 1rem; }
         .diff-grid { grid-template-columns: 1fr; gap: 1rem; }
     }
 </style>

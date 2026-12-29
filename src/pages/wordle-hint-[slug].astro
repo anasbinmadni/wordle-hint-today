@@ -1,4 +1,5 @@
 ---
+import { icons } from "../components/icons";
 import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
@@ -103,7 +104,7 @@ const articleSchema = {
 >
     <script is:inline type="application/ld+json" set:html={jsonLd(articleSchema)} />
 
-    <div class="wrap" style="padding-top:2.25rem">
+    <div class="wrap page-top">
         <Breadcrumbs
             items={[
                 { name: "Home", url: "/" },
@@ -127,7 +128,7 @@ const articleSchema = {
         </section>
 
         <div class="reading">
-            <section class="section" style="padding-top:2.5rem">
+            <section class="section">
                 <h2 class="h2">About Wordle #{num}</h2>
                 <p class="body-text">
                     Wordle #{num} was the puzzle for {dateLabel}. Our letter-pattern rating
@@ -157,19 +158,14 @@ const articleSchema = {
             <hr class="rule" />
 
             <nav class="day-nav" aria-label="Neighbouring puzzles">
-                {num > 0 && <a href={prevSlug} class="btn btn--ghost">Wordle #{num - 1} · {shortDate(prevDate)}</a>}
+                {num > 0 && <a href={prevSlug} class="btn btn--ghost"><span set:html={icons.chevronLeft} />Wordle #{num - 1} · {shortDate(prevDate)}</a>}
                 <a href="/" class="btn btn--primary">Today's hint</a>
-                {showNext && <a href={nextSlug} class="btn btn--ghost">Wordle #{num + 1} · {shortDate(nextDate)}</a>}
+                {showNext && <a href={nextSlug} class="btn btn--ghost">Wordle #{num + 1} · {shortDate(nextDate)}<span set:html={icons.chevronRight} /></a>}
             </nav>
         </div>
     </div>
 </Layout>
 
 <style>
-    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
-    .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
-    .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
-    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
-    .day-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; padding: 2rem 0 1rem; }
-    @media (max-width: 700px) { .title { font-size: 2.05rem; } }
+    .day-nav { display: flex; gap: 1rem; flex-wrap: wrap; padding: 2rem 0 1rem; }
 </style>

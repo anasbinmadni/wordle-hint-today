@@ -60,7 +60,7 @@ const webPageSchema = conn
 >
     {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
 
-    <div class="wrap" style="padding-top:2.25rem">
+    <div class="wrap page-top">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Connections Hint" }]} />
 
         {conn ? (
@@ -102,7 +102,7 @@ const webPageSchema = conn
                 </section>
 
                 <div class="reading">
-                    <section class="section" style="padding-top:2.5rem">
+                    <section class="section">
                         <h2 class="h2">Playing Connections well</h2>
                         <p class="body-text">
                             The board is built with decoys: words that seem to belong together
@@ -122,7 +122,7 @@ const webPageSchema = conn
                 </div>
             </>
         ) : (
-            <section class="card" style="padding:2rem;margin:2rem 0">
+            <section class="card" style="padding:var(--s3);margin:var(--s4) 0">
                 <h2 class="h2">Today's Connections data is not available yet</h2>
                 <p class="body-text">The new puzzle's data has not been published. Meanwhile, <a href="/">today's Wordle hint</a> is live.</p>
             </section>
@@ -184,18 +184,14 @@ const webPageSchema = conn
 </script>
 
 <style>
-    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
-    .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
-    .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
-    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
-    .conn-how { margin-top: 2rem; padding: 1.6rem 1.8rem; max-width: 760px; }
-    .conn-how__h { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; margin-bottom: 0.8rem; }
+    .conn-how { margin-top: 2rem; padding: 1.5rem 2rem; max-width: 760px; }
+    .conn-how__h { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; margin-bottom: 1rem; }
     .conn-how ul { list-style: none; }
-    .conn-how li { padding: 0.45rem 0; border-bottom: 1px solid var(--color-hairline); line-height: 1.6; color: #333; }
+    .conn-how li { padding: 0.5rem 0; border-bottom: 1px solid var(--color-hairline); line-height: 1.6; color: var(--color-ink); }
     .conn-how li:last-child { border-bottom: none; }
-    .conn-groups { margin-top: 1.6rem; max-width: 760px; }
-    .conn-step { border: 1px solid var(--color-hairline); border-radius: 8px; background: #fff; margin-bottom: 0.7rem; }
-    .conn-step__head { display: flex; align-items: center; gap: 0.8rem; padding: 0.95rem 1.15rem; }
+    .conn-groups { margin-top: 1.5rem; max-width: 760px; }
+    .conn-step { border: 1px solid var(--color-hairline); border-radius: 8px; background: var(--color-card); margin-bottom: 0.5rem; }
+    .conn-step__head { display: flex; align-items: center; gap: 1rem; padding: 1rem 1rem; }
     .conn-dot { width: 16px; height: 16px; border-radius: 4px; flex: none; }
     .conn-dot--yellow { background: #f9df6d; }
     .conn-dot--green { background: #a0c35a; }
@@ -203,10 +199,9 @@ const webPageSchema = conn
     .conn-dot--purple { background: #ba81c5; }
     .conn-step__label { font-weight: 600; font-size: 1.02rem; }
     .conn-reveal { margin-left: auto; }
-    .conn-step__body { border-top: 1px solid var(--color-hairline); padding: 1rem 1.15rem 1.2rem; }
-    .conn-category { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; margin-bottom: 0.7rem; }
+    .conn-step__body { border-top: 1px solid var(--color-hairline); padding: 1rem 1rem 1rem; }
+    .conn-category { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
     .conn-words { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .conn-word { background: var(--color-paper); border: 1px solid var(--color-hairline); border-radius: 6px; padding: 0.4rem 0.8rem; font-weight: 600; letter-spacing: 0.03em; }
-    .conn-status { font-size: 0.9rem; color: var(--color-muted); margin-top: 0.4rem; }
-    @media (max-width: 700px) { .title { font-size: 2.05rem; } }
+    .conn-word { background: var(--color-paper); border: 1px solid var(--color-hairline); border-radius: 6px; padding: 0.5rem 1rem; font-weight: 600; letter-spacing: 0.03em; }
+    .conn-status { font-size: 0.9rem; color: var(--color-muted); margin-top: 0.5rem; }
 </style>

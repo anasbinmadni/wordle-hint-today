@@ -30,6 +30,10 @@ const apiClues = today
     : [];
 
 const dateLabel = today ? displayDate(today.apiDate) : "";
+// Kicker: "Tuesday, " is visually dropped on phones (kept for screen readers).
+const wdCut = dateLabel.indexOf(", ") + 2;
+const kickerWd = wdCut > 1 ? dateLabel.slice(0, wdCut) : "";
+const kickerDate = dateLabel.slice(kickerWd.length);
 const num = today?.data.days_since_launch;
 
 // Page-level schema. dateModified is honest: the page's content really does
@@ -91,7 +95,7 @@ const faqItems = today
         <div class="top">
         <!-- Masthead story head -->
         <section class="head">
-            <p class="kicker">The daily Wordle hint · <time datetime={today?.apiDate}>{dateLabel}</time></p>
+            <p class="kicker">The daily Wordle hint · <time datetime={today?.apiDate}><span class="kicker__opt">{kickerWd}</span>{kickerDate}</time></p>
             <h1 class="head__title">Today's Wordle Hint</h1>
             {today && (
                 <p class="head__short" aria-hidden="true">
@@ -307,12 +311,12 @@ const faqItems = today
         align-items: center;
         column-gap: var(--s2);
         row-gap: var(--s1);
-        margin: var(--s3) 0 var(--s5);
+        margin: var(--s3) 0 var(--s4);
     }
     .yesterday__h { font-size: 1rem; font-weight: 600; }
     .rail-date { font-size: 0.875rem; color: var(--color-muted); }
     .rail-link { font-size: 0.875rem; margin-left: auto; }
-    .rail-link a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
+    .rail-link a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
 
     .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
     .more__h { font-size: 1rem; font-weight: 600; margin-bottom: var(--s1); }

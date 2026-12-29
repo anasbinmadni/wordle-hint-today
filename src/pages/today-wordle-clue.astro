@@ -56,8 +56,8 @@ const webPageSchema = today
 ---
 
 <Layout
-    title={today ? `Wordle Clue Today — ${shortDate(today.apiDate)} | First Letter Clue` : "Wordle Clue Today — Clues Only, No Answer"}
-    description="Today's Wordle clue only: first letter, last letter, vowels and letter pattern for today's puzzle — every clue, and the answer is never shown."
+    title={today ? `Wordle Clue Today — ${shortDate(today.apiDate)} | First Letter` : "Wordle Clue Today — Clues Only, No Answer"}
+    description="Today's Wordle clue only: first letter, last letter, vowels and letter pattern for today's puzzle. Every clue; the answer is never shown."
 >
     {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
 

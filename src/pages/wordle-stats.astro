@@ -3,6 +3,7 @@ import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Tiles from "../components/Tiles.astro";
+import FAQ from "../components/FAQ.astro";
 import answersData from "../lib/answers.json";
 import { analyzeWord, shortDate } from "../lib/daily";
 
@@ -63,6 +64,30 @@ const hardest = answers
     .sort((x, y) => y.score - x.score || x.row.number - y.row.number)
     .slice(0, 5);
 
+// Every figure below is the same computed value shown on the page; no answer is named.
+const faqItems = [
+    {
+        q: "What is the most common letter in Wordle answers?",
+        a: `${letterFreq[0].letter}, at ${letterFreq[0].pct.toFixed(1)}% of all ${totalLetters.toLocaleString()} letters in the ${total.toLocaleString()} answers counted here, followed by ${letterFreq[1].letter} and ${letterFreq[2].letter}.`,
+    },
+    {
+        q: "What letter do most Wordle answers start with?",
+        a: `${firstFreq[0].letter}, by a wide margin: ${firstFreq[0].count} of ${total.toLocaleString()} answers (${firstFreq[0].pct.toFixed(1)}%) begin with it. The next most common first letter is ${firstFreq[1].letter}.`,
+    },
+    {
+        q: "How many Wordle answers have a repeated letter?",
+        a: `${repeatCount} of ${total.toLocaleString()} answers, or ${repeatPct.toFixed(1)}%, contain at least one letter more than once.`,
+    },
+    {
+        q: "How many vowels does a Wordle answer usually have?",
+        a: `${avgVowels.toFixed(2)} on average, counting A, E, I, O and U. Words with one vowel or none rate harder on this site's difficulty score, because each guess reveals less about them.`,
+    },
+    {
+        q: "Which puzzles do these Wordle statistics cover?",
+        a: `Puzzle #${first.number} on ${shortDate(first.date)} through puzzle #${last.number} on ${shortDate(last.date)}, from the game's own published data. Later puzzles are not included yet; they are listed in the past answers archive.`,
+    },
+];
+
 const statsSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -79,7 +104,7 @@ const statsSchema = {
 
 <Layout
     title="Wordle Statistics: Letter Frequency & Answer Difficulty"
-    description={`Wordle statistics from ${total} answers through ${shortDate(last.date)}: the most common letters overall and by position, starting letters, difficulty and repeats.`}
+    description={`Wordle statistics from ${total} answers through ${shortDate(last.date)}: top letters overall and by position, first letters, difficulty, repeats.`}
 >
     <script is:inline type="application/ld+json" set:html={jsonLd(statsSchema)} />
 
@@ -236,6 +261,9 @@ const statsSchema = {
                     wherever it appears.
                 </p>
             </section>
+
+            <hr class="rule" />
+            <FAQ items={faqItems} />
         </div>
     </div>
 </Layout>

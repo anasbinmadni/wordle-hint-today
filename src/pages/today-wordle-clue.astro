@@ -57,7 +57,9 @@ const webPageSchema = today
 
 <Layout
     title={today ? `Wordle Clue Today — ${shortDate(today.apiDate)} | First Letter` : "Wordle Clue Today — Clues Only, No Answer"}
-    description="Today's Wordle clue only: first letter, last letter, vowels and letter pattern for today's puzzle. Every clue; the answer is never shown."
+    description={today
+        ? `Wordle clue today, puzzle #${num} (${shortDate(today.apiDate)}): first letter, last letter, vowels and letter pattern, spoiler-free. The answer is never shown.`
+        : "Wordle clue today: first letter, last letter, vowels and letter pattern, spoiler-free. Every clue for today's puzzle; the answer is never shown."}
 >
     {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
 
@@ -69,7 +71,7 @@ const webPageSchema = today
             <h1 class="title">Today's Wordle Clue</h1>
             {today && (
                 <p class="lede instant-answer" style="max-width:62ch">
-                    Today's Wordle clue, puzzle #{num}: a {today.analysis.difficultyLabel.toLowerCase()} word
+                    Today's Wordle clue for puzzle #{num} ({shortDate(today.apiDate)}): a {today.analysis.difficultyLabel.toLowerCase()} word
                     ({today.analysis.difficultyScore}/10) with {today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}.
                     Tap clue 2 for the first letter, then clue 3 for the last. The answer is never
                     on this page, not even hidden in the code.

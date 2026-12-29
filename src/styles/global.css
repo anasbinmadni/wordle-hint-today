@@ -382,13 +382,15 @@ img, svg, video { max-width: 100%; }
    game's own colour (green; yellow for the answer step). Everything else
    (Hide, a re-reveal, Locked) stays a ghost. */
 .clue.is-next .reveal-btn {
-    background: var(--color-tile);
-    border-color: var(--color-tile);
+    /* Darkened from tile green (#538D4E, 3.97:1) so white 14px bold text
+       clears WCAG AA: #477A43 = 5.08:1, hover #4E8249 = 4.55:1. */
+    background: #477A43;
+    border-color: #477A43;
     color: #fff;
 }
 .clue.is-next .reveal-btn:hover {
-    background: #5f9a59;
-    border-color: #5f9a59;
+    background: #4E8249;
+    border-color: #4E8249;
     transform: translateY(-1px);
 }
 .clue--answer.is-next .reveal-btn {

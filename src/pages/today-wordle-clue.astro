@@ -11,6 +11,10 @@ export const prerender = false;
 const today = await getToday();
 const num = today?.data.days_since_launch;
 const dateLabel = today ? displayDate(today.apiDate) : "";
+// Kicker: "Tuesday, " is visually dropped on phones (kept for screen readers).
+const wdCut = dateLabel.indexOf(", ") + 2;
+const kickerWd = wdCut > 1 ? dateLabel.slice(0, wdCut) : "";
+const kickerDate = dateLabel.slice(kickerWd.length);
 
 const allClues = today ? buildClues(today.analysis) : [];
 const ssrClues = allClues.filter((c) => c.delivery === "ssr");
@@ -67,7 +71,7 @@ const webPageSchema = today
              two-line summary stays on top. One copy of the sentence. -->
         <div class="top">
             <header class="clue-head">
-                <p class="kicker">Clue only{today ? ` · ${dateLabel} · Puzzle #${num}` : ""}</p>
+                <p class="kicker">Clue only{today && <>{" · "}<span class="kicker__opt">{kickerWd}</span>{`${kickerDate} · Puzzle #${num}`}</>}</p>
                 <h1 class="title clue-head__title">Today's Wordle Clue</h1>
                 {today && (
                     <p class="clue-head__short" aria-hidden="true">

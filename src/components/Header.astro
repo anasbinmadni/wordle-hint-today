@@ -23,10 +23,10 @@ const secondaryActive = secondary.some((item) => isActive(item.href));
 <header class="masthead">
     <div class="wrap masthead__inner">
         <a href="/" class="wordmark" aria-label="Wordle Hint Today — home">
-            <svg class="wordmark__mark" viewBox="0 0 34 10" aria-hidden="true" focusable="false">
-                <rect x="0" y="0" width="10" height="10" rx="1" fill="#3A3A3C" />
-                <rect x="12" y="0" width="10" height="10" rx="1" fill="#B59F3B" />
-                <rect x="24" y="0" width="10" height="10" rx="1" fill="#538D4E" />
+            <svg class="wordmark__mark" viewBox="0 0 40 12" aria-hidden="true" focusable="false">
+                <rect x="0" y="0" width="12" height="12" rx="1.5" fill="#3A3A3C" />
+                <rect x="14" y="0" width="12" height="12" rx="1.5" fill="#B59F3B" />
+                <rect x="28" y="0" width="12" height="12" rx="1.5" fill="#538D4E" />
             </svg>
             <span class="wordmark__text">Wordle Hint Today</span>
         </a>
@@ -105,7 +105,8 @@ const secondaryActive = secondary.some((item) => isActive(item.href));
     }
 
     .wordmark {
-        min-height: 40px;
+        min-height: 44px;
+        border-radius: 4px;
         display: inline-flex;
         align-items: center;
         gap: var(--s1);
@@ -114,7 +115,8 @@ const secondaryActive = secondary.some((item) => isActive(item.href));
         flex: none;
     }
 
-    .wordmark__mark { width: 34px; height: 10px; flex: none; }
+    /* Drawn on whole pixels at 1x (12px tiles, 2px gaps) so edges stay crisp. */
+    .wordmark__mark { width: 40px; height: 12px; flex: none; }
 
     .wordmark__text {
         font-family: var(--font-display);

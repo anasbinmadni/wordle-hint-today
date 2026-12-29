@@ -5,7 +5,8 @@ export const prerender = false;
 
 /**
  * Spoiler-safe delivery for the clue ladder. The homepage and clue page
- * ship clues 1-2 in HTML; everything later is fetched from here only
+ * ship only clue 1 (difficulty and vowel count, no letters) in HTML;
+ * clue 2 (first letter) and everything later is fetched from here only
  * after the reader taps "Reveal clue".
  *
  * ?n=K returns only clue K (the ladder fetches one clue per tap), so the

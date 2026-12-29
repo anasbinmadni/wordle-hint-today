@@ -26,11 +26,11 @@ const faqItems = today
     ? [
           {
               q: "What is today's Wordle clue?",
-              a: `Today's opening clue for puzzle #${num}: the answer starts with ${today.analysis.firstLetter} and contains ${today.analysis.vowels} vowel${today.analysis.vowels === 1 ? "" : "s"}. More clues are in the ladder above — this page never shows the answer.`,
+              a: `Today's opening clue for puzzle #${num}: the answer contains ${today.analysis.vowels} vowel${today.analysis.vowels === 1 ? "" : "s"}. The first letter is clue 2 in the ladder above — reveal it only when you want it. This page never shows the answer.`,
           },
           {
               q: "What does today's Wordle start with?",
-              a: `Today's Wordle, puzzle #${num}, starts with the letter ${today.analysis.firstLetter}. That is clue two in the ladder above, and for many players it is all the help they need.`,
+              a: `The first letter of today's Wordle, puzzle #${num}, is clue 2 in the ladder above — reveal it only when you want it. The answer contains ${today.analysis.vowels} vowel${today.analysis.vowels === 1 ? "" : "s"}, and this page never shows the answer.`,
           },
           {
               q: "Does this page ever show the answer?",

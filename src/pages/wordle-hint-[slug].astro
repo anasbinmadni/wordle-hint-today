@@ -40,7 +40,8 @@ if (
 }
 
 // While a puzzle is "today", its dated page would duplicate the homepage and
-// print letter facts beyond clues 1-2 in HTML. Send readers to the homepage
+// print letter facts in HTML (today only clue 1, no letters, ships in HTML;
+// past dated pages keep their letter facts). Send readers to the homepage
 // (temporary: the dated page goes live from tomorrow). Reversible choice —
 // see handover 2026-12-28.
 if (apiDate === todayApiDate()) {

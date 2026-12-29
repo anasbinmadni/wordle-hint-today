@@ -7,20 +7,26 @@ import Tiles from "../components/Tiles.astro";
 import {
     datedSlug,
     getDaily,
+    latestFinishedDate,
+    liveWindow,
+    puzzleNumberForDate,
     shiftApiDate,
     shortDate,
-    todayApiDate,
+    windowDates,
     type DailyPuzzle,
 } from "../lib/daily";
 
 export const prerender = false;
 
-// Starts at yesterday: today's answer is never printed on archive surfaces
-// (it lives only on /today-wordle-answer and behind the ladder's confirm).
-const todayStr = todayApiDate();
+// Answers start the day before the live window: a date that is "today"
+// anywhere (UTC-12 .. UTC+14) is never printed on archive surfaces. Live
+// dates are listed by number only, with no answer and no letters, linking
+// to the homepage for that date.
+const start = latestFinishedDate();
+const liveDates = windowDates(liveWindow()).reverse().map((d) => ({ d, n: puzzleNumberForDate(d) }));
 // 30 independent lookups in parallel (order preserved by Promise.all).
 const days: DailyPuzzle[] = (await Promise.all(
-    Array.from({ length: 30 }, (_, i) => getDaily(shiftApiDate(todayStr, -(i + 1))))
+    Array.from({ length: 30 }, (_, i) => getDaily(shiftApiDate(start, -i)))
 )).filter((d): d is DailyPuzzle => d !== null);
 
 const itemListSchema = {
@@ -40,11 +46,11 @@ const itemListSchema = {
 const faqItems = [
     {
         q: "Why is today's Wordle answer not on this list?",
-        a: "The list starts at yesterday's puzzle, so today's answer cannot be seen by accident. It appears only on the today's answer page; for a nudge instead, today's hint page reveals one clue at a time.",
+        a: "Wordle changes at midnight in each player's own time zone, so for part of every day two or three puzzles are live somewhere in the world. Those live puzzles are listed by number only; their answers appear here once the date has ended everywhere. Until then the answer is only on the today's answer page, and the hint page reveals one clue at a time.",
     },
     {
         q: "How many days does the recent answers list cover?",
-        a: "The 30 puzzles before today, newest first. The list moves forward every day, when the new puzzle comes out.",
+        a: "The 30 most recent finished puzzles, newest first. The list moves forward once a day, when a puzzle's date has ended in every time zone.",
     },
     {
         q: "Where can I find Wordle answers older than 30 days?",
@@ -74,8 +80,9 @@ const faqItems = [
             <p class="kicker">Recent answers · Updated daily</p>
             <h1 class="title">Recent Wordle Answers: The Last 30 Days</h1>
             <p class="lede" style="max-width:62ch">
-                Recent answers at a glance — yesterday's first, then the month behind it.
-                Today's puzzle is not listed here; get <a href="/">today's hints</a> instead.
+                Recent answers at a glance, newest finished puzzle first. Puzzles that are
+                still live in some time zone are listed without their answers; get
+                <a href="/">today's Wordle hints</a> for those instead.
                 For anything older, the <a href="/past-answers">past answers archive</a> runs
                 month by month back to June 2021.
             </p>
@@ -87,6 +94,15 @@ const faqItems = [
                     <tr><th>Date</th><th>Puzzle</th><th>Answer</th><th>Difficulty</th><th></th></tr>
                 </thead>
                 <tbody>
+                    {liveDates.map(({ d, n }) => (
+                        <tr class="live-row">
+                            <td class="nowrap">{shortDate(d)}</td>
+                            <td>#{n}</td>
+                            <td class="live-note">Live now in some time zones</td>
+                            <td></td>
+                            <td class="nowrap"><a href={`/?date=${d}`}>Wordle #{n} hints</a></td>
+                        </tr>
+                    ))}
                     {days.map((d) => (
                         <tr>
                             <td class="nowrap">{shortDate(d.apiDate)}</td>
@@ -121,4 +137,5 @@ const faqItems = [
 
 <style>
     .archive-table td { padding-top: 1rem; padding-bottom: 1rem; }
+    .live-note { color: var(--color-muted); font-size: 0.875rem; }
 </style>

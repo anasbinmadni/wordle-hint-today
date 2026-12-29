@@ -120,7 +120,7 @@ const secondaryActive = secondary.some((item) => isActive(item.href));
 
     .wordmark__text {
         font-family: var(--font-display);
-        font-weight: 700;
+        font-weight: 600;
         font-size: 1.0625rem;
         letter-spacing: -0.01em;
         white-space: nowrap;
@@ -140,7 +140,7 @@ const secondaryActive = secondary.some((item) => isActive(item.href));
         display: inline-flex;
         align-items: center;
         gap: 4px;
-        min-height: 40px;
+        min-height: 44px;
         padding: 0 10px;
         border-radius: 6px;
         font-size: 0.875rem;
@@ -161,9 +161,9 @@ const secondaryActive = secondary.some((item) => isActive(item.href));
     .nav__toggle::-webkit-details-marker { display: none; }
 
     .nav__chev { display: inline-flex; transition: transform 160ms ease; }
-    .nav__chev :global(svg) { width: 16px; height: 16px; display: block; }
+    .nav__chev :global(svg) { width: var(--icon); height: var(--icon); display: block; }
     .nav__more[open] .nav__chev { transform: rotate(180deg); }
-    .nav__icon :global(svg) { width: 22px; height: 22px; display: block; }
+    .nav__icon :global(svg) { width: var(--icon); height: var(--icon); display: block; }
 
     .nav__panel {
         position: absolute;

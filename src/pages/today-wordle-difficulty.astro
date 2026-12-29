@@ -8,15 +8,22 @@ import {
     datedSlug,
     displayDate,
     getDaily,
-    getToday,
+    isLiveOrFuture,
+    resolvePuzzleDate,
     shiftApiDate,
     shortDate,
+    todayApiDate,
     type DailyPuzzle,
 } from "../lib/daily";
 
 export const prerender = false;
 
-const today = await getToday();
+// UTC date by default, ?date= for any other live date. Difficulty is
+// spoiler-safe (no letters), so every row may show its rating; rows still
+// live somewhere link to the homepage for that date, not a dated page.
+const today = await getDaily(resolvePuzzleDate(Astro.url.searchParams.get("date")) ?? todayApiDate());
+const rowHref = (d: DailyPuzzle) =>
+    isLiveOrFuture(d.apiDate) ? `/?date=${d.apiDate}` : datedSlug(d.data.days_since_launch, d.apiDate);
 
 // The 14 lookups are independent: fetch them in parallel, keep date order.
 const recent: DailyPuzzle[] = today
@@ -92,7 +99,7 @@ const webPageSchema = today && a
                     <div class="diff-grid">
                         <div>
                             <span class="glance__label">Vowels</span>
-                            <p><strong>{a.vowels}</strong> — {a.vowels <= 1 ? "few vowels make each guess carry less information." : a.vowels >= 3 ? "plenty of vowels; a vowel-heavy opener pays off today." : "a typical spread."}</p>
+                            <p><strong>{a.vowels}</strong> <span class="vnote">(A E I O U; Y not counted)</span> — {a.vowels <= 1 ? "few vowels make each guess carry less information." : a.vowels >= 3 ? "plenty of vowels; a vowel-heavy opener pays off today." : "a typical spread."}</p>
                         </div>
                         <div>
                             <span class="glance__label">Repeated letters</span>
@@ -104,7 +111,7 @@ const webPageSchema = today && a
                         </div>
                     </div>
                     <p class="diff-links">
-                        Playing now? Get <a href="/">today's hints</a>, use the
+                        Playing now? Get <a href="/">today's Wordle hints</a>, use the
                         <a href="/today-wordle-clue"> clue-only page</a>, or check the
                         <a href="/today-wordle-answer"> answer</a> when you are done.
                     </p>
@@ -135,7 +142,7 @@ const webPageSchema = today && a
                                         <td>#{d.data.days_since_launch}</td>
                                         <td>{d.analysis.difficultyLabel}</td>
                                         <td>{d.analysis.difficultyScore}/10</td>
-                                        <td><a href={datedSlug(d.data.days_since_launch, d.apiDate)}>Wordle #{d.data.days_since_launch} clues &amp; answer</a></td>
+                                        <td><a href={rowHref(d)}>{isLiveOrFuture(d.apiDate) ? `Wordle #${d.data.days_since_launch} hints (live)` : `Wordle #${d.data.days_since_launch} clues & answer`}</a></td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -163,6 +170,7 @@ const webPageSchema = today && a
 </Layout>
 
 <style>
+    .vnote { color: var(--color-muted); font-size: 0.875em; }
     .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-muted); display: block; margin-bottom: 0.25rem; }
     .diff-card { margin-top: 2rem; padding: var(--pad-card-lg); max-width: 820px; }
     .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--color-hairline); padding-top: 1.5rem; }

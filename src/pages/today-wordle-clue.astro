@@ -3,106 +3,100 @@ import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import ClueLadder from "../components/ClueLadder.astro";
+import DateSwitcher from "../components/DateSwitcher.astro";
 import FAQ from "../components/FAQ.astro";
-import { buildClues, displayDate, getToday, shortDate } from "../lib/daily";
+import Facts from "../components/Facts.astro";
+import { displayDate, getDaily, ladderMeta, puzzleNumberForDate, resolvePuzzleDate, shortDate, todayApiDate } from "../lib/daily";
 
 export const prerender = false;
 
-const today = await getToday();
-const num = today?.data.days_since_launch;
-const dateLabel = today ? displayDate(today.apiDate) : "";
+// Same date rule as the homepage: UTC date by default, ?date= for any other
+// live date. Self-canonical without the query (Layout strips it): this page
+// owns the clue-only intent, distinct from the homepage's hint ladder.
+const defaultDate = todayApiDate();
+const apiDate = resolvePuzzleDate(Astro.url.searchParams.get("date")) ?? defaultDate;
+const dateQuery = apiDate === defaultDate ? "" : `?date=${apiDate}`;
+const today = await getDaily(apiDate);
+const num = today?.data.days_since_launch ?? puzzleNumberForDate(apiDate);
+const dateLabel = displayDate(apiDate);
 // Kicker: "Tuesday, " is visually dropped on phones (kept for screen readers).
 const wdCut = dateLabel.indexOf(", ") + 2;
 const kickerWd = wdCut > 1 ? dateLabel.slice(0, wdCut) : "";
 const kickerDate = dateLabel.slice(kickerWd.length);
 
-const allClues = today ? buildClues(today.analysis) : [];
-const ssrClues = allClues.filter((c) => c.delivery === "ssr");
-const apiClues = allClues
-    .filter((c) => c.delivery === "api" && c.kind !== "answer")
-    .map(({ n, label, hint, kind }) => ({ n, label, hint, kind }));
+// Steps 1-5 only (labels and hints, no content). The answer step is not
+// on this page at all, and its API source (?clues=1) refuses it too.
+const clues = today ? ladderMeta(today.analysis, { withAnswer: false }) : [];
 
+// Clue-intent questions only; none repeats a homepage question.
 const faqItems = today
     ? [
           {
-              q: "What is today's Wordle clue?",
-              a: `Today's opening clue for puzzle #${num}: the answer contains ${today.analysis.vowels} vowel${today.analysis.vowels === 1 ? "" : "s"}. The first letter is clue 2 in the ladder above — reveal it only when you want it. This page never shows the answer.`,
-          },
-          {
               q: "What does today's Wordle start with?",
-              a: `The first letter of today's Wordle, puzzle #${num}, is clue 2 in the ladder above — reveal it only when you want it. The answer contains ${today.analysis.vowels} vowel${today.analysis.vowels === 1 ? "" : "s"}, and this page never shows the answer.`,
+              a: `The first letter of Wordle #${num} is clue 3 on this page. It loads only when you tap it, so it stays hidden until you want it.`,
           },
           {
               q: "Does this page ever show the answer?",
-              a: "No. The clue-only page loads its clues from a version of our daily data that excludes the answer entirely. If you decide you do want it, the answer page has it stated plainly.",
+              a: "No. The clue-only page loads its clues from a version of our daily data that excludes the answer entirely, so it is not in the page, the code or the data it fetches. If you decide you do want it, the answer page has it stated plainly.",
+          },
+          {
+              q: "Which date's clues does this page show?",
+              a: "It opens on the puzzle for the current date in UTC. Wordle changes at midnight in your own time zone, so if your date differs from the one shown, pick yours in the date switcher at the top of the page.",
           },
       ]
     : [];
 
-// speakable targets the instant answer only (difficulty + vowels, no letters).
+// speakable targets the badge row only (puzzle, difficulty, vowels; no letters).
 const webPageSchema = today
     ? {
           "@context": "https://schema.org",
           "@type": "WebPage",
           url: "https://wordlehinttoday.online/today-wordle-clue",
-          name: `Today's Wordle Clue — ${shortDate(today.apiDate)}, Puzzle #${num}`,
+          name: `Wordle Clue Today — Clues Only, No Answer — ${shortDate(apiDate)}, Puzzle #${num}`,
+          description: `Five clues for Wordle #${num}, with no answer anywhere on the page.`,
           isPartOf: { "@id": "https://wordlehinttoday.online/#website" },
           about: { "@id": "https://wordlehinttoday.online/#wordle" },
-          datePublished: today.apiDate,
-          dateModified: today.apiDate,
+          datePublished: apiDate,
+          dateModified: apiDate,
           speakable: { "@type": "SpeakableSpecification", cssSelector: [".instant-answer"] },
       }
     : null;
 ---
 
 <Layout
-    title={today ? `Wordle Clue Today — ${shortDate(today.apiDate)} | First Letter` : "Wordle Clue Today — Clues Only, No Answer"}
+    title={today ? `Wordle Clue Today — Clues Only, No Answer | #${num}, ${shortDate(apiDate)}` : "Wordle Clue Today — Clues Only, No Answer on This Page"}
     description={today
-        ? `Wordle clue today, puzzle #${num} (${shortDate(today.apiDate)}): first letter, last letter, vowels and letter pattern, spoiler-free. The answer is never shown.`
-        : "Wordle clue today: first letter, last letter, vowels and letter pattern, spoiler-free. Every clue for today's puzzle; the answer is never shown."}
+        ? `Wordle clue today, puzzle #${num} (${shortDate(apiDate)}): five clues only (meaning, letter pattern, first letter, last letter, three-tile reveal). No answer anywhere on this page.`
+        : "Wordle clue today: five clues only, from a meaning clue to a three-tile reveal. No answer anywhere on this page."}
 >
     {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
 
     <div class="wrap page-top">
-        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Today's Wordle Clue" }]} />
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Wordle Clue Today" }]} />
 
-        <!-- Same compact-head pattern as the homepage: on phones the header
-             flattens so the full instant answer sits below the ladder and a
-             two-line summary stays on top. One copy of the sentence. -->
-        <div class="top">
-            <header class="clue-head">
-                <p class="kicker">Clue only{today && <>{" · "}<span class="kicker__opt">{kickerWd}</span>{`${kickerDate} · Puzzle #${num}`}</>}</p>
-                <h1 class="title clue-head__title">Today's Wordle Clue</h1>
-                {today && (
-                    <p class="clue-head__short" aria-hidden="true">
-                        Rated {today.analysis.difficultyLabel} ({today.analysis.difficultyScore}/10) ·
-                        {" "}{today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}. The answer is never on this page.
-                    </p>
-                )}
-                {today && (
-                    <p class="lede instant-answer clue-head__lede">
-                        Today's Wordle clue for puzzle #{num} ({shortDate(today.apiDate)}): a {today.analysis.difficultyLabel.toLowerCase()} word
-                        ({today.analysis.difficultyScore}/10) with {today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}.
-                        Tap clue 2 for the first letter, then clue 3 for the last. The answer is never
-                        on this page, not even hidden in the code.
-                    </p>
-                )}
-            </header>
+        <header class="clue-head">
+            <p class="kicker">Clues only · <time datetime={apiDate}><span class="kicker__opt">{kickerWd}</span>{kickerDate}</time></p>
+            <h1 class="title clue-head__title">Wordle Clue Today: Clues Only, No Answer on This Page</h1>
+            {today && <Facts num={num} analysis={today.analysis} />}
+            <DateSwitcher current={apiDate} basePath="/today-wordle-clue" noun="clue" />
+            <p class="clue-head__lede">
+                Unlike the homepage, this page has five clues and no answer step at all: the word is not in the page, its code or the data it loads.
+            </p>
+        </header>
 
-            {today && (
-                <section class="clue-tool" aria-label="Today's clues">
-                    <ClueLadder ssrClues={ssrClues} apiClues={apiClues} apiUrl="/api/today?clues=1" id="clue-ladder" />
-                </section>
-            )}
-        </div>
+        {today && (
+            <section class="clue-tool" aria-label={`Clues for Wordle #${num}`}>
+                <ClueLadder clues={clues} apiUrl={`/api/today?date=${apiDate}&clues=1`} id="clue-ladder" />
+            </section>
+        )}
 
         {today ? (
             <div class="reading">
                 <p class="clue-note">
-                    One clue at a time: the first letter alone settles most boards. Working from your
-                    own board? The <a href="/wordle-solver">wordle clue solver</a> lists what still fits.
-                    Want the solution after all? See <a href="/today-wordle-answer">today's Wordle answer</a>,
-                    or take the full six-step <a href="/">hint ladder</a>.
+                    Open only what you need: the first letter alone settles most boards. Working from your
+                    own board? The <a href="/wordle-solver">Wordle solver filters the word list by your green, yellow and grey letters</a>.
+                    Finished puzzles, with their answers, are in the <a href="/wordle-archive">Wordle answers from the last 30 days</a>.
+                    Want the answer step after all? Use the <a href={`/${dateQuery}`}>full hint ladder for puzzle #{num}</a>.
                 </p>
 
                 <hr class="rule" />
@@ -110,17 +104,17 @@ const webPageSchema = today
             </div>
         ) : (
             <section class="card" style="padding:var(--s3);margin:var(--s4) 0">
-                <h2 class="h2">Today's clues are on their way</h2>
-                <p class="body-text">The new puzzle's clues are not available just yet. Yesterday's clue page is in the <a href="/past-answers">archive</a>.</p>
+                <h2 class="h2">These clues are on their way</h2>
+                <p class="body-text">The clues for {shortDate(apiDate)} are not available just yet. Earlier puzzles are in the <a href="/past-answers">archive</a>.</p>
             </section>
         )}
     </div>
 </Layout>
 
 <style>
-    .clue-head__lede { max-width: 62ch; }
-    .clue-head__short { display: none; }
-    .clue-tool { margin-top: var(--s4); max-width: 820px; }
+    .clue-head__title { line-height: 1.1; margin: 4px 0 var(--s1); }
+    .clue-head__lede { margin-top: var(--s1); max-width: 62ch; font-size: 1rem; line-height: 1.5; color: var(--color-muted); }
+    .clue-tool { margin-top: var(--s2); max-width: 820px; }
     .clue-note {
         margin: var(--s3) 0;
         font-size: 0.9375rem;
@@ -131,17 +125,8 @@ const webPageSchema = today
     .clue-note a:hover { text-decoration-color: var(--color-ink); }
 
     @media (max-width: 640px) {
-        .top { display: flex; flex-direction: column; }
-        .clue-head { display: contents; }
-        .clue-head__title { font-size: 1.5rem; margin: 4px 0 6px; }
-        .clue-head__short {
-            display: block;
-            font-size: 0.9375rem;
-            line-height: 1.45;
-            color: var(--color-muted);
-            max-width: 40ch;
-        }
-        .clue-tool { order: 1; margin-top: var(--s2); }
-        .clue-head__lede { order: 2; font-size: 1rem; margin-top: var(--s2); }
+        .clue-head__title { font-size: 1.625rem; margin: 2px 0 6px; }
+        .clue-head__lede { font-size: 0.9375rem; margin-top: 6px; }
+        .clue-tool { margin-top: 12px; }
     }
 </style>

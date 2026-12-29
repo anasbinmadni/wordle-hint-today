@@ -1,4 +1,5 @@
 import { getCachedWordle } from "./cache";
+import { meaningClue } from "./meaning";
 import type { WordleData } from "./nyt";
 
 /**
@@ -9,16 +10,72 @@ import type { WordleData } from "./nyt";
 
 export const SITE = "https://wordlehinttoday.online";
 
-/** Today in America/New_York (Wordle's home timezone), as YYYY-MM-DD. */
+/** Calendar date (YYYY-MM-DD) at a fixed UTC offset, in hours. */
+export function dateAtOffset(now: Date, offsetHours: number): string {
+    return new Date(now.getTime() + offsetHours * 3600000).toISOString().slice(0, 10);
+}
+
+/**
+ * The site's default puzzle date: the UTC calendar date. Wordle rolls over
+ * at each player's own local midnight, so no single zone is "right"; UTC
+ * flips early (ahead of the Americas) and every other live date is one tap
+ * away in the date switcher.
+ */
 export function todayApiDate(now: Date = new Date()): string {
-    const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/New_York",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-    }).formatToParts(now);
-    const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
-    return `${get("year")}-${get("month")}-${get("day")}`;
+    return dateAtOffset(now, 0);
+}
+
+export interface LiveWindow {
+    /** Calendar date at UTC-12: the oldest date that is still "today" somewhere. */
+    minDate: string;
+    /** Calendar date at UTC+14: the newest date that is already "today" somewhere. */
+    maxDate: string;
+    utcDate: string;
+}
+
+/**
+ * Every date that is "today" somewhere on Earth right now (UTC-12 .. UTC+14).
+ * Answers for these dates are spoilers for someone and must never be printed
+ * outside the answer step and the answer page.
+ */
+export function liveWindow(now: Date = new Date()): LiveWindow {
+    return { minDate: dateAtOffset(now, -12), maxDate: dateAtOffset(now, 14), utcDate: dateAtOffset(now, 0) };
+}
+
+/** The 2 or 3 dates of the live window, oldest first. */
+export function windowDates(w: LiveWindow = liveWindow()): string[] {
+    const out: string[] = [];
+    for (let d = w.minDate; d <= w.maxDate; d = shiftApiDate(d, 1)) out.push(d);
+    return out;
+}
+
+/** True for a real calendar date written YYYY-MM-DD (rejects 2026-02-30). */
+export function isRealApiDate(s: string | null | undefined): s is string {
+    if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const d = new Date(`${s}T12:00:00Z`);
+    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+}
+
+/** A ?date= value if it is a real date inside the live window, else null. */
+export function resolvePuzzleDate(param: string | null | undefined, now: Date = new Date()): string | null {
+    if (!isRealApiDate(param)) return null;
+    const w = liveWindow(now);
+    return param >= w.minDate && param <= w.maxDate ? param : null;
+}
+
+/** True while a date is someone's today (or later): its answer is a spoiler. */
+export function isLiveOrFuture(apiDate: string, now: Date = new Date()): boolean {
+    return apiDate >= liveWindow(now).minDate;
+}
+
+/** The newest date whose answer may be printed (the day before minDate). */
+export function latestFinishedDate(now: Date = new Date()): string {
+    return shiftApiDate(liveWindow(now).minDate, -1);
+}
+
+/** "Dec 29" */
+export function tinyDate(apiDate: string): string {
+    return new Date(`${apiDate}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 }
 
 export function shiftApiDate(apiDate: string, days: number): string {
@@ -121,93 +178,149 @@ export interface Clue {
     label: string;
     hint: string;
     text: string;
-    /** "ssr" clues are spoiler-safe and may render server-side; "api" clues load on user action. */
-    delivery: "ssr" | "api";
+    /** "meaning" is filled in server-side by resolveClues(); the rest are static. */
+    key: "meaning" | "pattern" | "first" | "last" | "tiles" | "answer";
+    /** Every step is delivered by the API on request; none ships in HTML. */
+    delivery: "api";
     kind: "text" | "tiles" | "answer";
     tiles?: { letter: string; state: "green" | "gold" | "grey" | "blank" }[];
 }
 
-/**
- * The six-step progressive clue ladder. Only clue 1 (difficulty and vowel
- * count, no letters) is allowed in initial HTML. Clues 2-6 (first letter
- * onward) and the answer are delivered by /api/today only after a reader
- * asks for them.
- */
-export function buildClues(a: WordAnalysis): Clue[] {
-    const patternTiles = a.letters.map((letter, i) => {
-        if (i === 0) return { letter, state: "green" as const };
-        if (i === 4) return { letter, state: "green" as const };
-        return { letter: "", state: "blank" as const };
-    });
+/** Vowel clarifier shown once per page wherever the count appears. */
+export const VOWEL_NOTE = "A E I O U; Y not counted";
 
+export function vowelPhrase(n: number): string {
+    return `${n} vowel${n === 1 ? "" : "s"}`;
+}
+
+/** C/V shape, e.g. "C V C C V". Y counts as a consonant. */
+function shapeOf(a: WordAnalysis): string {
+    return a.letters.map((l) => (["A", "E", "I", "O", "U"].includes(l) ? "V" : "C")).join(" ");
+}
+
+/**
+ * The six-step clue ladder, gentlest first:
+ *   1 meaning, 2 letter pattern, 3 first letter, 4 last letter,
+ *   5 tile reveal (first, centre and last letters in place), 6 answer.
+ * Difficulty and vowel count are static, spoiler-safe facts shown in the
+ * page header, not a step. No step's content is ever in initial HTML:
+ * pages render only n/label/hint/kind, and the API returns one step per
+ * request. Steps 1-5 can be opened in any order; only the answer asks for
+ * a second, confirming tap.
+ */
+export function buildClues(a: WordAnalysis, puzzleNumber?: number): Clue[] {
+    const blank = { letter: "", state: "blank" as const };
+    const green = (letter: string) => ({ letter, state: "green" as const });
+    const centre = a.letters[2];
     return [
         {
             n: 1,
-            label: "How hard is it?",
-            hint: "Difficulty and vowel count — no letters yet.",
-            text: `Today's puzzle is rated ${a.difficultyLabel} (${a.difficultyScore}/10) and the answer contains ${a.vowels} vowel${a.vowels === 1 ? "" : "s"}.`,
-            delivery: "ssr",
+            key: "meaning",
+            label: "Meaning",
+            hint: "What the word means, with the word taken out.",
+            text: "", // filled by resolveClues() only when this step is requested
+            delivery: "api",
             kind: "text",
         },
         {
             n: 2,
-            label: "First letter",
-            hint: "The letter the answer starts with.",
-            text: `The answer starts with the letter ${a.firstLetter}.`,
-            delivery: "api",
-            kind: "tiles",
-            tiles: [
-                { letter: a.firstLetter, state: "green" },
-                { letter: "", state: "blank" },
-                { letter: "", state: "blank" },
-                { letter: "", state: "blank" },
-                { letter: "", state: "blank" },
-            ],
-        },
-        {
-            n: 3,
-            label: "Last letter",
-            hint: "The letter the answer ends with.",
-            text: `The answer ends with the letter ${a.lastLetter}.`,
-            delivery: "api",
-            kind: "tiles",
-            tiles: [
-                { letter: "", state: "blank" },
-                { letter: "", state: "blank" },
-                { letter: "", state: "blank" },
-                { letter: "", state: "blank" },
-                { letter: a.lastLetter, state: "green" },
-            ],
-        },
-        {
-            n: 4,
+            key: "pattern",
             label: "Letter pattern",
-            hint: "Repeats, rare letters and the shape of the word.",
-            text: a.hasRepeating
+            hint: "Repeats, rare letters and the word's shape.",
+            text: (a.hasRepeating
                 ? `Watch out: the answer repeats the letter ${a.repeatedLetters.join(", ")}. It has ${a.consonants} consonant slots, and ${a.rareLetters.length ? `it uses the uncommon letter ${a.rareLetters.join(", ")}.` : "it uses common consonants only."}`
-                : `All five letters are different — no repeats to trip you up. The word has ${a.consonants} consonants, and ${a.rareLetters.length ? `one of them is the uncommon ${a.rareLetters.join(", ")}.` : "all of them are common letters."}`,
+                : `All five letters are different, so there are no repeats to trip you up. The word has ${a.consonants} consonants, and ${a.rareLetters.length ? `one of them is the uncommon ${a.rareLetters.join(", ")}.` : "all of them are common letters."}`) +
+                ` Its shape is ${shapeOf(a)} (C is a consonant, V a vowel; Y counts as a consonant).`,
             delivery: "api",
             kind: "text",
         },
         {
-            n: 5,
-            label: "Both ends, filled in",
-            hint: "First and last letters in place — the middle is yours.",
-            text: `With both ends in place, three letters remain. Say the shape out loud: ${a.firstLetter} – – – ${a.lastLetter}.`,
+            n: 3,
+            key: "first",
+            label: "First letter",
+            hint: "How the word starts.",
+            text: `The answer starts with the letter ${a.firstLetter}.`,
             delivery: "api",
             kind: "tiles",
-            tiles: patternTiles,
+            tiles: [green(a.firstLetter), blank, blank, blank, blank],
+        },
+        {
+            n: 4,
+            key: "last",
+            label: "Last letter",
+            hint: "How the word ends.",
+            text: `The answer ends with the letter ${a.lastLetter}.`,
+            delivery: "api",
+            kind: "tiles",
+            tiles: [blank, blank, blank, blank, green(a.lastLetter)],
+        },
+        {
+            n: 5,
+            key: "tiles",
+            label: "Tile reveal",
+            hint: "First, centre and last letters in place.",
+            text: `Three of five letters are now in place: ${a.firstLetter} in square 1, ${centre} in the centre (square 3) and ${a.lastLetter} in square 5. Squares 2 and 4 are still yours to find.`,
+            delivery: "api",
+            kind: "tiles",
+            tiles: [green(a.firstLetter), blank, green(centre), blank, green(a.lastLetter)],
         },
         {
             n: 6,
+            key: "answer",
             label: "The answer",
-            hint: "Only reveal this if you are out of guesses.",
-            text: `The answer to today's Wordle is ${a.word}.`,
+            hint: "Two taps, for when you are out of guesses.",
+            text: puzzleNumber !== undefined ? `The answer to Wordle #${puzzleNumber} is ${a.word}.` : `The answer is ${a.word}.`,
             delivery: "api",
             kind: "answer",
-            tiles: a.letters.map((letter) => ({ letter, state: "green" as const })),
+            tiles: a.letters.map(green),
         },
     ];
+}
+
+/** Ladder metadata safe for HTML: number, label, hint, kind. No content. */
+export function ladderMeta(a: WordAnalysis, opts: { withAnswer: boolean }) {
+    return buildClues(a)
+        .filter((c) => opts.withAnswer || c.kind !== "answer")
+        .map(({ n, label, hint, kind }) => ({ n, label, hint, kind }));
+}
+
+/**
+ * Fill in server-side content (the meaning clue) for the clues about to be
+ * sent. Only called from the API, only for the clues in the response.
+ */
+export async function resolveClues(clues: Clue[], daily: { apiDate: string; analysis: WordAnalysis }): Promise<Clue[]> {
+    return Promise.all(
+        clues.map(async (c) => {
+            if (c.key !== "meaning") return c;
+            return { ...c, text: await meaningClue(daily.analysis.word, daily.apiDate) };
+        })
+    );
+}
+
+/**
+ * The API response body for a ladder request. ?n=K returns only step K;
+ * withAnswer=false drops the answer step (and 404s a request for it).
+ * The answer string is attached only when the answer step itself is sent.
+ */
+export async function ladderPayload(
+    daily: DailyPuzzle,
+    nParam: string | null,
+    opts: { withAnswer: boolean }
+): Promise<{ status: number; body: Record<string, unknown> }> {
+    const ladder = buildClues(daily.analysis, daily.data.days_since_launch).filter((c) => opts.withAnswer || c.kind !== "answer");
+    const single = nParam !== null ? ladder.find((c) => String(c.n) === nParam) : undefined;
+    if (nParam !== null && !single) return { status: 404, body: { error: "No such clue." } };
+    const clues = await resolveClues(single ? [single] : ladder, daily);
+    const body: Record<string, unknown> = {
+        puzzleNumber: daily.data.days_since_launch,
+        date: displayDate(daily.apiDate),
+        apiDate: daily.apiDate,
+        difficulty: { score: daily.analysis.difficultyScore, label: daily.analysis.difficultyLabel },
+        vowels: daily.analysis.vowels,
+        clues: clues.map(({ n, label, kind, text, tiles }) => ({ n, label, kind, text, ...(tiles ? { tiles } : {}) })),
+    };
+    if (clues.some((c) => c.kind === "answer")) body.answer = daily.analysis.word;
+    return { status: 200, body };
 }
 
 export interface DailyPuzzle {
@@ -226,6 +339,7 @@ export async function getDaily(apiDate: string): Promise<DailyPuzzle | null> {
     }
 }
 
+/** The puzzle for the default (UTC) date. */
 export async function getToday(): Promise<DailyPuzzle | null> {
     return getDaily(todayApiDate());
 }

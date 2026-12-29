@@ -2,220 +2,138 @@
 import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import ClueLadder from "../components/ClueLadder.astro";
-import DifficultyMeter from "../components/DifficultyMeter.astro";
+import DateSwitcher from "../components/DateSwitcher.astro";
 import FAQ from "../components/FAQ.astro";
-import Tiles from "../components/Tiles.astro";
+import Facts from "../components/Facts.astro";
+import Poll from "../components/Poll.astro";
+import RecentPuzzles from "../components/RecentPuzzles.astro";
 import {
-    buildClues,
-    datedSlug,
+    ladderMeta,
     displayDate,
     getDaily,
-    shiftApiDate,
+    puzzleNumberForDate,
+    resolvePuzzleDate,
     todayApiDate,
     shortDate,
 } from "../lib/daily";
 
 export const prerender = false;
 
-// Today and yesterday in parallel (both keyed off the ET date).
-const todayStr = todayApiDate();
-const [today, yesterdayRaw] = await Promise.all([getDaily(todayStr), getDaily(shiftApiDate(todayStr, -1))]);
-const yesterday = today ? yesterdayRaw : null;
+// Default: the UTC date (Wordle rolls at each player's own midnight; UTC is
+// the earliest common rollover). ?date= picks any other date that is
+// "today" somewhere right now; anything else quietly falls back to UTC.
+// The canonical URL stays "/" either way (Layout strips the query).
+const defaultDate = todayApiDate();
+const apiDate = resolvePuzzleDate(Astro.url.searchParams.get("date")) ?? defaultDate;
+const isDefault = apiDate === defaultDate;
+const today = await getDaily(apiDate);
 
-const ssrClues = today ? buildClues(today.analysis).filter((c) => c.delivery === "ssr") : [];
-const apiClues = today
-    ? buildClues(today.analysis)
-          .filter((c) => c.delivery === "api")
-          .map(({ n, label, hint, kind }) => ({ n, label, hint, kind }))
-    : [];
+// Labels and hints only: no step's content is in this page's HTML.
+const clues = today ? ladderMeta(today.analysis, { withAnswer: true }) : [];
 
-const dateLabel = today ? displayDate(today.apiDate) : "";
+const dateLabel = displayDate(apiDate);
 // Kicker: "Tuesday, " is visually dropped on phones (kept for screen readers).
 const wdCut = dateLabel.indexOf(", ") + 2;
 const kickerWd = wdCut > 1 ? dateLabel.slice(0, wdCut) : "";
 const kickerDate = dateLabel.slice(kickerWd.length);
-const num = today?.data.days_since_launch;
+const num = today?.data.days_since_launch ?? puzzleNumberForDate(apiDate);
+const dateQuery = isDefault ? "" : `?date=${apiDate}`;
+const apiUrl = `/api/today?date=${apiDate}`;
 
 // Page-level schema. dateModified is honest: the page's content really does
 // change every day with the puzzle. speakable points only at the
-// spoiler-safe instant answer (difficulty + vowels — never letters).
+// spoiler-safe badge row (puzzle, difficulty, vowels; never letters).
 const webPageSchema = today
     ? {
           "@context": "https://schema.org",
           "@type": "WebPage",
           "@id": "https://wordlehinttoday.online/#webpage",
           url: "https://wordlehinttoday.online/",
-          name: `Today's Wordle Hint — ${shortDate(today.apiDate)}, Puzzle #${num}`,
+          name: `Today's Wordle Hint — ${shortDate(apiDate)}, Puzzle #${num}`,
+          description: `Six spoiler-free hints for Wordle #${num}: meaning, letter pattern, first letter, last letter, a three-tile reveal, then the answer.`,
           isPartOf: { "@id": "https://wordlehinttoday.online/#website" },
           about: { "@id": "https://wordlehinttoday.online/#wordle" },
-          datePublished: today.apiDate,
-          dateModified: today.apiDate,
+          datePublished: apiDate,
+          dateModified: apiDate,
           speakable: { "@type": "SpeakableSpecification", cssSelector: [".instant-answer"] },
       }
     : null;
 
-// The page's one Q&A block (the old "Questions players ask today" section
-// is folded in here). Answer-intent questions live on /today-wordle-answer and
-// "Is today's Wordle hard?" on /today-wordle-difficulty — one page per question.
+// Hint-intent questions only. The clue-only page has its own, different
+// questions (no identical question text across the two pages).
 const faqItems = today
     ? [
           {
-              q: "What is today's Wordle hint?",
-              a: `Today's Wordle hint for puzzle #${num} (${dateLabel}): the answer contains ${today.analysis.vowels} vowel${today.analysis.vowels === 1 ? "" : "s"} and is rated ${today.analysis.difficultyLabel} (${today.analysis.difficultyScore}/10). The first letter is hint 2 in the ladder above — reveal it only when you want it.`,
-          },
-          {
               q: "How can I get a Wordle hint without spoilers?",
-              a: "Use the hints in order and stop as soon as you have enough. Only hint 1 (difficulty and vowel count, no letters) is in the page when it loads. The first letter (hint 2), every later hint and the answer load only when you tap to reveal them; they are not in the page until then. If you never want the answer within reach, use the clue-only page instead.",
+              a: "Open only the hint you need. None of the six hints is in this page when it loads: each one is fetched the moment you tap it, so scrolling past can never show you more than you asked for. Hints 1 to 5 open in any order; the answer, hint 6, needs a second, confirming tap.",
           },
           {
               q: "What time does the new Wordle puzzle come out?",
-              a: "A new Wordle puzzle appears at midnight in your local time zone. This page switches to the new puzzle's hints as soon as the day turns over in New York (midnight Eastern Time).",
+              a: "A new puzzle starts at midnight in your own time zone, so different parts of the world are on different puzzles for part of each day. This page opens on the puzzle for the current date in UTC; if your date differs from the one shown, use the date switcher at the top to open yours.",
           },
           {
               q: "Where can I find previous Wordle answers?",
-              a: "Every earlier answer is in the past answers archive, organised by month back to the first puzzle on June 19, 2021. Yesterday's answer is shown beside the hints on this page, and the last 30 days are on the recent answers page.",
+              a: "The last 14 finished puzzles are listed further down this page, the last 30 days are on the recent answers page, and every earlier answer is in the past answers archive, organised by month back to the first puzzle on June 19, 2021. A puzzle is only listed once it is no longer live anywhere.",
           },
       ]
     : [];
 ---
 
+
 <Layout
-    title={today ? `Wordle Hint Today — ${shortDate(today.apiDate)} | Puzzle #${num}` : "Wordle Hint Today — Daily Hints, Spoiler-Free"}
+    title={today ? `Wordle Hint Today — ${shortDate(apiDate)} | Puzzle #${num}` : "Wordle Hint Today — Daily Hints, Spoiler-Free"}
     description={today
-        ? `Wordle hint today, puzzle #${num} (${shortDate(today.apiDate)}): difficulty, vowels, first letter and letter pattern in six spoiler-free steps. One hint at a time.`
-        : "Wordle hint today: difficulty, vowel count, first letter and letter pattern in six spoiler-free steps. Reveal one hint at a time, updated daily."}
+        ? `Wordle hint today, puzzle #${num} (${shortDate(apiDate)}): rated ${today.analysis.difficultyLabel} (${today.analysis.difficultyScore}/10). Six spoiler-free hints: meaning, letter pattern, first letter, last letter, a three-tile reveal, then the answer.`
+        : "Wordle hint today: six spoiler-free hints, from a meaning clue to a three-tile reveal, with the answer locked behind a second tap. Updated daily."}
 >
     {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
 
     <div class="wrap">
-        <!-- Head + tool share one container: on phones the head flattens
-             (display:contents) so the full instant answer can sit below the
-             ladder while a two-line summary stays on top. One copy of the
-             sentence in the DOM; desktop order is unchanged. -->
-        <div class="top">
-        <!-- Masthead story head -->
         <section class="head">
-            <p class="kicker">The daily Wordle hint · <time datetime={today?.apiDate}><span class="kicker__opt">{kickerWd}</span>{kickerDate}</time></p>
+            <p class="kicker">The daily Wordle hint · <time datetime={apiDate}><span class="kicker__opt">{kickerWd}</span>{kickerDate}</time></p>
             <h1 class="head__title">Today's Wordle Hint</h1>
-            {today && (
-                <p class="head__short" aria-hidden="true">
-                    Puzzle #{num} · rated {today.analysis.difficultyLabel} ({today.analysis.difficultyScore}/10) ·
-                    {" "}{today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}. One hint at a time.
-                </p>
-            )}
-            {today ? (
-                <p class="lede head__lede instant-answer">
-                    Today's Wordle hint for puzzle #{num} ({shortDate(today.apiDate)}): it rates
-                    {" "}{today.analysis.difficultyLabel} ({today.analysis.difficultyScore}/10) and the answer
-                    has {today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}. The first letter
-                    is the next hint below. Reveal one hint at a time; the answer stays hidden
-                    unless you ask for it.
-                </p>
-            ) : (
-                <p class="lede head__lede">
-                    Six hints for today's puzzle, in the order you would want them.
-                    Start at the top and stop the moment you have enough.
-                </p>
-            )}
+            {today && <Facts num={num} analysis={today.analysis} />}
+            <DateSwitcher current={apiDate} basePath="/" />
+            <p class="head__lede">
+                {today
+                    ? "Six hints. Open 1 to 5 in any order; the answer stays locked until you ask twice."
+                    : "Six hints for this puzzle, gentlest first. Open only what you need."}
+            </p>
         </section>
 
         {today && (
-            <>
-                <!-- At a glance: spoiler-safe facts only (no letters; the first letter is hint 2) -->
-                <section class="glance" aria-label="Today's Wordle at a glance">
-                    <div class="glance__item">
-                        <span class="glance__label">Puzzle</span>
-                        <strong>#{num}</strong>
-                    </div>
-                    <div class="glance__item">
-                        <span class="glance__label">Date</span>
-                        <strong>{shortDate(today.apiDate)}</strong>
-                    </div>
-                    <div class="glance__item">
-                        <span class="glance__label">Vowels</span>
-                        <strong>{today.analysis.vowels} of 5 letters</strong>
-                    </div>
-                    <div class="glance__item glance__item--meter">
-                        <span class="glance__label">Difficulty</span>
-                        <DifficultyMeter score={today.analysis.difficultyScore} label={today.analysis.difficultyLabel} />
-                    </div>
-                </section>
-
-                <!-- The tool, above the fold -->
-                <section class="ladder-wrap" aria-label="Today's clue ladder">
-                    <ClueLadder ssrClues={ssrClues} apiClues={apiClues} apiUrl="/api/today" noun="hint" />
-                    <p class="ladder-links">
-                        Want clues only, never the answer? Use the <a href="/today-wordle-clue">clue-only page</a>.
-                        Already out of guesses? Go straight to <a href="/today-wordle-answer">today's Wordle answer</a>.
-                    </p>
-                    <!-- Return-visit hook: filled in the browser (cached HTML must never show a stale time). Height reserved: no layout shift. -->
-                    <p class="next-puzzle" data-next-puzzle></p>
-                </section>
-            </>
+            <section class="ladder-wrap" aria-label={`Hints for Wordle #${num}`}>
+                <ClueLadder clues={clues} apiUrl={apiUrl} noun="hint" />
+                <p class="ladder-links">
+                    Prefer <a href={`/today-wordle-clue${dateQuery}`}>clues only, no answer anywhere on the page</a>?
+                    Working from your own board, the <a href="/wordle-solver">Wordle solver narrows the word list from your green, yellow and grey letters</a>.
+                    Out of guesses: <a href={`/today-wordle-answer${dateQuery}`}>the Wordle #{num} answer, stated plainly</a>.
+                </p>
+                <!-- Return-visit hook: filled in the browser from the reader's own clock. Height reserved: no layout shift. -->
+                <p class="next-puzzle" data-next-puzzle data-date={apiDate}></p>
+                <Poll apiDate={apiDate} num={num} />
+            </section>
         )}
-        </div>
 
         {today ? (
             <>
-                {yesterday && (
-                    <section class="yesterday" aria-label="Yesterday's answer">
-                        <h2 class="yesterday__h">Yesterday's answer</h2>
-                        <p class="rail-date">{shortDate(yesterday.apiDate)} · #{yesterday.data.days_since_launch}</p>
-                        <Tiles word={yesterday.analysis.word} size="sm" />
-                        <p class="rail-link"><a href={datedSlug(yesterday.data.days_since_launch, yesterday.apiDate)}>See yesterday's clues</a></p>
-                    </section>
-                )}
+                <RecentPuzzles />
 
                 <hr class="rule" />
 
                 <section class="section">
-                    <h2 class="h2">How the hint ladder works</h2>
+                    <h2 class="h2">How the hints work</h2>
                     <p class="body-text">
-                        There is one answer each day, and most of us need far less than a full
-                        reveal. So the hints come in the order that keeps the game yours: the
-                        gentlest first, the answer last. Only hint 1 (difficulty and vowel count, no
-                        letters) is in this page when it loads. The first letter and each
-                        later hint are fetched the moment you tap for it,
-                        so a stray scroll can never show you more than you asked for.
+                        The six hints run gentlest first: what the word means, its letter pattern and shape,
+                        the first letter, the last letter, then a tile reveal that puts the first, centre and
+                        last letters in place, and finally the answer. Open them in whatever order helps.
+                        The difficulty badge is our own letter-pattern rating, not an
+                        official one; the method is on the <a href="/today-wordle-difficulty">Wordle difficulty page</a>.
                     </p>
-                    <ol class="hint-steps">
-                        <li><strong>How hard is it?</strong> The difficulty score and how many vowels the word holds. No letters yet.</li>
-                        <li><strong>First letter.</strong> Enough on its own for many boards.</li>
-                        <li><strong>Last letter.</strong> Pins down the ending, often the hardest part.</li>
-                        <li><strong>Letter pattern.</strong> Whether a letter repeats and whether an uncommon letter is hiding.</li>
-                        <li><strong>Both ends in place.</strong> First and last letter together; the middle three are yours.</li>
-                        <li><strong>The answer.</strong> Behind a second tap, so you never see it by accident.</li>
-                    </ol>
                     <p class="body-text">
-                        The score in hint 1 is our own letter-pattern rating, not an official one.
-                        The method, and today's score beside the last two weeks, are on the
-                        <a href="/today-wordle-difficulty">Wordle difficulty page</a>.
+                        A new puzzle starts at midnight in your own time zone; use the date switcher if your
+                        date differs from the one shown.
                     </p>
-                </section>
-
-                <hr class="rule" />
-
-                <section class="section">
-                    <h2 class="h2">Hint, clue, answer or solver: which do you need?</h2>
-                    <p class="body-text">
-                        Everyone arrives with a different amount of patience left. Each page on this
-                        site does one job, so you can go straight to the help that fits.
-                    </p>
-                    <div class="table-scroll">
-                        <table class="data-table route">
-                            <thead>
-                                <tr><th>If you want…</th><th>Go to</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>A nudge, one step at a time</td><td>The hint ladder above</td></tr>
-                                <tr><td>Clues only, with no way to see the answer</td><td><a href="/today-wordle-clue">Today's Wordle clue</a></td></tr>
-                                <tr><td>Just the first letter of today's Wordle</td><td><a href="/today-wordle-clue">First-letter clue</a></td></tr>
-                                <tr><td>The solution, stated plainly</td><td><a href="/today-wordle-answer">Today's Wordle answer</a></td></tr>
-                                <tr><td>Words that fit the letters on your board</td><td><a href="/wordle-solver">Wordle solver</a></td></tr>
-                                <tr><td>An older puzzle, by date or number</td><td><a href="/past-answers">Past Wordle answers</a></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
                 </section>
 
                 <hr class="rule" />
@@ -248,9 +166,9 @@ const faqItems = today
             </>
         ) : (
             <section class="card card--pad" style="margin:var(--s4) 0">
-                <h2 class="h2">Today's puzzle is on its way</h2>
+                <h2 class="h2">This puzzle is on its way</h2>
                 <p class="body-text">
-                    The new day's clues are not available just yet. In the meantime, browse the
+                    The clues for {shortDate(apiDate)} are not available just yet. In the meantime, browse the
                     <a href="/past-answers"> past answers archive</a> or try the
                     <a href="/wordle-solver"> Wordle solver</a>.
                 </p>
@@ -260,18 +178,23 @@ const faqItems = today
 </Layout>
 
 <script>
-    // "Next puzzle in Xh Ym": time left until midnight America/New_York,
-    // when this site switches to the new puzzle.
+    // "Next puzzle in Xh Ym": time left until midnight on the reader's own
+    // clock. Shown only when the rendered puzzle is the reader's local date;
+    // otherwise the date switcher's notice points them to theirs.
     const el = document.querySelector<HTMLElement>("[data-next-puzzle]");
     if (el) {
+        const pad = (v: number) => String(v).padStart(2, "0");
         const tick = () => {
-            const parts = new Intl.DateTimeFormat("en-US", {
-                timeZone: "America/New_York", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23",
-            }).formatToParts(new Date());
-            const v = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
-            const left = 86400 - (v("hour") * 3600 + v("minute") * 60 + v("second"));
+            const now = new Date();
+            const local = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+            if (local !== el.dataset.date) {
+                el.textContent = "";
+                return;
+            }
+            const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+            const left = Math.max(0, Math.round((midnight.getTime() - now.getTime()) / 1000));
             const h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60);
-            el.textContent = `Next puzzle in ${h}h ${m}m (midnight Eastern Time). Come back for tomorrow's hints.`;
+            el.textContent = `Next puzzle in ${h}h ${m}m, at midnight your time. Come back for the next hints.`;
         };
         tick();
         setInterval(tick, 30000);
@@ -279,80 +202,28 @@ const faqItems = today
 </script>
 
 <style>
-    .head { padding-top: var(--s4); }
-    .head__title { font-size: 2.25rem; line-height: 1.15; font-weight: 700; margin: var(--s1) 0 var(--s2); }
-    .head__lede { max-width: 62ch; }
-    .head__short { display: none; }
+    .head { padding-top: var(--s3); }
+    .head__title { font-size: 2.25rem; line-height: 1.1; margin: 4px 0 var(--s1); }
+    .head__lede { margin-top: var(--s1); max-width: 62ch; font-size: 1rem; line-height: 1.5; color: var(--color-muted); }
 
-    /* At a glance: a quiet stat row, not a card. */
-    .glance {
-        margin-top: var(--s3);
-        display: grid;
-        grid-template-columns: repeat(3, auto) minmax(0, 1fr);
-        gap: var(--s3);
-        padding: var(--s2) 0;
-        border-block: 1px solid var(--color-hairline);
-        align-items: start;
-    }
-    .glance__item { display: flex; flex-direction: column; gap: 4px; }
-    .glance__item strong { font-size: 1rem; font-weight: 600; }
-    .glance__label {
-        font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
-        text-transform: uppercase; color: var(--color-muted);
-    }
-
-    .ladder-wrap { margin-top: var(--s3); }
-    .ladder-links { margin-top: var(--s2); font-size: 0.9375rem; color: var(--color-muted); }
+    .ladder-wrap { margin-top: var(--s2); }
+    .ladder-links { margin-top: var(--s1); font-size: 0.875rem; line-height: 1.5; color: var(--color-muted); }
     .ladder-links a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
-    .next-puzzle { min-height: 1.6em; margin-top: var(--s1); font-size: 0.875rem; color: var(--color-muted); }
+    .next-puzzle { min-height: 1.5em; margin-top: 4px; font-size: 0.8125rem; color: var(--color-muted); }
 
-    .yesterday {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        column-gap: var(--s2);
-        row-gap: var(--s1);
-        margin: var(--s3) 0 var(--s4);
-    }
-    .yesterday__h { font-size: 1rem; font-weight: 600; }
-    .rail-date { font-size: 0.875rem; color: var(--color-muted); }
-    .rail-link { font-size: 0.875rem; margin-left: auto; }
-    .rail-link a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
 
     .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
-    .more__h { font-size: 1rem; font-weight: 600; margin-bottom: var(--s1); }
+    .more__h { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; letter-spacing: 0; margin-bottom: var(--s1); }
     .rail-list { list-style: none; border-top: 1px solid var(--color-hairline); }
     .rail-list li { border-bottom: 1px solid var(--color-hairline); }
     .rail-list a { display: flex; align-items: center; min-height: 44px; font-size: 0.9375rem; color: var(--color-ink); text-decoration: none; }
     .rail-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    .route td:last-child a { text-decoration: underline; text-underline-offset: 3px; }
-    .hint-steps { margin: 0 0 var(--s2) var(--s3); list-style: decimal; max-width: 68ch; line-height: 1.7; }
-    .hint-steps li { margin-bottom: var(--s1); padding-left: 4px; }
-    .hint-steps li::marker { color: var(--color-muted); }
-
     @media (max-width: 640px) {
-        /* Compact head: kicker, small H1, a two-line summary, then the
-           ladder. The full instant answer moves below the tool. */
-        .top { display: flex; flex-direction: column; padding-top: var(--s2); }
-        .head { display: contents; }
-        .head__title { font-size: 1.5rem; margin: 4px 0 6px; }
-        .head__short {
-            display: block;
-            font-size: 0.9375rem;
-            line-height: 1.45;
-            color: var(--color-muted);
-            max-width: 40ch;
-        }
-        .ladder-wrap { order: 1; margin-top: var(--s2); }
-        .head__lede { order: 2; font-size: 1rem; margin-top: var(--s2); }
-        /* Without today's data there is no short line: keep the lede up top. */
-        .head__lede:not(.instant-answer) { order: 0; margin-top: 0; }
-        /* The instant answer above already states puzzle, date, rating and
-           vowels; on phones the glance row would only push the ladder
-           below the fold. */
-        .glance { display: none; }
+        .head { padding-top: var(--s2); }
+        .head__title { font-size: 1.625rem; margin: 2px 0 6px; }
+        .head__lede { font-size: 0.9375rem; margin-top: 6px; }
+        .ladder-wrap { margin-top: 12px; }
         .more { grid-template-columns: 1fr; }
-        .rail-link { margin-left: 0; width: 100%; }
     }
 </style>

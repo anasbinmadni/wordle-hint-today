@@ -1,7 +1,8 @@
 import type { APIRoute } from "astro";
-import { puzzleNumberForDate, todayApiDate } from "../lib/daily";
+import { liveWindow, puzzleNumberForDate, todayApiDate } from "../lib/daily";
 
-// Daily pages genuinely change every day: lastmod = today (ET).
+// Daily pages genuinely change every day: lastmod = the UTC date (the
+// date they render by default).
 // Static content pages change rarely: lastmod = the rebuild date.
 // Archive pages gain a row/link context over time; month pages lastmod = month end or today.
 
@@ -65,10 +66,11 @@ export const GET: APIRoute = async () => {
         }
     }
 
-    // Dated puzzle pages, 2021-06-19 -> yesterday (ET). Today's dated URL
-    // redirects to "/" until tomorrow, so it is not listed.
+    // Dated puzzle pages, 2021-06-19 -> the newest finished puzzle. A date
+    // that is still "today" anywhere (>= UTC-12 date) redirects to
+    // /?date=..., so it is not listed.
     const start = new Date("2021-06-19T12:00:00Z");
-    const end = new Date(`${today}T12:00:00Z`);
+    const end = new Date(`${liveWindow().minDate}T12:00:00Z`);
     for (let d = new Date(start); d < end; d.setUTCDate(d.getUTCDate() + 1)) {
         const apiDate = d.toISOString().slice(0, 10);
         const id = puzzleNumberForDate(apiDate);

@@ -1,0 +1,136 @@
+---
+/**
+ * "How did today's puzzle go?" A private, client-only check-in: the vote
+ * is kept in this browser's localStorage, keyed by puzzle date, and never
+ * sent anywhere. No counts or percentages are shown because none are
+ * collected; the reader sees their own pick plus a few useful next links.
+ */
+interface Props {
+    apiDate: string;
+    num: number;
+    /** id of the last-14 archive section on the same page */
+    archiveAnchor?: string;
+}
+
+const { apiDate, num, archiveAnchor = "last-14" } = Astro.props;
+const options = [
+    { v: "1", label: "1 guess" },
+    { v: "2", label: "2" },
+    { v: "3", label: "3" },
+    { v: "4", label: "4" },
+    { v: "5", label: "5" },
+    { v: "6", label: "6" },
+    { v: "x", label: "Didn't get it" },
+];
+---
+
+<section class="poll card" aria-labelledby="poll-h" data-poll data-date={apiDate} data-num={num}>
+    <h2 class="poll__h" id="poll-h">How did puzzle #{num} go?</h2>
+    <p class="poll__sub">Your pick stays in this browser only. We do not collect or show anyone's votes.</p>
+    <div class="poll__opts" role="group" aria-labelledby="poll-h" data-poll-opts>
+        {options.map((o) => (
+            <button type="button" class="poll__btn" data-vote={o.v} aria-pressed="false">{o.label}</button>
+        ))}
+    </div>
+    <div class="poll__done" data-poll-done hidden>
+        <p class="poll__pick" aria-live="polite" data-poll-pick></p>
+        <ul class="poll__next">
+            <li>Next time you are stuck, the <a href="/wordle-solver">Wordle solver narrows the word list from your green, yellow and grey letters</a>.</li>
+            <li>See how the <a href={`#${archiveAnchor}`}>last 14 finished puzzles</a> went, or the <a href="/wordle-archive">answers from the last 30 days</a>.</li>
+            <li>A new puzzle starts at midnight in your own time zone; use the date switcher at the top if your date differs from the one shown.</li>
+        </ul>
+        <button type="button" class="poll__change" data-poll-change>Change my pick</button>
+    </div>
+</section>
+
+<style>
+    .poll { margin-top: var(--s3); padding: var(--pad-card-lg); }
+    .poll__h { font-family: var(--font-sans); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; }
+    .poll__sub { margin-top: 4px; font-size: 0.8125rem; color: var(--color-muted); }
+    .poll__opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s2); }
+    .poll__btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--color-hairline);
+        border-radius: 8px;
+        background: var(--color-surface-2);
+        color: var(--color-ink);
+        font: inherit;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .poll__btn:hover { border-color: var(--color-ink); }
+    .poll__btn:focus-visible, .poll__change:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+    .poll__btn[aria-pressed="true"] { background: #477A43; border-color: #477A43; color: #fff; } /* AA: 5.08:1, same as the ladder button */
+    .poll__done { margin-top: var(--s2); }
+    .poll__pick { font-weight: 600; }
+    .poll__next { margin: var(--s1) 0 0; padding-left: 1.1em; font-size: 0.9375rem; line-height: 1.55; color: var(--color-muted); }
+    .poll__next li { margin-top: 4px; }
+    .poll__next a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
+    .poll__change {
+        margin-top: var(--s1);
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--color-muted);
+        font: inherit;
+        font-size: 0.875rem;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+    }
+    @media (max-width: 640px) {
+        .poll { padding: var(--pad-card-lg-m); }
+        .poll__opts { gap: 6px; }
+        .poll__btn { padding: 0 12px; }
+    }
+</style>
+
+<script>
+    document.querySelectorAll<HTMLElement>("[data-poll]").forEach((poll) => {
+        const key = `wht-poll-${poll.dataset.date}`;
+        const num = poll.dataset.num;
+        const btns = Array.from(poll.querySelectorAll<HTMLButtonElement>("[data-vote]"));
+        const done = poll.querySelector<HTMLElement>("[data-poll-done]");
+        const pick = poll.querySelector<HTMLElement>("[data-poll-pick]");
+        const change = poll.querySelector<HTMLButtonElement>("[data-poll-change]");
+
+        const read = () => {
+            try { return localStorage.getItem(key); } catch { return null; }
+        };
+        const write = (v: string | null) => {
+            try { v === null ? localStorage.removeItem(key) : localStorage.setItem(key, v); } catch { /* private mode: in-page only */ }
+        };
+        const describe = (v: string) =>
+            v === "x" ? `You marked puzzle #${num} as not solved this time.` : `You solved puzzle #${num} in ${v} guess${v === "1" ? "" : "es"}.`;
+
+        function show(v: string | null) {
+            btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vote === v)));
+            if (!done || !pick) return;
+            if (v) {
+                pick.textContent = describe(v);
+                done.hidden = false;
+            } else {
+                pick.textContent = "";
+                done.hidden = true;
+            }
+        }
+
+        btns.forEach((b) =>
+            b.addEventListener("click", () => {
+                const v = b.dataset.vote || "";
+                write(v);
+                show(v);
+            })
+        );
+        change?.addEventListener("click", () => {
+            write(null);
+            show(null);
+            btns[0]?.focus();
+        });
+        show(read());
+    });
+</script>

@@ -15,8 +15,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // (Deliberately no robots.txt Disallow: it would hide this header from Google.)
   if (context.url.pathname.startsWith("/api/")) h.set("X-Robots-Tag", "noindex");
   // SSR HTML: never cached for more than 60 s, so no browser or edge copy
-  // outlives the midnight-ET rollover by more than a minute. The answer page
-  // carries today's answer: private (no shared cache). Responses that already
+  // outlives a daily rollover (UTC default date, live window UTC-12..UTC+14)
+  // by more than a minute. The answer page carries a live answer (any
+  // ?date= too): private (no shared cache). Responses that already
   // chose a policy (API routes, sitemap) keep theirs.
   const type = h.get("Content-Type") ?? "";
   if (!h.has("Cache-Control") && (type.includes("text/html") || (response.status >= 300 && response.status < 400))) {

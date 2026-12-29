@@ -3,17 +3,19 @@ import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FAQ from "../components/FAQ.astro";
-import { datedSlug, puzzleNumberForDate, shiftApiDate, todayApiDate } from "../lib/daily";
+import { datedSlug, latestFinishedDate, puzzleNumberForDate, shiftApiDate, todayApiDate } from "../lib/daily";
 
 export const prerender = false;
 
 const todayStr = todayApiDate();
 const [ty, tm] = todayStr.split("-").map(Number);
 
-// Depth links: the latest seven dated pages, yesterday first. Built from the
-// date alone (no data fetch) and named by number + date, never by answer.
+// Depth links: the latest seven finished puzzles (dates no longer live in
+// any time zone), newest first. Built from the date alone (no data fetch)
+// and named by number + date, never by answer.
+const finished = latestFinishedDate();
 const latest = Array.from({ length: 7 }, (_, i) => {
-    const d = shiftApiDate(todayStr, -(i + 1));
+    const d = shiftApiDate(finished, -i);
     const n = puzzleNumberForDate(d);
     const label = new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
     return { url: datedSlug(n, d), name: `Wordle #${n}`, label };

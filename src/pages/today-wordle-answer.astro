@@ -12,13 +12,22 @@ import {
     shiftApiDate,
     todayApiDate,
     shortDate,
+    isLiveOrFuture,
+    resolvePuzzleDate,
 } from "../lib/daily";
 
 export const prerender = false;
 
-// Today and yesterday in parallel (both keyed off the ET date).
-const todayStr = todayApiDate();
-const [today, yesterdayRaw] = await Promise.all([getDaily(todayStr), getDaily(shiftApiDate(todayStr, -1))]);
+// UTC date by default; ?date= picks any other live date (answer intent:
+// this page is the one place an in-window answer is printed, and the
+// middleware keeps it out of shared caches). Canonical stays query-free.
+const todayStr = resolvePuzzleDate(Astro.url.searchParams.get("date")) ?? todayApiDate();
+const prevStr = shiftApiDate(todayStr, -1);
+// The previous answer is only repeated here once it has finished
+// everywhere; while it is still live somewhere it would be a spoiler for
+// readers who came for this date's answer only.
+const prevLive = isLiveOrFuture(prevStr);
+const [today, yesterdayRaw] = await Promise.all([getDaily(todayStr), prevLive ? Promise.resolve(null) : getDaily(prevStr)]);
 const yesterday = today ? yesterdayRaw : null;
 const num = today?.data.days_since_launch;
 const dateLabel = today ? displayDate(today.apiDate) : "";
@@ -52,7 +61,9 @@ const faqItems = today
               q: "What was yesterday's Wordle answer?",
               a: yesterday
                   ? `Yesterday's answer (${shortDate(yesterday.apiDate)}, puzzle #${yesterday.data.days_since_launch}) was ${yesterday.analysis.word}.`
-                  : "Yesterday's answer is in the past answers archive, organised by month.",
+                  : prevLive
+                    ? `Puzzle #${(num ?? 1) - 1} is still being played in some time zones, so its answer is not repeated here. It joins the archive once its date has ended everywhere.`
+                    : "Yesterday's answer is in the past answers archive, organised by month.",
           },
           {
               q: "How is today's answer rated for difficulty?",
@@ -100,7 +111,7 @@ const faqItems = today
                         </div>
                         <div>
                             <span class="glance__label">Letters</span>
-                            <p>{today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"} · {today.analysis.hasRepeating ? `repeats ${today.analysis.repeatedLetters.join(", ")}` : "no repeated letters"}</p>
+                            <p>{today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"} (Y not counted) · {today.analysis.hasRepeating ? `repeats ${today.analysis.repeatedLetters.join(", ")}` : "no repeated letters"}</p>
                         </div>
                         <div>
                             <span class="glance__label">Starts / ends</span>
@@ -124,10 +135,11 @@ const faqItems = today
                                 : " It is built from common letters, which keeps it within reach of a solid second guess."}
                         </p>
                         <p class="body-text">
-                            If you would rather solve tomorrow's puzzle with help than read its
-                            answer, start with the <a href="/">daily clue ladder</a> or the
+                            If you would rather solve the next puzzle with help than read its
+                            answer, start with the <a href="/">six-step Wordle hint ladder</a> or the
                             <a href="/today-wordle-clue"> clue-only page</a> — neither prints the
                             answer unless you ask, and the clue page never prints it at all.
+                            A new puzzle starts at midnight in your own time zone.
                         </p>
                     </section>
 

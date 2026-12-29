@@ -7,6 +7,7 @@ import Tiles from "../../../components/Tiles.astro";
 import {
     datedSlug,
     getDaily,
+    latestFinishedDate,
     todayApiDate,
     type DailyPuzzle,
 } from "../../../lib/daily";
@@ -36,10 +37,12 @@ const monthName = new Date(numYear, numMonth - 1, 1).toLocaleDateString("en-US",
 const daysInMonth = new Date(numYear, numMonth, 0).getDate();
 
 const todayStr = todayApiDate();
-const [ty, tm, td] = todayStr.split("-").map(Number);
-const isCurrentMonth = numYear === ty && numMonth === tm;
-// Current month stops at yesterday so today's answer never appears here.
-const limitDay = isCurrentMonth ? td - 1 : daysInMonth;
+const [ty, tm] = todayStr.split("-").map(Number);
+// Stops at the newest finished puzzle: a date that is still "today"
+// anywhere (UTC-12 .. UTC+14) never has its answer printed here.
+const finished = latestFinishedDate();
+const [fy, fm, fd] = finished.split("-").map(Number);
+const limitDay = numYear > fy || (numYear === fy && numMonth > fm) ? 0 : numYear === fy && numMonth === fm ? fd : daysInMonth;
 
 // Up to 31 independent lookups in parallel; newest first.
 const puzzles: DailyPuzzle[] = (await Promise.all(

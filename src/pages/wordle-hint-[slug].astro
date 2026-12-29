@@ -6,14 +6,15 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import ClueLadder from "../components/ClueLadder.astro";
 import DifficultyMeter from "../components/DifficultyMeter.astro";
 import {
-    buildClues,
     datedSlug,
+    ladderMeta,
     displayDate,
     getDaily,
     puzzleNumberForDate,
     shiftApiDate,
     shortDate,
-    todayApiDate,
+    liveWindow,
+    isRealApiDate,
 } from "../lib/daily";
 
 export const prerender = false;
@@ -27,25 +28,22 @@ const year = parts.at(-3);
 const month = parts.at(-2);
 const day = parts.at(-1);
 const apiDate = `${year}-${month}-${day}`;
-const parsed = new Date(`${apiDate}T12:00:00Z`);
+const live = liveWindow();
 
 if (
-    !/^\d{4}-\d{2}-\d{2}$/.test(apiDate) ||
-    Number.isNaN(parsed.getTime()) || // e.g. 2026-13-40
-    parsed.toISOString().slice(0, 10) !== apiDate || // e.g. 2026-02-30
+    !isRealApiDate(apiDate) || // e.g. 2026-13-40, 2026-02-30
     apiDate < "2021-06-19" ||
-    apiDate > todayApiDate()
+    apiDate > live.maxDate // not "today" anywhere yet
 ) {
     return Astro.rewrite("/404");
 }
 
-// While a puzzle is "today", its dated page would duplicate the homepage and
-// print letter facts in HTML (today only clue 1, no letters, ships in HTML;
-// past dated pages keep their letter facts). Send readers to the homepage
-// (temporary: the dated page goes live from tomorrow). Reversible choice —
-// see handover 2026-12-28.
-if (apiDate === todayApiDate()) {
-    return Astro.redirect("/", 302);
+// While a puzzle is "today" anywhere on Earth (UTC-12 .. UTC+14), its dated
+// page would duplicate the homepage and print letter facts in HTML. Send
+// readers to the homepage for that date (temporary: the dated page goes
+// live once the date has left the window everywhere).
+if (apiDate >= live.minDate) {
+    return Astro.redirect(`/?date=${apiDate}`, 302);
 }
 
 // One URL per puzzle: a wrong or non-numeric puzzle number before the date
@@ -62,11 +60,8 @@ const a = daily.analysis;
 const num = daily.data.days_since_launch;
 const dateLabel = displayDate(apiDate);
 
-const allClues = buildClues(a);
-const ssrClues = allClues.filter((c) => c.delivery === "ssr");
-const apiClues = allClues
-    .filter((c) => c.delivery === "api")
-    .map(({ n, label, hint, kind }) => ({ n, label, hint, kind }));
+// Labels and hints only; each step loads from /api/day on tap.
+const clues = ladderMeta(a, { withAnswer: true });
 
 const monthLabel = new Date(`${apiDate}T12:00:00Z`).toLocaleDateString("en-US", {
     month: "long",
@@ -76,10 +71,12 @@ const monthLabel = new Date(`${apiDate}T12:00:00Z`).toLocaleDateString("en-US", 
 
 const prevDate = shiftApiDate(apiDate, -1);
 const nextDate = shiftApiDate(apiDate, 1);
-// Today's dated page redirects to "/", which the "Today's hint" button covers.
-const showNext = nextDate < todayApiDate();
+// Next: a finished puzzle links to its dated page; a puzzle that is still
+// live somewhere links straight to the homepage for that date (its dated
+// URL would only 302 there). Same rule as the archive pages.
+const nextLive = nextDate >= live.minDate;
 const prevSlug = datedSlug(puzzleNumberForDate(prevDate), prevDate);
-const nextSlug = datedSlug(puzzleNumberForDate(nextDate), nextDate);
+const nextSlug = nextLive ? `/?date=${nextDate}` : datedSlug(puzzleNumberForDate(nextDate), nextDate);
 
 const articleSchema = {
     "@context": "https://schema.org",
@@ -119,13 +116,13 @@ const articleSchema = {
             <p class="kicker"><time datetime={apiDate}>{dateLabel}</time> · Puzzle #{num}</p>
             <h1 class="title">Wordle #{num} Hints &amp; Answer</h1>
             <p class="lede" style="max-width:62ch">
-                The clue ladder for {shortDate(apiDate)}, exactly as it ran on the day —
-                work through it, or jump to the last step for the answer.
+                The six-step clue ladder for {shortDate(apiDate)}: open clues 1 to 5 in any
+                order, or go to the last step for the answer.
             </p>
         </header>
 
         <section aria-label={`Clues for Wordle ${num}`} style="margin-top:2rem;max-width:820px">
-            <ClueLadder ssrClues={ssrClues} apiClues={apiClues} apiUrl={`/api/day?date=${apiDate}`} id={`ladder-${num}`} />
+            <ClueLadder clues={clues} apiUrl={`/api/day?date=${apiDate}`} id={`ladder-${num}`} />
         </section>
 
         <div class="reading">
@@ -134,7 +131,7 @@ const articleSchema = {
                 <p class="body-text">
                     Wordle #{num} was the puzzle for {dateLabel}. Our letter-pattern rating
                     scores it {a.difficultyLabel} ({a.difficultyScore}/10):
-                    the word holds {a.vowels} vowel{a.vowels === 1 ? "" : "s"} and {a.consonants} consonants,
+                    the word holds {a.vowels} vowel{a.vowels === 1 ? "" : "s"} (A E I O U; Y is not counted) and {a.consonants} consonants,
                     starts with {a.firstLetter} and ends with {a.lastLetter}.
                     {a.hasRepeating
                         ? ` It repeats the letter ${a.repeatedLetters.join(", ")}, a pattern that proved tricky for many players because standard elimination guesses assume five distinct letters.`
@@ -147,8 +144,7 @@ const articleSchema = {
                     Wordle #{num} is one of the puzzles in the
                     <a href={`/archive/${year}/${month}`}>{monthLabel} Wordle answers</a>, where
                     every day of the month is listed with its rating.
-                    Playing today's puzzle instead? The <a href="/today-wordle-clue">clue-only page</a>
-                    has today's Wordle clues without the answer, and the
+                    Playing a live puzzle instead? The <a href="/today-wordle-clue">clue-only page has its clues with no answer anywhere</a>, and the
                     <a href="/wordle-solver">Wordle solver</a> works from the letters already on your board.
                 </p>
                 <div style="max-width:420px">
@@ -161,7 +157,7 @@ const articleSchema = {
             <nav class="day-nav" aria-label="Neighbouring puzzles">
                 {num > 0 && <a href={prevSlug} class="btn btn--ghost"><span set:html={icons.chevronLeft} />Wordle #{num - 1} · {shortDate(prevDate)}</a>}
                 <a href="/" class="btn btn--primary">Today's hint</a>
-                {showNext && <a href={nextSlug} class="btn btn--ghost">Wordle #{num + 1} · {shortDate(nextDate)}<span set:html={icons.chevronRight} /></a>}
+                <a href={nextSlug} class="btn btn--ghost">Wordle #{num + 1} · {shortDate(nextDate)}{nextLive && " (live)"}<span set:html={icons.chevronRight} /></a>
             </nav>
         </div>
     </div>

@@ -1,67 +1,44 @@
 import type { APIRoute } from "astro";
-import { buildClues, displayDate, getToday } from "../../lib/daily";
+import { getDaily, ladderPayload, resolvePuzzleDate, todayApiDate } from "../../lib/daily";
 
 export const prerender = false;
 
 /**
- * Spoiler-safe delivery for the clue ladder. The homepage and clue page
- * ship only clue 1 (difficulty and vowel count, no letters) in HTML;
- * clue 2 (first letter) and everything later is fetched from here only
- * after the reader taps "Reveal clue".
+ * Spoiler-safe delivery for the clue ladder. No step's content is in any
+ * page's HTML; the ladder fetches one step per tap from here.
  *
- * ?n=K returns only clue K (the ladder fetches one clue per tap), so the
- * answer is in the response only when clue 6 itself is asked for.
+ *   ?date=D    a date inside the live window (a date that is "today"
+ *              somewhere, UTC-12 .. UTC+14). Default: the UTC date.
+ *              A date outside the window is a 400.
+ *   ?n=K       only step K (1 meaning, 2 letter pattern, 3 first letter,
+ *              4 last letter, 5 tile reveal, 6 answer). The answer string
+ *              is in the response only when step 6 itself is asked for.
+ *   ?clues=1   the ladder WITHOUT the answer (used by /today-wordle-clue,
+ *              where the answer is never available); with ?n=6 it is 404.
  *
- * ?clues=1 returns the ladder WITHOUT the answer (used by
- * /today-wordle-clue, where the answer is never rendered at all); combined
- * with ?n=6 it returns 404.
- *
- * With neither parameter the full payload is still served, so pages cached
- * before the per-clue ladder shipped keep working.
+ * With no ?n the full payload is still served, so pages cached before the
+ * per-step ladder shipped keep working.
  */
-export const GET: APIRoute = async ({ url }) => {
-    const daily = await getToday();
-
-    if (!daily) {
-        return new Response(JSON.stringify({ error: "Today's puzzle is not available yet." }), {
-            status: 503,
-            headers: { "Content-Type": "application/json" },
-        });
-    }
-
-    const cluesOnly = url.searchParams.get("clues") === "1";
-    const allClues = buildClues(daily.analysis);
-    const ladder = cluesOnly ? allClues.filter((c) => c.kind !== "answer") : allClues;
-
-    const nParam = url.searchParams.get("n");
-    const single = nParam !== null ? ladder.find((c) => String(c.n) === nParam) : undefined;
-    if (nParam !== null && !single) {
-        return new Response(JSON.stringify({ error: "No such clue." }), {
-            status: 404,
-            headers: { "Content-Type": "application/json", "Cache-Control": "private, max-age=120" },
-        });
-    }
-    const clues = single ? [single] : ladder;
-    const includesAnswer = clues.some((c) => c.kind === "answer");
-
-    const body: Record<string, unknown> = {
-        puzzleNumber: daily.data.days_since_launch,
-        date: displayDate(daily.apiDate),
-        apiDate: daily.apiDate,
-        difficulty: {
-            score: daily.analysis.difficultyScore,
-            label: daily.analysis.difficultyLabel,
-        },
-        clues,
-    };
-
-    if (includesAnswer) body.answer = daily.analysis.word;
-
-    return new Response(JSON.stringify(body), {
-        headers: {
-            "Content-Type": "application/json",
-            // Carries today's answer: never stored by shared caches.
-            "Cache-Control": "private, max-age=120",
-        },
+const json = (status: number, body: unknown, cache = "private, max-age=120") =>
+    new Response(JSON.stringify(body), {
+        status,
+        // Always someone's today, so it may carry a live answer: never stored by shared caches.
+        headers: { "Content-Type": "application/json", "Cache-Control": cache },
     });
+
+export const GET: APIRoute = async ({ url }) => {
+    const dateParam = url.searchParams.get("date");
+    let date = todayApiDate();
+    if (dateParam !== null) {
+        const resolved = resolvePuzzleDate(dateParam);
+        if (!resolved) return json(400, { error: "That date is not live anywhere right now. Use /api/day for past puzzles." }, "no-store");
+        date = resolved;
+    }
+
+    const daily = await getDaily(date);
+    if (!daily) return json(503, { error: "This puzzle is not available yet." }, "no-store");
+
+    const withAnswer = url.searchParams.get("clues") !== "1";
+    const { status, body } = await ladderPayload(daily, url.searchParams.get("n"), { withAnswer });
+    return json(status, body);
 };

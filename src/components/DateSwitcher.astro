@@ -1,0 +1,94 @@
+---
+import { liveWindow, puzzleNumberForDate, tinyDate, windowDates } from "../lib/daily";
+
+/**
+ * Date switcher: one tab per date that is "today" somewhere on Earth right
+ * now (UTC-12 .. UTC+14, so 2 or 3 dates). Wordle rolls over at each
+ * player's own midnight; the server renders the UTC date by default and
+ * the reader picks theirs here. Labels carry date + puzzle number only,
+ * never a letter.
+ *
+ * A small script compares the visitor's local date with the rendered one
+ * and, if they differ and the local date is live, shows a one-line notice
+ * linking to it. It never redirects (search engines and readers keep
+ * control of the URL).
+ */
+interface Props {
+    current: string;
+    /** "/" or "/today-wordle-clue" */
+    basePath: string;
+    noun?: string;
+}
+
+const { current, basePath, noun = "puzzle" } = Astro.props;
+const dates = windowDates(liveWindow()).map((d) => ({ d, n: puzzleNumberForDate(d), label: tinyDate(d) }));
+const href = (d: string) => `${basePath}?date=${d}`;
+---
+
+<nav class="dsw" aria-label={`Choose your ${noun} date`} data-dsw data-current={current} data-base={basePath} data-dates={JSON.stringify(dates.map(({ d, n, label }) => ({ d, n, label })))}>
+    <ul class="dsw__list">
+        {dates.map(({ d, n, label }) => (
+            <li>
+                <a href={href(d)} class:list={["dsw__tab", d === current && "is-current"]} aria-current={d === current ? "page" : undefined}>
+                    <span class="dsw__date">{label}</span>
+                    <span class="dsw__num">#{n}</span>
+                </a>
+            </li>
+        ))}
+    </ul>
+    <p class="dsw__note" data-dsw-note hidden></p>
+</nav>
+
+<style>
+    .dsw { margin: var(--s1) 0 0; }
+    .dsw__list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+    .dsw__tab {
+        display: inline-flex;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 14px;
+        align-items: center;
+        border: 1px solid var(--color-hairline);
+        border-radius: 999px;
+        background: var(--color-card);
+        color: var(--color-ink);
+        text-decoration: none;
+        font-size: 0.875rem;
+        line-height: 1;
+        white-space: nowrap;
+    }
+    .dsw__tab:hover { border-color: var(--color-ink); }
+    .dsw__tab.is-current { border-color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); font-weight: 600; }
+    .dsw__num { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+    .dsw__tab.is-current .dsw__num { color: var(--color-ink); }
+    .dsw__note { margin-top: 6px; font-size: 0.875rem; line-height: 1.45; color: var(--color-ink); }
+    .dsw__note a { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 640px) {
+        .dsw__tab { padding: 0 11px; font-size: 0.8125rem; }
+    }
+</style>
+
+<script>
+    document.querySelectorAll<HTMLElement>("[data-dsw]").forEach((nav) => {
+        const note = nav.querySelector<HTMLElement>("[data-dsw-note]");
+        if (!note) return;
+        let dates: { d: string; n: number; label: string }[] = [];
+        try {
+            dates = JSON.parse(nav.dataset.dates || "[]");
+        } catch {
+            return;
+        }
+        const now = new Date();
+        const pad = (v: number) => String(v).padStart(2, "0");
+        const local = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+        const match = dates.find((x) => x.d === local);
+        if (!match || local === nav.dataset.current) return;
+        note.replaceChildren();
+        note.append(`It's ${match.label} where you are: `);
+        const a = document.createElement("a");
+        a.href = `${nav.dataset.base}?date=${local}`;
+        a.textContent = `view puzzle #${match.n}`;
+        note.append(a, ".");
+        note.hidden = false;
+    });
+</script>

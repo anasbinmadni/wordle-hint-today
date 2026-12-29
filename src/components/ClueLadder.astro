@@ -12,6 +12,15 @@ import { icons } from "./icons";
  * (`n=<clue>`), the first time a reader taps that clue's reveal button —
  * so opening clue 3 never downloads the answer. The answer step asks for
  * a second, confirming tap before it even fetches.
+ *
+ * Stepped reveal: steps unlock in order. Only the next unrevealed step's
+ * button is live; later steps render locked (dimmed, aria-disabled,
+ * labelled) in the HTML itself, so there is no layout shift on load.
+ * Hiding a revealed step never re-locks anything after it.
+ *
+ * "Your word so far": a five-tile strip that starts empty and is filled in
+ * the browser from the green tiles of the clues that are currently open.
+ * No letter is ever written into it on the server.
  */
 interface ApiClueMeta {
     n: number;
@@ -31,53 +40,79 @@ interface Props {
 
 const { ssrClues, apiClues, apiUrl, id = "ladder", noun = "clue" } = Astro.props;
 const total = ssrClues.length + apiClues.length;
+const first = Math.min(...[...ssrClues, ...apiClues].map((c) => c.n));
 
-const plusSvg = icons.eye;
+const eyeSvg = icons.eye;
+const lockSvg = icons.lock;
+
+const revealLabel = (kind?: string) => (kind === "answer" ? "Reveal the answer" : `Reveal ${noun}`);
+const lockedAria = (n: number) => `${noun === "hint" ? "Hint" : "Clue"} ${n} locked. Reveal ${noun} ${n - 1} first.`;
+
+const cards = [
+    ...ssrClues.map((c) => ({ ...c, api: false })),
+    ...apiClues.map((c) => ({ ...c, api: true, text: "", tiles: undefined })),
+];
+const blanks = [0, 1, 2, 3, 4];
 ---
 
 <div class="ladder" data-ladder id={id} data-api-url={apiUrl} data-total={total} data-noun={noun}>
-    {ssrClues.map((clue) => (
-        <article class="clue card" data-clue={clue.n}>
-            <div class="clue__num" aria-hidden="true">{clue.n}</div>
-            <div>
-                <p class="clue__label">{clue.label}</p>
-                <p class="clue__hint">{clue.hint}</p>
-            </div>
-            <div class="clue__action">
-                <button type="button" class="reveal-btn" data-reveal aria-expanded="false"><span set:html={plusSvg} />{` Reveal ${noun}`}</button>
-            </div>
-            <div class="clue__body">
-                <p class="clue__text">{clue.text}</p>
-                {clue.tiles && (
-                    <p>
-                        <Tiles tiles={clue.tiles} label={`Clue ${clue.n} letters`} />
-                    </p>
-                )}
-            </div>
-        </article>
-    ))}
+    <div class="ladder-strip">
+        <span class="ladder-strip__label" id={`${id}-strip`}>Your word so far</span>
+        <span class="tiles" role="img" aria-labelledby={`${id}-strip`} aria-describedby={`${id}-strip-desc`} data-strip>
+            {blanks.map(() => <span class="tile" />)}
+        </span>
+        <span class="sr-only" id={`${id}-strip-desc`} data-strip-desc>No letters revealed yet.</span>
+    </div>
 
-    {apiClues.map((clue) => (
-        <article
-            class:list={["clue", "card", clue.kind === "answer" && "clue--answer"]}
-            data-clue={clue.n}
-            data-kind={clue.kind}
-            data-api="1"
-        >
-            <div class="clue__num" aria-hidden="true">{clue.n}</div>
-            <div>
-                <p class="clue__label">{clue.label}</p>
-                <p class="clue__hint">{clue.hint}</p>
-            </div>
-            <div class="clue__action">
-                <button type="button" class="reveal-btn" data-reveal aria-expanded="false"><span set:html={plusSvg} />{clue.kind === "answer" ? " Reveal the answer" : ` Reveal ${noun}`}</button>
-            </div>
-            <div class="clue__body" data-clue-body></div>
-        </article>
-    ))}
+    {cards.map((clue) => {
+        const locked = clue.n !== first;
+        return (
+            <article
+                class:list={["clue", "card", clue.kind === "answer" && "clue--answer", locked ? "is-locked" : "is-next"]}
+                data-clue={clue.n}
+                data-kind={clue.kind}
+                data-api={clue.api ? "1" : undefined}
+            >
+                <div class="clue__num" aria-hidden="true">{clue.n}</div>
+                <div>
+                    <p class="clue__label">{clue.label}</p>
+                    <p class="clue__hint">{clue.hint}</p>
+                </div>
+                <div class="clue__action">
+                    <button
+                        type="button"
+                        class="reveal-btn"
+                        data-reveal
+                        aria-expanded="false"
+                        aria-disabled={locked ? "true" : undefined}
+                        aria-label={locked ? lockedAria(clue.n) : undefined}
+                    >
+                        <span class="ico ico--eye" set:html={eyeSvg} /><span class="ico ico--lock" set:html={lockSvg} /><span data-label>{locked ? "Locked" : revealLabel(clue.kind)}</span>
+                    </button>
+                </div>
+                {clue.kind === "answer" && (
+                    <div class="clue__ph" aria-hidden="true">
+                        <span class="tiles">{blanks.map(() => <span class="tile tile--grey" />)}</span>
+                    </div>
+                )}
+                {clue.api ? (
+                    <div class="clue__body" data-clue-body></div>
+                ) : (
+                    <div class="clue__body">
+                        <p class="clue__text">{clue.text}</p>
+                        {clue.tiles && (
+                            <p>
+                                <Tiles tiles={clue.tiles} label={`Clue ${clue.n} letters`} />
+                            </p>
+                        )}
+                    </div>
+                )}
+            </article>
+        );
+    })}
 
     <p class="ladder-progress" data-progress aria-live="polite">
-        0 of {total} {noun}s revealed. Each one makes the next guess easier, and nothing is spoiled until you ask.
+        0 of {total} {noun}s revealed — next: {noun} {first}. Nothing is spoiled until you ask.
     </p>
 </div>
 
@@ -85,7 +120,18 @@ const plusSvg = icons.eye;
     .ladder-progress {
         font-size: 0.875rem;
         color: var(--color-muted);
-        padding-top: var(--s1);
+        padding-top: 4px;
+    }
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
     }
 </style>
 
@@ -110,16 +156,88 @@ const plusSvg = icons.eye;
         const total = Number(ladder.dataset.total || "0");
         const apiUrl = ladder.dataset.apiUrl || "";
         const noun = ladder.dataset.noun || "clue";
+        const Noun = noun.charAt(0).toUpperCase() + noun.slice(1);
         const progress = ladder.querySelector<HTMLElement>("[data-progress]");
-        const opened = new Set<string>();
+        const stripTiles = Array.from(ladder.querySelectorAll<HTMLElement>("[data-strip] .tile"));
+        const stripDesc = ladder.querySelector<HTMLElement>("[data-strip-desc]");
+        const cards = Array.from(ladder.querySelectorAll<HTMLElement>("[data-clue]"));
+        // Every step the reader has ever revealed. Steps unlock in order, so
+        // the next step is the first card not in this set; hiding a step
+        // keeps it here, so nothing after it re-locks.
+        const revealed = new Set<string>();
         const payloads = new Map<string, Promise<any>>();
 
+        const label = (btn: HTMLButtonElement, text: string) => {
+            const el = btn.querySelector<HTMLElement>("[data-label]");
+            if (el) el.textContent = text;
+        };
+        const revealText = (card: HTMLElement) =>
+            card.dataset.kind === "answer" ? "Reveal the answer" : `Reveal ${noun}`;
+
+        function nextCard(): HTMLElement | undefined {
+            return cards.find((c) => !revealed.has(c.dataset.clue || ""));
+        }
+
+        function updateLocks() {
+            const next = nextCard();
+            const nextIdx = next ? cards.indexOf(next) : cards.length;
+            cards.forEach((card, i) => {
+                const btn = card.querySelector<HTMLButtonElement>("[data-reveal]");
+                if (!btn) return;
+                const locked = i > nextIdx;
+                card.classList.toggle("is-locked", locked);
+                card.classList.toggle("is-next", i === nextIdx);
+                if (locked) {
+                    btn.setAttribute("aria-disabled", "true");
+                    const prev = cards[i - 1]?.dataset.clue || "";
+                    btn.setAttribute("aria-label", `${Noun} ${card.dataset.clue} locked. Reveal ${noun} ${prev} first.`);
+                    label(btn, "Locked");
+                } else if (btn.getAttribute("aria-disabled") === "true") {
+                    btn.removeAttribute("aria-disabled");
+                    btn.removeAttribute("aria-label");
+                    label(btn, revealText(card));
+                }
+            });
+        }
+
         function updateProgress() {
-            if (progress) {
-                progress.textContent =
-                    opened.size === 0
-                        ? `0 of ${total} ${noun}s revealed. Each one makes the next guess easier, and nothing is spoiled until you ask.`
-                        : `${opened.size} of ${total} ${noun}s revealed.`;
+            if (!progress) return;
+            const next = nextCard();
+            const tail = next
+                ? next.dataset.kind === "answer"
+                    ? " — next: the answer."
+                    : ` — next: ${noun} ${next.dataset.clue}.`
+                : ".";
+            progress.textContent = `${revealed.size} of ${total} ${noun}s revealed${tail}`;
+        }
+
+        // The strip mirrors the green tiles of the clues that are open now;
+        // its letters come only from clue content already on the page.
+        function updateStrip() {
+            const letters: string[] = ["", "", "", "", ""];
+            cards.forEach((card) => {
+                if (!card.classList.contains("is-open")) return;
+                const tiles = card.querySelectorAll<HTMLElement>(".clue__body .tiles .tile");
+                tiles.forEach((t, i) => {
+                    if (i < 5 && t.classList.contains("tile--green")) letters[i] = (t.textContent || "").trim();
+                });
+            });
+            stripTiles.forEach((t, i) => {
+                const had = t.textContent;
+                const letter = letters[i] || "";
+                t.textContent = letter;
+                t.classList.toggle("tile--green", !!letter);
+                if (letter && letter !== had) {
+                    t.classList.remove("tile--flip");
+                    void t.offsetWidth;
+                    t.classList.add("tile--flip");
+                }
+            });
+            if (stripDesc) {
+                const known = letters
+                    .map((l, i) => (l ? `letter ${i + 1} is ${l}` : ""))
+                    .filter(Boolean);
+                stripDesc.textContent = known.length ? `${known.join(", ")}.` : "No letters revealed yet.";
             }
         }
 
@@ -155,7 +273,7 @@ const plusSvg = icons.eye;
             body.dataset.populated = "1";
         }
 
-        ladder.querySelectorAll<HTMLElement>("[data-clue]").forEach((card) => {
+        cards.forEach((card) => {
             const btn = card.querySelector<HTMLButtonElement>("[data-reveal]");
             if (!btn) return;
             const body = card.querySelector<HTMLElement>(".clue__body");
@@ -164,25 +282,27 @@ const plusSvg = icons.eye;
             let armed = false;
 
             btn.addEventListener("click", async () => {
+                if (btn.getAttribute("aria-disabled") === "true") return;
+
                 if (card.classList.contains("is-open")) {
                     card.classList.remove("is-open");
                     btn.setAttribute("aria-expanded", "false");
-                    opened.delete(clueNum);
-                    updateProgress();
+                    armed = false;
+                    label(btn, revealText(card));
+                    updateStrip();
                     return;
                 }
 
                 // The answer step needs a second, deliberate tap.
                 if (isAnswer && !armed) {
                     armed = true;
-                    btn.lastChild!.textContent = " Are you sure? Show it";
+                    label(btn, "Are you sure? Show it");
                     return;
                 }
 
                 if (body && card.dataset.api === "1" && !body.dataset.populated) {
-                    const original = btn.innerHTML;
                     btn.disabled = true;
-                    btn.lastChild!.textContent = " Loading…";
+                    label(btn, "Loading…");
                     try {
                         const payload = await fetchPayload(clueNum);
                         const clueData = (payload.clues || []).find(
@@ -192,7 +312,7 @@ const plusSvg = icons.eye;
                         populate(clueData, body);
                     } catch {
                         btn.disabled = false;
-                        btn.innerHTML = original;
+                        label(btn, revealText(card));
                         armed = false;
                         if (progress) progress.textContent = `That ${noun} could not be loaded. Check your connection and try again.`;
                         return;
@@ -202,12 +322,14 @@ const plusSvg = icons.eye;
 
                 card.classList.add("is-open");
                 btn.setAttribute("aria-expanded", "true");
-                btn.childNodes.forEach((node) => {
-                    if (node.nodeType === Node.TEXT_NODE) node.textContent = " Hide";
-                });
-                opened.add(clueNum);
+                label(btn, "Hide");
+                revealed.add(clueNum);
+                updateLocks();
+                updateStrip();
                 updateProgress();
             });
         });
+
+        updateLocks();
     });
 </script>

@@ -38,6 +38,10 @@
     --s6: 3rem;    /* 48 */
     --s8: 4rem;    /* 64 */
     --header-h: 56px;
+    /* Card padding, ~30% tighter than the old 24px / 32px insets. */
+    --pad-card: 1rem;          /* was 1.5rem */
+    --pad-card-lg: 1.375rem;   /* was 2rem */
+    --pad-card-lg-m: 1rem 0.75rem; /* phones; was 1.5rem 1rem */
     color-scheme: dark;
 }
 
@@ -222,6 +226,8 @@ img, svg, video { max-width: 100%; }
     border-radius: 8px;
 }
 
+.card--pad { padding: var(--pad-card); }
+
 .btn {
     display: inline-flex;
     align-items: center;
@@ -285,8 +291,9 @@ img, svg, video { max-width: 100%; }
     column-gap: var(--s2);
     row-gap: var(--s1);
     align-items: center;
-    padding: var(--s1) var(--s2);
-    min-height: 64px;
+    /* ~30% tighter than the old 8px / 16px inset. */
+    padding: 6px 12px;
+    min-height: 56px;
 }
 
 /* Step number as a tile: grey until revealed, green once open. */
@@ -326,7 +333,7 @@ img, svg, video { max-width: 100%; }
 .clue__body {
     grid-column: 2 / -1;
     display: none;
-    padding-bottom: var(--s1);
+    padding-bottom: 6px;
 }
 
 .clue.is-open .clue__body {
@@ -351,7 +358,8 @@ img, svg, video { max-width: 100%; }
     align-items: center;
     justify-content: center;
     gap: var(--s1);
-    min-height: 40px;
+    min-height: 44px;
+    min-width: 7.5rem;
     padding: 0 var(--s2);
     border: 1px solid var(--color-hairline);
     border-radius: 6px;
@@ -371,6 +379,70 @@ img, svg, video { max-width: 100%; }
 .clue--answer .reveal-btn { border-color: var(--color-yellow); }
 .clue.is-open .reveal-btn { background: transparent; color: var(--color-muted); }
 .reveal-btn[disabled] { opacity: 0.55; cursor: wait; }
+
+/* Eye icon on an available step, lock icon on a locked one. */
+.reveal-btn .ico { display: inline-flex; }
+.reveal-btn .ico--lock { display: none; }
+
+/* Stepped reveal: steps unlock in order. A locked step is dimmed, its
+   number tile dashed, its button inert (aria-disabled) and labelled. */
+.clue.is-locked .clue__num {
+    border-style: dashed;
+    color: var(--color-muted);
+}
+.clue.is-locked .clue__label,
+.clue.is-locked .clue__hint { opacity: 0.55; }
+.clue.is-locked { background: var(--color-paper); }
+.reveal-btn[aria-disabled="true"],
+.reveal-btn[aria-disabled="true"]:hover {
+    background: transparent;
+    border-color: var(--color-hairline);
+    border-style: dashed;
+    color: var(--color-muted);
+    cursor: not-allowed;
+}
+.reveal-btn[aria-disabled="true"] .ico--eye { display: none; }
+.reveal-btn[aria-disabled="true"] .ico--lock { display: inline-flex; }
+
+/* The next step to take: its number tile gets a lighter edge. */
+.clue.is-next .clue__num { border-color: var(--color-muted); }
+.clue--answer.is-next .clue__num { border-color: var(--color-yellow); }
+
+/* Answer gate: five blurred grey tiles with no letters in them. */
+.clue__ph {
+    grid-column: 2 / -1;
+    padding-bottom: 6px;
+}
+.clue__ph .tile {
+    filter: blur(1.5px);
+    opacity: 0.8;
+}
+.clue.is-open .clue__ph { display: none; }
+
+/* "Your word so far": a persistent five-tile strip at the top of the
+   ladder, filled only from clues the reader has opened. */
+.ladder-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s1) var(--s2);
+    padding: 6px 12px;
+    border: 1px solid var(--color-hairline);
+    border-radius: 8px;
+}
+.ladder-strip__label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+.ladder-strip .tile {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+}
 
 /* ---------- Difficulty meter ---------- */
 
@@ -405,18 +477,33 @@ img, svg, video { max-width: 100%; }
 .faq-item summary {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--s2);
-    padding: var(--s1) 0;
+    padding: 12px 0;
     cursor: pointer;
     font-weight: 600;
     font-size: 1rem;
-    line-height: 1.4;
+    line-height: 1.5;
     list-style: none;
-    min-height: 56px;
+    min-height: 48px;
+    max-width: 62ch;
+    border-radius: 4px;
 }
 
 .faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+}
+
+/* Chevron sits on the first line of the question (1rem x 1.5 = 24px). */
+.faq-item summary > span:last-child {
+    display: inline-flex;
+    align-items: center;
+    height: 1.5em;
+    flex: none;
+}
 
 .faq-item summary svg {
     width: 20px; height: 20px; flex: none;
@@ -428,9 +515,10 @@ img, svg, video { max-width: 100%; }
 
 .faq-item .faq-a {
     padding: 0 0 var(--s2);
-    color: var(--color-muted);
-    line-height: 1.7;
-    max-width: 68ch;
+    color: var(--color-ink);
+    font-size: 0.9688rem;
+    line-height: 1.65;
+    max-width: 62ch;
 }
 
 /* ---------- Article / prose ---------- */
@@ -574,9 +662,11 @@ img, svg, video { max-width: 100%; }
 /* Narrow phones: the reveal button may wrap its label rather than squeeze
    the step text; tiles shrink so five always fit a 360px row. */
 @media (max-width: 420px) {
-    .clue { column-gap: 12px; padding: var(--s1) 12px; }
-    .reveal-btn { white-space: normal; max-width: 8.5rem; padding: 0 12px; text-align: center; }
-    .reveal-btn svg { display: none; }
+    .clue { column-gap: 10px; padding: 6px 10px; }
+    .reveal-btn { white-space: normal; min-width: 6.5rem; max-width: 8.5rem; padding: 0 10px; text-align: center; }
+    .reveal-btn .ico--eye svg { display: none; }
+    .reveal-btn .ico--lock svg { width: 14px; height: 14px; }
+    .ladder-strip { padding: 6px 10px; }
     .tile { width: 2.25rem; height: 2.25rem; font-size: 1.125rem; }
     .tile--sm { width: 1.5rem; height: 1.5rem; font-size: 0.8125rem; }
     .tile--lg { width: 2.75rem; height: 2.75rem; font-size: 1.375rem; }

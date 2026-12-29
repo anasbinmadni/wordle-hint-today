@@ -32,10 +32,6 @@ const faqItems = today
               q: "Does this page ever show the answer?",
               a: "No. The clue-only page loads its clues from a version of our daily data that excludes the answer entirely. If you decide you do want it, the answer page has it stated plainly.",
           },
-          {
-              q: "What is the difference between a hint and a clue here?",
-              a: "Nothing in substance — players search for both words. This page gathers the clue phrasings: clue only, first letter, last letter and letter pattern, without the final reveal.",
-          },
       ]
     : [];
 
@@ -66,49 +62,48 @@ const webPageSchema = today
     <div class="wrap page-top">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Today's Wordle Clue" }]} />
 
-        <header>
-            <p class="kicker">Clue only{today ? ` · ${dateLabel} · Puzzle #${num}` : ""}</p>
-            <h1 class="title">Today's Wordle Clue</h1>
-            {today && (
-                <p class="lede instant-answer" style="max-width:62ch">
-                    Today's Wordle clue for puzzle #{num} ({shortDate(today.apiDate)}): a {today.analysis.difficultyLabel.toLowerCase()} word
-                    ({today.analysis.difficultyScore}/10) with {today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}.
-                    Tap clue 2 for the first letter, then clue 3 for the last. The answer is never
-                    on this page, not even hidden in the code.
-                </p>
-            )}
-        </header>
+        <!-- Same compact-head pattern as the homepage: on phones the header
+             flattens so the full instant answer sits below the ladder and a
+             two-line summary stays on top. One copy of the sentence. -->
+        <div class="top">
+            <header class="clue-head">
+                <p class="kicker">Clue only{today ? ` · ${dateLabel} · Puzzle #${num}` : ""}</p>
+                <h1 class="title clue-head__title">Today's Wordle Clue</h1>
+                {today && (
+                    <p class="clue-head__short" aria-hidden="true">
+                        Rated {today.analysis.difficultyLabel} ({today.analysis.difficultyScore}/10) ·
+                        {" "}{today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}. The answer is never on this page.
+                    </p>
+                )}
+                {today && (
+                    <p class="lede instant-answer clue-head__lede">
+                        Today's Wordle clue for puzzle #{num} ({shortDate(today.apiDate)}): a {today.analysis.difficultyLabel.toLowerCase()} word
+                        ({today.analysis.difficultyScore}/10) with {today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}.
+                        Tap clue 2 for the first letter, then clue 3 for the last. The answer is never
+                        on this page, not even hidden in the code.
+                    </p>
+                )}
+            </header>
 
-        {today ? (
-            <>
-                <section aria-label="Today's clues" style="margin-top:2rem;max-width:820px">
+            {today && (
+                <section class="clue-tool" aria-label="Today's clues">
                     <ClueLadder ssrClues={ssrClues} apiClues={apiClues} apiUrl="/api/today?clues=1" id="clue-ladder" />
                 </section>
+            )}
+        </div>
 
-                <div class="reading">
-                    <section class="section">
-                        <h2 class="h2">How to use a clue without spoiling the game</h2>
-                        <p class="body-text">
-                            Take one clue at a time. The first-letter clue alone settles most
-                            boards: with the opening letter fixed and the vowel count known, a
-                            strong second guess usually narrows the field to a handful of words.
-                            If you are working from letters already on your board, the
-                            <a href="/wordle-solver"> wordle clue solver</a> takes your green,
-                            yellow and grey letters and lists what still fits.
-                        </p>
-                        <p class="body-text">
-                            Changed your mind and want the solution after all? It lives on the
-                            <a href="/today-wordle-answer"> today's Wordle answer</a> page, kept
-                            separate on purpose. Or take the full six-step
-                            <a href="/"> hint ladder</a>, which ends with an answer step behind a
-                            confirmation.
-                        </p>
-                    </section>
+        {today ? (
+            <div class="reading">
+                <p class="clue-note">
+                    One clue at a time: the first letter alone settles most boards. Working from your
+                    own board? The <a href="/wordle-solver">wordle clue solver</a> lists what still fits.
+                    Want the solution after all? See <a href="/today-wordle-answer">today's Wordle answer</a>,
+                    or take the full six-step <a href="/">hint ladder</a>.
+                </p>
 
-                    <hr class="rule" />
-                    <FAQ items={faqItems} />
-                </div>
-            </>
+                <hr class="rule" />
+                <FAQ items={faqItems} />
+            </div>
         ) : (
             <section class="card" style="padding:var(--s3);margin:var(--s4) 0">
                 <h2 class="h2">Today's clues are on their way</h2>
@@ -119,4 +114,30 @@ const webPageSchema = today
 </Layout>
 
 <style>
+    .clue-head__lede { max-width: 62ch; }
+    .clue-head__short { display: none; }
+    .clue-tool { margin-top: var(--s4); max-width: 820px; }
+    .clue-note {
+        margin: var(--s3) 0;
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: var(--color-muted);
+    }
+    .clue-note a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
+    .clue-note a:hover { text-decoration-color: var(--color-ink); }
+
+    @media (max-width: 640px) {
+        .top { display: flex; flex-direction: column; }
+        .clue-head { display: contents; }
+        .clue-head__title { font-size: 1.5rem; margin: 4px 0 6px; }
+        .clue-head__short {
+            display: block;
+            font-size: 0.9375rem;
+            line-height: 1.45;
+            color: var(--color-muted);
+            max-width: 40ch;
+        }
+        .clue-tool { order: 1; margin-top: var(--s2); }
+        .clue-head__lede { order: 2; font-size: 1rem; margin-top: var(--s2); }
+    }
 </style>

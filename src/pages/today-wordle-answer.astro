@@ -151,7 +151,7 @@ const faqItems = today
                 </div>
             </>
         ) : (
-            <section class="card" style="padding:var(--s3);margin-bottom:var(--s4)">
+            <section class="card card--pad" style="margin-bottom:var(--s4)">
                 <h2 class="h2">Today's answer is not available yet</h2>
                 <p class="body-text">The new puzzle's answer has not been published. Yesterday's and all earlier answers are in the <a href="/past-answers">archive</a>.</p>
             </section>
@@ -162,7 +162,7 @@ const faqItems = today
 <style>
     .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-muted); display: block; margin-bottom: 0.25rem; }
 
-    .answer-card { margin-top: 2rem; padding: 2rem 2rem; max-width: 760px; }
+    .answer-card { margin-top: 2rem; padding: var(--pad-card-lg); max-width: 760px; }
     .direct-answer { font-size: 1.35rem; line-height: 1.55; margin: 1rem 0 1.5rem; max-width: 34ch; }
     .direct-answer strong { letter-spacing: 0.08em; }
     .answer-meta {
@@ -171,7 +171,7 @@ const faqItems = today
     }
     .answer-meta p { font-size: 0.98rem; }
     @media (max-width: 700px) {
-        .answer-card { padding: 1.5rem 1rem; }
+        .answer-card { padding: var(--pad-card-lg-m); }
         .answer-meta { grid-template-columns: 1fr; gap: 1rem; }
     }
 </style>

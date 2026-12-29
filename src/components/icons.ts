@@ -13,5 +13,6 @@ export const icons = {
     chevronRight: svg(`<path d="m9 18 6-6-6-6"/>`),
     arrowRight: svg(`<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>`),
     menu: svg(`<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>`),
+    lock: svg(`<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`),
     x: svg(`<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`),
 };

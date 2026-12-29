@@ -84,10 +84,21 @@ const faqItems = today
     {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
 
     <div class="wrap">
+        <!-- Head + tool share one container: on phones the head flattens
+             (display:contents) so the full instant answer can sit below the
+             ladder while a two-line summary stays on top. One copy of the
+             sentence in the DOM; desktop order is unchanged. -->
+        <div class="top">
         <!-- Masthead story head -->
         <section class="head">
             <p class="kicker">The daily Wordle hint · <time datetime={today?.apiDate}>{dateLabel}</time></p>
             <h1 class="head__title">Today's Wordle Hint</h1>
+            {today && (
+                <p class="head__short" aria-hidden="true">
+                    Puzzle #{num} · rated {today.analysis.difficultyLabel} ({today.analysis.difficultyScore}/10) ·
+                    {" "}{today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}. One hint at a time.
+                </p>
+            )}
             {today ? (
                 <p class="lede head__lede instant-answer">
                     Today's Wordle hint for puzzle #{num} ({shortDate(today.apiDate)}): it rates
@@ -104,7 +115,7 @@ const faqItems = today
             )}
         </section>
 
-        {today ? (
+        {today && (
             <>
                 <!-- At a glance: spoiler-safe facts only (no letters; the first letter is hint 2) -->
                 <section class="glance" aria-label="Today's Wordle at a glance">
@@ -136,7 +147,12 @@ const faqItems = today
                     <!-- Return-visit hook: filled in the browser (cached HTML must never show a stale time). Height reserved: no layout shift. -->
                     <p class="next-puzzle" data-next-puzzle></p>
                 </section>
+            </>
+        )}
+        </div>
 
+        {today ? (
+            <>
                 {yesterday && (
                     <section class="yesterday" aria-label="Yesterday's answer">
                         <h2 class="yesterday__h">Yesterday's answer</h2>
@@ -226,7 +242,7 @@ const faqItems = today
                 </section>
             </>
         ) : (
-            <section class="card" style="padding:var(--s3);margin:var(--s4) 0">
+            <section class="card card--pad" style="margin:var(--s4) 0">
                 <h2 class="h2">Today's puzzle is on its way</h2>
                 <p class="body-text">
                     The new day's clues are not available just yet. In the meantime, browse the
@@ -261,6 +277,7 @@ const faqItems = today
     .head { padding-top: var(--s4); }
     .head__title { font-size: 2.25rem; line-height: 1.15; font-weight: 700; margin: var(--s1) 0 var(--s2); }
     .head__lede { max-width: 62ch; }
+    .head__short { display: none; }
 
     /* At a glance: a quiet stat row, not a card. */
     .glance {
@@ -310,9 +327,22 @@ const faqItems = today
     .hint-steps li::marker { color: var(--color-muted); }
 
     @media (max-width: 640px) {
-        .head { padding-top: var(--s3); }
-        .head__title { font-size: 1.875rem; }
-        .head__lede { font-size: 1rem; }
+        /* Compact head: kicker, small H1, a two-line summary, then the
+           ladder. The full instant answer moves below the tool. */
+        .top { display: flex; flex-direction: column; padding-top: var(--s2); }
+        .head { display: contents; }
+        .head__title { font-size: 1.5rem; margin: 4px 0 6px; }
+        .head__short {
+            display: block;
+            font-size: 0.9375rem;
+            line-height: 1.45;
+            color: var(--color-muted);
+            max-width: 40ch;
+        }
+        .ladder-wrap { order: 1; margin-top: var(--s2); }
+        .head__lede { order: 2; font-size: 1rem; margin-top: var(--s2); }
+        /* Without today's data there is no short line: keep the lede up top. */
+        .head__lede:not(.instant-answer) { order: 0; margin-top: 0; }
         /* The instant answer above already states puzzle, date, rating and
            vowels; on phones the glance row would only push the ladder
            below the fold. */

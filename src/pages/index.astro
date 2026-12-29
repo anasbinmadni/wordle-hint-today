@@ -77,7 +77,9 @@ const faqItems = today
 
 <Layout
     title={today ? `Wordle Hint Today — ${shortDate(today.apiDate)} | Puzzle #${num}` : "Wordle Hint Today — Daily Hints, Spoiler-Free"}
-    description="Today's Wordle hint in six steps: difficulty, vowels, first letter, pattern and, only if you ask, the answer. Spoiler-free, updated daily."
+    description={today
+        ? `Wordle hint today, puzzle #${num} (${shortDate(today.apiDate)}): difficulty, vowels, first letter and letter pattern in six spoiler-free steps. One hint at a time.`
+        : "Wordle hint today: difficulty, vowel count, first letter and letter pattern in six spoiler-free steps. Reveal one hint at a time, updated daily."}
 >
     {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
 

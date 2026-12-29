@@ -61,11 +61,11 @@ const faqItems = today
     ? [
           {
               q: "What is today's Wordle hint?",
-              a: `Today's Wordle hint for puzzle #${num} (${dateLabel}): the answer starts with ${today.analysis.firstLetter}, contains ${today.analysis.vowels} vowel${today.analysis.vowels === 1 ? "" : "s"}, and is rated ${today.analysis.difficultyLabel} (${today.analysis.difficultyScore}/10). Work through the hint ladder above for more, one step at a time.`,
+              a: `Today's Wordle hint for puzzle #${num} (${dateLabel}): the answer contains ${today.analysis.vowels} vowel${today.analysis.vowels === 1 ? "" : "s"} and is rated ${today.analysis.difficultyLabel} (${today.analysis.difficultyScore}/10). The first letter is hint 2 in the ladder above — reveal it only when you want it.`,
           },
           {
               q: "How can I get a Wordle hint without spoilers?",
-              a: "Use the hints in order and stop as soon as you have enough. The first two (difficulty and vowels, then the first letter) are gentle. Later hints and the answer load only when you tap to reveal them; they are not in the page until then. If you never want the answer within reach, use the clue-only page instead.",
+              a: "Use the hints in order and stop as soon as you have enough. Only hint 1 (difficulty and vowel count, no letters) is in the page when it loads. The first letter (hint 2), every later hint and the answer load only when you tap to reveal them; they are not in the page until then. If you never want the answer within reach, use the clue-only page instead.",
           },
           {
               q: "What time does the new Wordle puzzle come out?",
@@ -173,8 +173,9 @@ const faqItems = today
                     <p class="body-text">
                         There is one answer each day, and most of us need far less than a full
                         reveal. So the hints come in the order that keeps the game yours: the
-                        gentlest first, the answer last. Only the first two hints are in this
-                        page when it loads. Each later hint is fetched the moment you tap for it,
+                        gentlest first, the answer last. Only hint 1 (difficulty and vowel count, no
+                        letters) is in this page when it loads. The first letter and each
+                        later hint are fetched the moment you tap for it,
                         so a stray scroll can never show you more than you asked for.
                     </p>
                     <ol class="hint-steps">

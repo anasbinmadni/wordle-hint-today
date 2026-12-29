@@ -128,10 +128,10 @@ export interface Clue {
 }
 
 /**
- * The six-step progressive clue ladder. Clues 1-2 are the spoiler-safe
- * facts the plan allows in initial HTML (vowel count, first letter,
- * difficulty). Clues 3-6 and the answer are delivered by /api/today only
- * after a reader asks for them.
+ * The six-step progressive clue ladder. Only clue 1 (difficulty and vowel
+ * count, no letters) is allowed in initial HTML. Clues 2-6 (first letter
+ * onward) and the answer are delivered by /api/today only after a reader
+ * asks for them.
  */
 export function buildClues(a: WordAnalysis): Clue[] {
     const patternTiles = a.letters.map((letter, i) => {
@@ -145,7 +145,7 @@ export function buildClues(a: WordAnalysis): Clue[] {
             n: 1,
             label: "How hard is it?",
             hint: "Difficulty and vowel count — no letters yet.",
-            text: `Today's puzzle is rated ${a.difficultyLabel} (${a.difficultyScore}/10) and the answer contains ${a.vowels} vowel${a.vowels === 1 ? "" : "s"}${a.vowelList.length ? ` (${a.vowelList.join(", ")})` : ""}.`,
+            text: `Today's puzzle is rated ${a.difficultyLabel} (${a.difficultyScore}/10) and the answer contains ${a.vowels} vowel${a.vowels === 1 ? "" : "s"}.`,
             delivery: "ssr",
             kind: "text",
         },
@@ -154,7 +154,7 @@ export function buildClues(a: WordAnalysis): Clue[] {
             label: "First letter",
             hint: "The letter the answer starts with.",
             text: `The answer starts with the letter ${a.firstLetter}.`,
-            delivery: "ssr",
+            delivery: "api",
             kind: "tiles",
             tiles: [
                 { letter: a.firstLetter, state: "green" },

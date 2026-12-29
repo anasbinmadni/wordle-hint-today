@@ -1,16 +1,14 @@
 ---
-interface Props {
-    puzzleNumber?: number;
-    dateLabel?: string;
-}
+import { icons } from "./icons";
 
-const { puzzleNumber, dateLabel } = Astro.props;
-
-const nav = [
+const primary = [
     { href: "/", label: "Today's Hint" },
     { href: "/today-wordle-answer", label: "Answer" },
     { href: "/today-wordle-clue", label: "Clue" },
     { href: "/wordle-solver", label: "Solver" },
+];
+
+const secondary = [
     { href: "/past-answers", label: "Past Answers" },
     { href: "/today-wordle-difficulty", label: "Difficulty" },
     { href: "/blog", label: "Guides" },
@@ -19,126 +17,196 @@ const nav = [
 const path = Astro.url.pathname.replace(/\.html$/, ""); // prerendered pages build as /about.html
 const isActive = (href: string) =>
     href === "/" ? path === "/" : path.startsWith(href);
+const secondaryActive = secondary.some((item) => isActive(item.href));
 ---
 
 <header class="masthead">
     <div class="wrap masthead__inner">
         <a href="/" class="wordmark" aria-label="Wordle Hint Today — home">
-            <svg class="wordmark__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-                <rect width="64" height="64" rx="14" fill="#1B2540" />
-                <rect x="10" y="40" width="13" height="13" rx="2.5" fill="#FAF8F3" fill-opacity="0.55" />
-                <rect x="25.5" y="25.5" width="13" height="13" rx="2.5" fill="#FAF8F3" fill-opacity="0.85" />
-                <rect x="41" y="11" width="13" height="13" rx="2.5" fill="#C9AE52" />
+            <svg class="wordmark__mark" viewBox="0 0 34 10" aria-hidden="true" focusable="false">
+                <rect x="0" y="0" width="10" height="10" rx="1" fill="#3A3A3C" />
+                <rect x="12" y="0" width="10" height="10" rx="1" fill="#B59F3B" />
+                <rect x="24" y="0" width="10" height="10" rx="1" fill="#538D4E" />
             </svg>
-            <span class="wordmark__text">Wordle Hint <em>Today</em></span>
+            <span class="wordmark__text">Wordle Hint Today</span>
         </a>
-        {(dateLabel || puzzleNumber) && (
-            <p class="masthead__meta">
-                {dateLabel}
-                {puzzleNumber ? <span class="masthead__dot" aria-hidden="true">·</span> : null}
-                {puzzleNumber ? `Puzzle #${puzzleNumber}` : null}
-            </p>
-        )}
+
+        <nav class="nav" aria-label="Main">
+            <ul class="nav__primary">
+                {primary.map((item) => (
+                    <li>
+                        <a href={item.href} class:list={["navlink", isActive(item.href) && "navlink--active"]} aria-current={isActive(item.href) ? "page" : undefined}>
+                            {item.label}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+            <details class="nav__more" data-nav-menu>
+                <summary class:list={["navlink", "nav__toggle", secondaryActive && "navlink--active"]}>
+                    <span class="nav__toggle-desk">More</span>
+                    <span class="nav__toggle-desk nav__chev" set:html={icons.chevronDown} />
+                    <span class="nav__toggle-mob nav__icon nav__icon--open" set:html={icons.menu} />
+                    <span class="nav__toggle-mob nav__icon nav__icon--close" set:html={icons.x} />
+                    <span class="sr-only">menu</span>
+                </summary>
+                <ul class="nav__panel">
+                    {primary.map((item) => (
+                        <li class="nav__mob-only">
+                            <a href={item.href} class:list={["panel-link", isActive(item.href) && "panel-link--active"]} aria-current={isActive(item.href) ? "page" : undefined}>
+                                {item.label}
+                            </a>
+                        </li>
+                    ))}
+                    {secondary.map((item) => (
+                        <li>
+                            <a href={item.href} class:list={["panel-link", isActive(item.href) && "panel-link--active"]} aria-current={isActive(item.href) ? "page" : undefined}>
+                                {item.label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </details>
+        </nav>
     </div>
-    <nav class="wrap masthead__nav" aria-label="Main">
-        {nav.map((item) => (
-            <a href={item.href} class:list={["navlink", isActive(item.href) && "navlink--active"]} aria-current={isActive(item.href) ? "page" : undefined}>
-                {item.label}
-            </a>
-        ))}
-    </nav>
 </header>
+
+<script>
+    // Close the menu on outside click or Escape (it works without JS too).
+    const menu = document.querySelector<HTMLDetailsElement>("[data-nav-menu]");
+    if (menu) {
+        document.addEventListener("click", (e) => {
+            if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && menu.open) {
+                menu.open = false;
+                menu.querySelector("summary")?.focus();
+            }
+        });
+    }
+</script>
 
 <style>
     .masthead {
         position: sticky;
         top: 0;
         z-index: 50;
+        height: var(--header-h);
         background: var(--color-paper);
         border-bottom: 1px solid var(--color-hairline);
     }
 
     .masthead__inner {
+        height: 100%;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
-        padding-top: 0.85rem;
-        padding-bottom: 0.85rem;
+        gap: var(--s2);
     }
 
     .wordmark {
-        min-height: 44px;
+        min-height: 40px;
         display: inline-flex;
         align-items: center;
-        gap: 0.65rem;
+        gap: var(--s1);
         text-decoration: none;
         color: var(--color-ink);
+        flex: none;
     }
 
-    .wordmark__mark { width: 2rem; height: 2rem; flex: none; }
+    .wordmark__mark { width: 34px; height: 10px; flex: none; }
 
     .wordmark__text {
         font-family: var(--font-display);
-        font-weight: 600;
-        font-size: 1.45rem;
+        font-weight: 700;
+        font-size: 1.0625rem;
         letter-spacing: -0.01em;
         white-space: nowrap;
     }
 
-    .wordmark__text em {
-        font-style: normal;
-        font-weight: 500;
-        color: var(--color-navy);
-    }
-
-    .masthead__meta {
-        font-size: 0.78rem;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--color-muted);
-        text-align: right;
-        white-space: nowrap;
-    }
-
-    .masthead__dot { margin: 0 0.4rem; color: var(--color-gold); }
-
-    .masthead__nav {
+    .nav {
         display: flex;
-        gap: 0.25rem;
-        overflow-x: auto;
-        scrollbar-width: none;
-        border-top: 1px solid var(--color-hairline);
-        padding-top: 0.35rem;
-        padding-bottom: 0.35rem;
+        align-items: center;
+        min-width: 0;
     }
 
-    .masthead__nav::-webkit-scrollbar { display: none; }
+    .nav ul { list-style: none; margin: 0; padding: 0; }
+
+    .nav__primary { display: flex; align-items: center; }
 
     .navlink {
-        padding: 0.45rem 0.8rem;
-        min-height: 44px;
         display: inline-flex;
         align-items: center;
-        font-size: 0.95rem;
+        gap: 4px;
+        min-height: 40px;
+        padding: 0 10px;
+        border-radius: 6px;
+        font-size: 0.875rem;
         font-weight: 500;
-        color: #3d3d3f;
+        color: var(--color-muted);
         text-decoration: none;
         white-space: nowrap;
-        border-bottom: 2px solid transparent;
+        cursor: pointer;
     }
 
-    .navlink:hover { color: var(--color-ink); }
+    .navlink:hover { color: var(--color-ink); background: var(--color-card); }
 
-    .navlink--active {
-        color: var(--color-navy);
-        border-bottom-color: var(--color-navy);
-        font-weight: 600;
+    .navlink--active { color: var(--color-ink); font-weight: 600; }
+
+    .nav__more { position: relative; }
+
+    .nav__toggle { list-style: none; }
+    .nav__toggle::-webkit-details-marker { display: none; }
+
+    .nav__chev { display: inline-flex; transition: transform 160ms ease; }
+    .nav__chev :global(svg) { width: 16px; height: 16px; display: block; }
+    .nav__more[open] .nav__chev { transform: rotate(180deg); }
+    .nav__icon :global(svg) { width: 22px; height: 22px; display: block; }
+
+    .nav__panel {
+        position: absolute;
+        right: 0;
+        top: calc(100% + var(--s1));
+        min-width: 200px;
+        padding: var(--s1);
+        background: var(--color-card);
+        border: 1px solid var(--color-hairline);
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
-    @media (max-width: 560px) {
-        .wordmark__text { font-size: 1.2rem; }
-        .masthead__meta { display: none; }
+    .panel-link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 6px;
+        font-size: 0.9375rem;
+        color: var(--color-ink);
+        text-decoration: none;
+    }
+
+    .panel-link:hover { background: var(--color-surface-2); }
+    .panel-link--active { font-weight: 600; box-shadow: inset 3px 0 0 var(--color-tile); }
+
+    .nav__toggle-mob,
+    .nav__mob-only { display: none; }
+    .nav__icon--close { display: none; }
+
+    .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* Phones and narrow tablets: wordmark + one menu button, nothing else. */
+    @media (max-width: 640px) {
+        .nav__primary,
+        .nav__toggle-desk { display: none; }
+        .nav__toggle-mob.nav__icon--open,
+        .nav__mob-only { display: block; }
+        .nav__toggle { width: 44px; height: 44px; justify-content: center; padding: 0; color: var(--color-ink); }
+        .nav__more[open] .nav__icon--open { display: none; }
+        .nav__more[open] .nav__icon--close { display: block; }
+        .nav__panel { right: calc(-1 * var(--s1)); width: min(280px, calc(100vw - var(--s4))); }
     }
 </style>

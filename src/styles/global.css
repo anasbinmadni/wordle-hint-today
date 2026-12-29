@@ -1,16 +1,7 @@
 @import "tailwindcss";
 
-/* Self-hosted fonts (latin subset, variable weight; SIL OFL 1.1, see
+/* Self-hosted font (latin subset, variable weight; SIL OFL 1.1, see
    /fonts/LICENSE.txt). No third-party font request, no extra DNS/TLS. */
-@font-face {
-    font-family: "Fraunces";
-    font-style: normal;
-    font-weight: 500 600;
-    font-display: swap;
-    src: url("/fonts/fraunces-latin.woff2") format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 @font-face {
     font-family: "Inter";
     font-style: normal;
@@ -21,61 +12,76 @@
 }
 
 @theme {
-    --color-paper: #FAF8F3;
-    --color-ink: #1A1A1B;
-    /* Brand chrome: deep navy + gold. Tile green/gold/grey are game-state
-       colours and appear only inside tiles. */
-    --color-navy: #1B2540;
-    --color-navy-deep: #121A30;
-    --color-gold-soft: #C9AE52; /* gold on navy (6.97:1) */
-    --color-muted: #66696B; /* secondary text on paper (5.21:1, AA) */
-    --color-tile: #538D4E;
-    --color-gold: #B59A3B;
-    --color-stone: #787C7E;
-    --color-hairline: #E5E0D2;
-    --color-card: #FFFFFF;
+    /* Neutral dark chrome. The only accents are the game's own tile states:
+       green (correct), yellow (present), grey (absent). */
+    --color-paper: #121213;     /* page background */
+    --color-card: #1A1A1B;      /* surface */
+    --color-surface-2: #242425; /* raised surface / hover */
+    --color-hairline: #3A3A3C;  /* borders */
+    --color-ink: #F8F8F8;       /* primary text */
+    --color-muted: #A8A8A8;     /* secondary text (7.9:1 on paper) */
+    --color-tile: #538D4E;      /* green */
+    --color-yellow: #B59F3B;    /* yellow */
+    --color-stone: #3A3A3C;     /* grey tile */
 
-    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* 8px spacing scale, used throughout. */
+:root {
+    --s1: 0.5rem;  /* 8 */
+    --s2: 1rem;    /* 16 */
+    --s3: 1.5rem;  /* 24 */
+    --s4: 2rem;    /* 32 */
+    --s5: 2.5rem;  /* 40 */
+    --s6: 3rem;    /* 48 */
+    --s8: 4rem;    /* 64 */
+    --header-h: 56px;
+    color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + var(--s2));
 }
 
 body {
     font-family: var(--font-sans);
     background: var(--color-paper);
     color: var(--color-ink);
-    font-size: 17px;
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;
 }
 
 h1, h2, h3, .font-display {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
 }
 
 ::selection {
-    background: #1B2540;
-    color: #FAF8F3;
+    background: var(--color-tile);
+    color: #fff;
 }
 
 a {
-    color: var(--color-navy);
+    color: var(--color-ink);
 }
+
+img, svg, video { max-width: 100%; }
 
 /* ---------- Layout helpers ---------- */
 
 .wrap {
-    max-width: 1120px;
+    max-width: calc(680px + 2 * var(--s3));
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: var(--s3);
 }
 
 .reading {
@@ -83,7 +89,7 @@ a {
 }
 
 .section {
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    padding-block: var(--s5);
 }
 
 .rule {
@@ -93,38 +99,70 @@ a {
 }
 
 .kicker {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-muted);
 }
 
 .lede {
-    font-size: 1.16rem;
-    line-height: 1.7;
-    color: #3d3d3f;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-ink);
 }
 
-/* ---------- Tiles (brand motif) ---------- */
+/* Shared page typography (was repeated per page). */
+.title {
+    font-size: 2.25rem;
+    line-height: 1.15;
+    font-weight: 700;
+    margin: var(--s1) 0 var(--s2);
+}
+
+.h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: var(--s2);
+}
+
+.body-text {
+    line-height: 1.7;
+    color: var(--color-ink);
+    margin-bottom: var(--s2);
+}
+
+.body-text a,
+.lede a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
+.body-text a:hover,
+.lede a:hover { text-decoration-color: var(--color-ink); }
+
+.page-top { padding-top: var(--s4); }
+
+.table-scroll { overflow-x: auto; }
+.nowrap { white-space: nowrap; }
+
+/* ---------- Tiles (game motif) ---------- */
 
 .tiles {
     display: inline-flex;
-    gap: 5px;
+    flex-wrap: wrap;
+    gap: 4px;
 }
 
 .tile {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    border-radius: 6px;
-    border: 2px solid #c9c2ae;
-    background: #fff;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 2px;
+    border: 2px solid var(--color-hairline);
+    background: transparent;
     font-family: var(--font-sans);
     font-weight: 700;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     line-height: 1;
     text-transform: uppercase;
     color: var(--color-ink);
@@ -136,9 +174,10 @@ a {
     color: #fff;
 }
 
+/* "gold" is the data layer's name for the present (yellow) state. */
 .tile--gold {
-    background: var(--color-gold);
-    border-color: var(--color-gold);
+    background: var(--color-yellow);
+    border-color: var(--color-yellow);
     color: #fff;
 }
 
@@ -149,17 +188,16 @@ a {
 }
 
 .tile--sm {
-    width: 1.55rem;
-    height: 1.55rem;
-    font-size: 0.82rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.8125rem;
     border-width: 1.5px;
-    border-radius: 4px;
 }
 
 .tile--lg {
-    width: 3.4rem;
-    height: 3.4rem;
-    font-size: 1.8rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.75rem;
 }
 
 .tile--blank {
@@ -181,32 +219,34 @@ a {
 .card {
     background: var(--color-card);
     border: 1px solid var(--color-hairline);
-    border-radius: 10px;
-    box-shadow: 0 1px 2px rgba(26, 26, 27, 0.04);
+    border-radius: 8px;
 }
 
 .btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    gap: var(--s1);
     min-height: 44px;
-    padding: 0.65rem 1.3rem;
-    border-radius: 8px;
+    padding: var(--s1) var(--s2);
+    border-radius: 6px;
     font-weight: 600;
-    font-size: 0.98rem;
+    font-size: 0.9375rem;
     text-decoration: none;
     transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
     cursor: pointer;
     border: 1px solid transparent;
 }
 
+.btn svg { width: 18px; height: 18px; flex: none; }
+
 .btn--primary {
-    background: var(--color-navy);
+    background: var(--color-tile);
     color: #fff;
 }
 
 .btn--primary:hover {
-    background: var(--color-navy-deep);
+    background: #477a43;
     color: #fff;
 }
 
@@ -216,59 +256,77 @@ a {
 }
 
 .btn--ink:hover {
-    background: #333334;
+    background: #d9d9d9;
     color: var(--color-paper);
 }
 
 .btn--ghost {
     background: transparent;
-    border-color: #c9c2ae;
+    border-color: var(--color-hairline);
     color: var(--color-ink);
 }
 
 .btn--ghost:hover {
-    border-color: var(--color-ink);
+    border-color: var(--color-muted);
+    background: var(--color-surface-2);
 }
 
-/* ---------- Clue ladder ---------- */
+/* ---------- Clue ladder (compact) ---------- */
 
 .ladder {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: var(--s1);
 }
 
 .clue {
     display: grid;
-    grid-template-columns: 3rem 1fr auto;
-    gap: 1rem;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    column-gap: var(--s2);
+    row-gap: var(--s1);
     align-items: center;
-    padding: 1.05rem 1.25rem;
+    padding: var(--s1) var(--s2);
+    min-height: 64px;
 }
 
+/* Step number as a tile: grey until revealed, green once open. */
 .clue__num {
-    font-family: var(--font-display);
-    font-size: 1.55rem;
-    font-weight: 600;
-    color: var(--color-gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 2px;
+    border: 2px solid var(--color-hairline);
+    font-size: 0.9375rem;
+    font-weight: 700;
     line-height: 1;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.clue.is-open .clue__num {
+    background: var(--color-tile);
+    border-color: var(--color-tile);
+    color: #fff;
 }
 
 .clue__label {
     font-weight: 600;
-    font-size: 1.02rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
 }
 
 .clue__hint {
     color: var(--color-muted);
-    font-size: 0.9rem;
-    margin-top: 0.1rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
 }
 
 .clue__body {
     grid-column: 2 / -1;
     display: none;
-    padding-top: 0.35rem;
+    padding-bottom: var(--s1);
 }
 
 .clue.is-open .clue__body {
@@ -276,41 +334,42 @@ a {
 }
 
 .clue__text {
-    font-size: 1.05rem;
+    font-size: 1rem;
     line-height: 1.6;
 }
 
-.clue--answer {
-    background: var(--color-navy);
-    border-color: var(--color-navy);
-    color: var(--color-paper);
-}
+.clue__body .tiles { margin-top: var(--s1); }
 
-.clue--answer .clue__label { color: var(--color-paper); }
-.clue--answer .clue__hint { color: #B9BCC8; }
-.clue--answer .clue__num { color: var(--color-gold-soft); }
+/* The answer step: same row, flagged with a yellow (caution) number tile. */
+.clue--answer .clue__num {
+    border-color: var(--color-yellow);
+    color: var(--color-yellow);
+}
 
 .reveal-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    min-height: 44px;
-    padding: 0.5rem 0.95rem;
-    border: 1px solid #c9c2ae;
-    border-radius: 999px;
-    background: #fff;
-    font-size: 0.9rem;
+    justify-content: center;
+    gap: var(--s1);
+    min-height: 40px;
+    padding: 0 var(--s2);
+    border: 1px solid var(--color-hairline);
+    border-radius: 6px;
+    background: var(--color-surface-2);
+    font: inherit;
+    font-size: 0.875rem;
     font-weight: 600;
+    line-height: 1.2;
     color: var(--color-ink);
     cursor: pointer;
     white-space: nowrap;
     transition: border-color 160ms ease, background 160ms ease;
 }
 
-.reveal-btn:hover { border-color: var(--color-ink); }
-.reveal-btn svg { width: 14px; height: 14px; flex: none; }
-.clue--answer .reveal-btn { background: transparent; color: var(--color-paper); border-color: #3A4668; }
-.clue--answer .reveal-btn:hover { border-color: var(--color-paper); }
+.reveal-btn:hover { border-color: var(--color-muted); background: #2e2e30; }
+.reveal-btn svg { width: 16px; height: 16px; flex: none; }
+.clue--answer .reveal-btn { border-color: var(--color-yellow); }
+.clue.is-open .reveal-btn { background: transparent; color: var(--color-muted); }
 .reveal-btn[disabled] { opacity: 0.55; cursor: wait; }
 
 /* ---------- Difficulty meter ---------- */
@@ -324,49 +383,52 @@ a {
     height: 8px;
     flex: 1;
     border-radius: 2px;
-    background: #e9e4d4;
+    background: var(--color-hairline);
 }
 
 .meter span.on {
-    background: var(--color-gold);
+    background: var(--color-yellow);
 }
 
 .meter--green span.on {
     background: var(--color-tile);
 }
 
-/* ---------- FAQ ---------- */
+/* ---------- FAQ (native details/summary) ---------- */
 
 .faq-item {
     border-bottom: 1px solid var(--color-hairline);
 }
 
+.faq-item:first-child { border-top: 1px solid var(--color-hairline); }
+
 .faq-item summary {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    padding: 1.1rem 0.25rem;
+    gap: var(--s2);
+    padding: var(--s1) 0;
     cursor: pointer;
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 1rem;
+    line-height: 1.4;
     list-style: none;
-    min-height: 44px;
+    min-height: 56px;
 }
 
 .faq-item summary::-webkit-details-marker { display: none; }
 
 .faq-item summary svg {
-    width: 16px; height: 16px; flex: none;
+    width: 20px; height: 20px; flex: none;
     transition: transform 200ms ease;
     color: var(--color-muted);
 }
 
-.faq-item[open ] summary svg { transform: rotate(45deg); }
+.faq-item[open] summary svg { transform: rotate(180deg); }
 
 .faq-item .faq-a {
-    padding: 0 0.25rem 1.25rem;
-    color: #3d3d3f;
+    padding: 0 0 var(--s2);
+    color: var(--color-muted);
     line-height: 1.7;
     max-width: 68ch;
 }
@@ -374,63 +436,63 @@ a {
 /* ---------- Article / prose ---------- */
 
 .prose p {
-    margin-bottom: 1.35rem;
+    margin-bottom: var(--s2);
     line-height: 1.75;
-    color: #2b2b2d;
+    color: var(--color-ink);
 }
 
 .prose h2 {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     line-height: 1.25;
-    font-weight: 600;
-    margin: 2.6rem 0 1rem;
+    font-weight: 700;
+    margin: var(--s5) 0 var(--s2);
 }
 
 .prose h3 {
-    font-size: 1.28rem;
+    font-size: 1.125rem;
     line-height: 1.35;
     font-weight: 600;
-    margin: 2rem 0 0.7rem;
+    margin: var(--s4) 0 var(--s1);
 }
 
 .prose ul, .prose ol {
-    margin: 0 0 1.35rem 1.2rem;
+    margin: 0 0 var(--s2) var(--s3);
     line-height: 1.75;
-    color: #2b2b2d;
 }
 
 .prose ul { list-style: disc; }
 .prose ol { list-style: decimal; }
-.prose li { margin-bottom: 0.45rem; }
-.prose a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.prose li { margin-bottom: var(--s1); }
+.prose li::marker { color: var(--color-muted); }
+.prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); overflow-wrap: anywhere; }
+.prose a:hover { text-decoration-color: var(--color-ink); }
 .prose strong { color: var(--color-ink); }
 
 .prose blockquote {
-    border-left: 3px solid var(--color-gold);
-    padding: 0.25rem 0 0.25rem 1.25rem;
-    margin: 2rem 0;
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    line-height: 1.5;
+    border-left: 3px solid var(--color-tile);
+    padding: var(--s1) 0 var(--s1) var(--s3);
+    margin: var(--s4) 0;
+    font-size: 1.125rem;
+    line-height: 1.55;
     color: var(--color-ink);
 }
 
 .prose table {
     width: 100%;
     border-collapse: collapse;
-    margin: 1.5rem 0 2rem;
-    font-size: 0.98rem;
+    margin: var(--s3) 0 var(--s4);
+    font-size: 0.9375rem;
 }
 
 .prose th {
     text-align: left;
     font-weight: 600;
-    padding: 0.7rem 0.9rem;
-    border-bottom: 2px solid var(--color-ink);
+    padding: var(--s1) var(--s2);
+    border-bottom: 1px solid var(--color-muted);
 }
 
 .prose td {
-    padding: 0.7rem 0.9rem;
+    padding: var(--s1) var(--s2);
     border-bottom: 1px solid var(--color-hairline);
 }
 
@@ -439,25 +501,27 @@ a {
 .data-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.99rem;
+    font-size: 0.9375rem;
 }
 
 .data-table th {
     text-align: left;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
-    padding: 0.6rem 0.8rem;
-    border-bottom: 2px solid var(--color-ink);
+    padding: var(--s1) var(--s2) var(--s1) 0;
+    border-bottom: 1px solid var(--color-muted);
 }
 
 .data-table td {
-    padding: 0.65rem 0.8rem;
+    padding: var(--s1) var(--s2) var(--s1) 0;
     border-bottom: 1px solid var(--color-hairline);
     vertical-align: middle;
 }
+
+.data-table td a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
 
 /* ---------- Motion ---------- */
 /* No load-time fades: the H1, lede and ladder paint immediately (LCP).
@@ -483,7 +547,7 @@ a {
 }
 
 :focus-visible {
-    outline: 3px solid var(--color-gold);
+    outline: 2px solid var(--color-ink);
     outline-offset: 2px;
 }
 
@@ -494,30 +558,28 @@ a {
 .ad-reserve {
     display: block;
     min-height: 280px;
-    margin: 2rem 0;
+    margin: var(--s4) 0;
     contain: layout;
-}
-@media (min-width: 1024px) {
-    .ad-reserve--rail { min-height: 600px; }
 }
 
 @media (max-width: 640px) {
-    .clue {
-        grid-template-columns: 2rem 1fr;
-        column-gap: 0.75rem;
-        row-gap: 0.6rem;
-        padding: 0.95rem 1rem;
-    }
-    .clue { align-items: start; }
-    .clue__num { font-size: 1.35rem; padding-top: 0.1rem; }
-    .clue__action {
-        grid-column: 2;
-    }
-    /* Full-width reveal button: one thumb tap, no hunting for a small pill. */
-    .clue__action .reveal-btn {
-        width: 100%;
-        justify-content: center;
-    }
-    .clue__body { grid-column: 1 / -1; }
-    .tile--lg { width: 3rem; height: 3rem; font-size: 1.55rem; }
+    .wrap { padding-inline: var(--s2); }
+    .title { font-size: 1.875rem; }
+    .h2 { font-size: 1.3125rem; }
+    .section { padding-block: var(--s4); }
+    .page-top { padding-top: var(--s3); }
+    .tile--lg { width: 3rem; height: 3rem; font-size: 1.5rem; }
 }
+
+/* Narrow phones: the reveal button may wrap its label rather than squeeze
+   the step text; tiles shrink so five always fit a 360px row. */
+@media (max-width: 420px) {
+    .clue { column-gap: 12px; padding: var(--s1) 12px; }
+    .reveal-btn { white-space: normal; max-width: 8.5rem; padding: 0 12px; text-align: center; }
+    .reveal-btn svg { display: none; }
+    .tile { width: 2.25rem; height: 2.25rem; font-size: 1.125rem; }
+    .tile--sm { width: 1.5rem; height: 1.5rem; font-size: 0.8125rem; }
+    .tile--lg { width: 2.75rem; height: 2.75rem; font-size: 1.375rem; }
+}
+
+.btn > span { display: inline-flex; }

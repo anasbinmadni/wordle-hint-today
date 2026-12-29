@@ -108,7 +108,7 @@ const statsSchema = {
 >
     <script is:inline type="application/ld+json" set:html={jsonLd(statsSchema)} />
 
-    <div class="wrap" style="padding-top:2.25rem">
+    <div class="wrap page-top">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Wordle Statistics" }]} />
 
         <header>
@@ -197,7 +197,7 @@ const statsSchema = {
                         </div>
                     ))}
                 </div>
-                <p class="body-text" style="margin-top:1.2rem">
+                <p class="body-text" style="margin-top:var(--s2)">
                     Position matters in Wordle: a letter can be common overall yet rare in
                     the slot you are testing. E, for instance, lives at the end of words
                     far more often than at the start.
@@ -222,7 +222,7 @@ const statsSchema = {
                         </div>
                     ))}
                 </div>
-                <p class="body-text" style="margin-top:1.4rem">
+                <p class="body-text" style="margin-top:var(--s3)">
                     The five highest-rated answers through {shortDate(last.date)}:
                 </p>
                 <div class="table-scroll">
@@ -269,37 +269,31 @@ const statsSchema = {
 </Layout>
 
 <style>
-    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
-    .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
-    .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
-    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
     .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-muted); display: block; margin-bottom: 0.5rem; }
     .stat-band {
         display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
-        margin-top: 2.2rem; border-top: 2px solid var(--color-ink); border-bottom: 1px solid var(--color-hairline);
-        padding: 1.4rem 0;
+        margin-top: 2rem; border-top: 2px solid var(--color-ink); border-bottom: 1px solid var(--color-hairline);
+        padding: 1.5rem 0;
     }
     .stat { display: flex; flex-direction: column; gap: 0.25rem; }
     .stat__num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; }
     .stat__label { font-size: 0.86rem; color: var(--color-muted); line-height: 1.45; }
-    .freq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 2.5rem; }
-    .freq-row, .diff-bar-row { display: grid; grid-template-columns: 30px 1fr 86px; align-items: center; gap: 0.7rem; }
+    .freq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 2.5rem; }
+    .freq-row, .diff-bar-row { display: grid; grid-template-columns: 30px 1fr 86px; align-items: center; gap: 0.5rem; }
     .freq-letter { font-weight: 700; font-family: var(--font-display); font-size: 1.05rem; }
-    .freq-bar { display: block; height: 8px; background: #fff; border: 1px solid var(--color-hairline); border-radius: 99px; overflow: hidden; }
-    .freq-bar > span { display: block; height: 100%; background: var(--color-navy); }
-    .freq-val { font-size: 0.88rem; color: #3d3d3f; font-variant-numeric: tabular-nums; }
-    .table-scroll { overflow-x: auto; }
-    .pos-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.85rem; }
-    .pos-card { background: #fff; border: 1px solid var(--color-hairline); border-radius: 8px; padding: 1rem; }
+    .freq-bar { display: block; height: 8px; background: var(--color-card); border: 1px solid var(--color-hairline); border-radius: 99px; overflow: hidden; }
+    .freq-bar > span { display: block; height: 100%; background: var(--color-tile); }
+    .freq-val { font-size: 0.88rem; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+    .pos-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+    .pos-card { background: var(--color-card); border: 1px solid var(--color-hairline); border-radius: 8px; padding: 1rem; }
     .pos-row { display: flex; justify-content: space-between; padding: 0.22rem 0; border-bottom: 1px solid var(--color-hairline); font-size: 0.94rem; }
     .pos-row:last-child { border-bottom: none; }
     .pos-row span { color: var(--color-muted); font-variant-numeric: tabular-nums; }
-    .diff-bars { display: flex; flex-direction: column; gap: 0.6rem; }
+    .diff-bars { display: flex; flex-direction: column; gap: 0.5rem; }
     .diff-bar-label { font-weight: 600; }
     @media (max-width: 860px) {
         .stat-band { grid-template-columns: repeat(2, 1fr); }
         .pos-grid { grid-template-columns: repeat(2, 1fr); }
         .freq-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 700px) { .title { font-size: 2.05rem; } }
 </style>

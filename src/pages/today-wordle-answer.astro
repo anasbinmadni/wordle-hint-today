@@ -72,7 +72,7 @@ const faqItems = today
 >
     {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
 
-    <div class="wrap" style="padding-top:2.25rem">
+    <div class="wrap page-top">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Today's Wordle Answer" }]} />
 
         {today ? (
@@ -87,7 +87,7 @@ const faqItems = today
                 </header>
 
                 <section class="answer-card card" aria-label="Today's answer">
-                    <p class="kicker" style="color:var(--color-navy)">Puzzle #{num} · {shortDate(today.apiDate)}</p>
+                    <p class="kicker" >Puzzle #{num} · {shortDate(today.apiDate)}</p>
                     <p class="direct-answer">
                         The Wordle answer for {shortDate(today.apiDate)} is{" "}
                         <strong>{today.analysis.word}</strong>.
@@ -110,7 +110,7 @@ const faqItems = today
                 </section>
 
                 <div class="reading">
-                    <section class="section" style="padding-top:2.5rem">
+                    <section class="section">
                         <h2 class="h2">About today's solution</h2>
                         <p class="body-text">
                             Puzzle #{num} was published on {dateLabel}.
@@ -151,7 +151,7 @@ const faqItems = today
                 </div>
             </>
         ) : (
-            <section class="card" style="padding:2rem;margin-bottom:2rem">
+            <section class="card" style="padding:var(--s3);margin-bottom:var(--s4)">
                 <h2 class="h2">Today's answer is not available yet</h2>
                 <p class="body-text">The new puzzle's answer has not been published. Yesterday's and all earlier answers are in the <a href="/past-answers">archive</a>.</p>
             </section>
@@ -160,23 +160,18 @@ const faqItems = today
 </Layout>
 
 <style>
-    .title { font-size: 2.6rem; line-height: 1.1; font-weight: 600; margin: 0.6rem 0 0.8rem; }
-    .h2 { font-size: 1.8rem; font-weight: 600; line-height: 1.25; margin-bottom: 1rem; }
-    .body-text { line-height: 1.75; color: #2b2b2d; margin-bottom: 1.2rem; }
-    .body-text a { text-decoration: underline; text-underline-offset: 3px; }
-    .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-muted); display: block; margin-bottom: 0.35rem; }
+    .glance__label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--color-muted); display: block; margin-bottom: 0.25rem; }
 
-    .answer-card { margin-top: 2rem; padding: 2rem 2.2rem; max-width: 760px; }
-    .direct-answer { font-size: 1.35rem; line-height: 1.55; margin: 0.8rem 0 1.4rem; max-width: 34ch; }
+    .answer-card { margin-top: 2rem; padding: 2rem 2rem; max-width: 760px; }
+    .direct-answer { font-size: 1.35rem; line-height: 1.55; margin: 1rem 0 1.5rem; max-width: 34ch; }
     .direct-answer strong { letter-spacing: 0.08em; }
     .answer-meta {
         display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
-        border-top: 1px solid var(--color-hairline); margin-top: 1.8rem; padding-top: 1.4rem;
+        border-top: 1px solid var(--color-hairline); margin-top: 2rem; padding-top: 1.5rem;
     }
     .answer-meta p { font-size: 0.98rem; }
     @media (max-width: 700px) {
-        .title { font-size: 2.05rem; }
-        .answer-card { padding: 1.4rem 1.2rem; }
+        .answer-card { padding: 1.5rem 1rem; }
         .answer-meta { grid-template-columns: 1fr; gap: 1rem; }
     }
 </style>

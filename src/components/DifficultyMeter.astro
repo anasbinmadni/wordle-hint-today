@@ -13,7 +13,7 @@ const segments = Array.from({ length: 10 }, (_, i) => i < score);
     <div class:list={["meter", green && "meter--green"]} role="img" aria-label={`Difficulty ${score} out of 10`}>
         {segments.map((on) => <span class={on ? "on" : ""}></span>)}
     </div>
-    <p style="margin-top:0.5rem;font-size:0.92rem;color: var(--color-muted)">
+    <p style="margin-top:var(--s1);font-size:0.875rem;color:var(--color-muted)">
         <strong style="color:var(--color-ink)">{label}</strong> — {score}/10 on our letter-pattern rating
     </p>
 </div>

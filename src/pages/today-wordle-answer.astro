@@ -67,8 +67,8 @@ const faqItems = today
 ---
 
 <Layout
-    title={today ? `Today's Wordle Answer — ${shortDate(today.apiDate)} | Puzzle #${num}` : "Today's Wordle Answer"}
-    description="Today's Wordle answer, stated plainly: the solution for today's puzzle, with its puzzle number, date, difficulty rating and yesterday's answer."
+    title={today ? `Today's Wordle Answer — ${shortDate(today.apiDate)} | #${num}` : "Today's Wordle Answer"}
+    description="Today's Wordle answer, stated plainly: today's solution with its puzzle number, date, difficulty rating and yesterday's answer."
 >
     {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
 

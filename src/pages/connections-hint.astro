@@ -1,4 +1,5 @@
 ---
+import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FAQ from "../components/FAQ.astro";
@@ -31,12 +32,34 @@ const faqItems = conn
           },
       ]
     : [];
+
+// Page-level schema, same pattern as the Wordle daily pages. Only the date and
+// puzzle number: no category titles or words (they load on tap, client-side).
+const webPageSchema = conn
+    ? {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          url: "https://wordlehinttoday.online/connections-hint",
+          name: `Connections Hint Today — ${shortDate(apiDate)}, Puzzle #${conn.id}`,
+          isPartOf: { "@id": "https://wordlehinttoday.online/#website" },
+          about: {
+              "@type": "Game",
+              name: "Connections",
+              description: "A daily word-grouping game published by The New York Times.",
+              publisher: { "@type": "Organization", name: "The New York Times Company" },
+          },
+          datePublished: apiDate,
+          dateModified: apiDate,
+      }
+    : null;
 ---
 
 <Layout
-    title={`Connections Hint Today — ${shortDate(apiDate)} | Group by Group`}
-    description="Today's Connections hints, one group at a time: reveal the yellow group first, then green, blue and purple only as you need them. Spoiler-safe by design."
+    title={`Connections Hint Today — ${shortDate(apiDate)} | 4 Groups`}
+    description="Today's Connections hints, one group at a time: reveal yellow first, then green, blue and purple only as you need them. Spoiler-safe."
 >
+    {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
+
     <div class="wrap" style="padding-top:2.25rem">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Connections Hint" }]} />
 

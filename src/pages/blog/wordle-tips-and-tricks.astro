@@ -8,7 +8,7 @@ export const prerender = true;
 <Article
     title="Wordle Tips and Tricks: Habits That Improve Your Score"
     headline="Wordle Tips and Tricks to Improve Your Score"
-    description="Practical Wordle tips and tricks: strong openers, reading yellow letters properly, pattern thinking, avoiding random guesses and using hard mode well."
+    description="Practical Wordle tips and tricks: strong openers, reading yellow letters, pattern thinking, avoiding random guesses and using hard mode."
     standfirst="Nobody solves Wordle on vocabulary alone. The players with long streaks share a handful of plain habits — here they are, in the order they matter during a game."
     slug="/blog/wordle-tips-and-tricks"
     published="2026-09-01"
@@ -23,6 +23,9 @@ export const prerender = true;
     faqItems={[
         { q: "How can I improve my Wordle score?", a: "Players can improve their Wordle score by using strong starting words, tracking letter positions, and making guesses based on available clues." },
         { q: "Should I use hard mode in Wordle?", a: "Hard mode can improve strategic thinking because players must use revealed clues in future guesses." },
+        { q: "What should I do with a yellow letter?", a: "Use it in your next guess, in a different position. A yellow letter is confirmed to be in the word, so leaving it out wastes a fact, and testing it in the same yellow spot again wastes a slot." },
+        { q: "What letter patterns are common in Wordle answers?", a: "TH, CH and SH openings, endings such as -ER, -LY and -EST, and ER or RE pairs in the middle. When two candidates remain, the one with a familiar pattern is usually the better guess." },
+        { q: "What are the most common Wordle mistakes?", a: "Forgetting that a letter can repeat, anchoring on a first idea of the answer, testing a yellow letter in the same position twice, and rushing a fifth guess that ignores an earlier clue." },
     ]}
     related={[
         { href: "/blog/wordle-strategy-guide", label: "The Wordle Strategy Guide", blurb: "The complete method, from opener to endgame." },
@@ -65,7 +68,9 @@ export const prerender = true;
     <p>
         A guess should always be a word that could be the answer given the board, except when
         you deliberately spend a guess on letter coverage early. Random words teach you
-        nothing you can use.
+        nothing you can use. If you cannot think of a word that fits, the
+        <a href="/wordle-solver">Wordle solver</a> lists candidates from your green, yellow
+        and grey tiles.
     </p>
     <h3>6. Use hard mode strategically</h3>
     <p>
@@ -85,6 +90,7 @@ export const prerender = true;
         For the full method — openers, elimination order and how to close out the endgame —
         read the <a href="/blog/wordle-strategy-guide">Wordle strategy guide</a>. And when a
         puzzle has you cornered mid-game, <a href="/">today's hint ladder</a> will nudge you
-        one clue at a time.
+        one clue at a time, or check the first letter alone on the
+        <a href="/today-wordle-clue">Wordle clue page</a>.
     </p>
 </Article>

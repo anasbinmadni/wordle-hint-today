@@ -9,7 +9,7 @@ export const prerender = true;
 <Article
     title="How to Play Wordle: Rules, Colours and a First Win"
     headline="How to Play Wordle: A Beginner's Guide"
-    description="Learn how to play Wordle: the rules, what green, yellow and grey tiles mean, how the six guesses work, and the beginner strategies that solve more puzzles."
+    description="How to play Wordle: the rules, what green, yellow and grey tiles mean, how the six guesses work, and beginner strategies that solve more."
     standfirst="Wordle gives you six guesses at one hidden five-letter word. The rules take a minute to learn; playing them well is the interesting part. Here is the whole game, plainly explained."
     slug="/blog/how-to-play-wordle"
     published="2026-09-01"
@@ -29,6 +29,7 @@ export const prerender = true;
         { q: "How many guesses do you get in Wordle?", a: "Players have six attempts to find the correct five-letter Wordle answer." },
         { q: "What do Wordle colors mean?", a: "Green tiles mean the letter is correct and in the right position. Yellow means the letter exists but is in the wrong position. Gray means the letter is not in the answer." },
         { q: "Can Wordle answers contain repeated letters?", a: "Yes, some Wordle answers contain repeated letters, so players should consider this possibility while solving puzzles." },
+        { q: "What is Hard Mode in Wordle?", a: "An optional setting that forces you to reuse every revealed hint in later guesses. It rules out pure coverage guesses, but sharpens how you read the board." },
     ]}
     related={[
         { href: "/blog/best-wordle-starting-words", label: "Best Wordle Starting Words", blurb: "Openers that reveal the most letters in one guess." },
@@ -66,7 +67,7 @@ export const prerender = true;
         Each round, place the green letters where they belong, move the yellow letters
         somewhere new, and drop the grey ones. By guess three or four the answer is usually
         one of a handful of candidates — and if you are stuck, our
-        <a href="/wordle-solver"> solver</a> can list them from your tiles.
+        <a href="/wordle-solver"> Wordle solver</a> can list them from your tiles.
     </p>
 
     <h2 id="colours">What the Colours Mean</h2>
@@ -122,7 +123,9 @@ export const prerender = true;
     </p>
     <p>
         Above all, play today's puzzle your way — and if you want a nudge rather than the
-        answer, <a href="/">today's hint ladder</a> reveals one clue at a time.
+        answer, <a href="/">today's hint ladder</a> reveals one clue at a time, while the
+        <a href="/today-wordle-clue">clue-only page</a> gives the first letter and pattern
+        without ever showing the word.
     </p>
 </Article>
 

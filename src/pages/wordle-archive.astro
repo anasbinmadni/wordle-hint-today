@@ -2,6 +2,7 @@
 import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQ from "../components/FAQ.astro";
 import Tiles from "../components/Tiles.astro";
 import {
     datedSlug,
@@ -34,6 +35,30 @@ const itemListSchema = {
         url: `https://wordlehinttoday.online${datedSlug(d.data.days_since_launch, d.apiDate)}`,
     })),
 };
+
+// Static answers only: no puzzle's answer is named here.
+const faqItems = [
+    {
+        q: "Why is today's Wordle answer not on this list?",
+        a: "The list starts at yesterday's puzzle, so today's answer cannot be seen by accident. It appears only on the today's answer page; for a nudge instead, today's hint page reveals one clue at a time.",
+    },
+    {
+        q: "How many days does the recent answers list cover?",
+        a: "The 30 puzzles before today, newest first. The list moves forward every day, when the new puzzle comes out.",
+    },
+    {
+        q: "Where can I find Wordle answers older than 30 days?",
+        a: "In the past answers archive, which has a page for every month back to the first puzzle on June 19, 2021.",
+    },
+    {
+        q: "What does the difficulty column mean?",
+        a: "It is this site's own rating, from 1 to 10, built from the answer's letter pattern: repeated letters, uncommon letters and vowel count. Up to 4 is Easy, 5 to 6 Moderate, 7 and above Hard. Today's difficulty page explains the method.",
+    },
+    {
+        q: "What is on each puzzle's clue page?",
+        a: "Spoiler-free hints and clues first, then the difficulty rating and a short analysis of the word, with the answer at the end for when you are ready.",
+    },
+];
 ---
 
 <Layout
@@ -88,6 +113,8 @@ const itemListSchema = {
                     a short analysis of the word.
                 </p>
             </section>
+            <hr class="rule" />
+            <FAQ items={faqItems} />
         </div>
     </div>
 </Layout>

@@ -20,4 +20,6 @@ export const icons = {
     lastLetter: svg(`<path d="m9 6 6 6-6 6"/><path d="M21 5v14"/>`),
     layoutGrid: svg(`<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>`),
     x: svg(`<path d="M18 6 6 18"/><path d="m6 6 12 12"/>`),
+    check: svg(`<path d="M20 6 9 17l-5-5"/>`),
+    share: svg(`<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>`),
 };

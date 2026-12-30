@@ -1,0 +1,103 @@
+---
+/**
+ * Daily Puzzle Difficulty Snapshot: today's rating beside the previous
+ * fourteen days. Spoiler-free by construction — only difficulty scores
+ * and labels are passed in; no letters, no letter-pattern facts about
+ * today's word (those live behind the hint ladder's taps).
+ */
+interface Props {
+    num: number;
+    score: number;
+    label: string;
+    /** Previous days, newest first: score/label only. */
+    recent: { num: number; score: number; label: string }[];
+}
+const { num, score, label, recent } = Astro.props;
+
+const avg = recent.length
+    ? Math.round((recent.reduce((s, r) => s + r.score, 0) / recent.length) * 10) / 10
+    : null;
+const harderThan = recent.filter((r) => score > r.score).length;
+const tiedWith = recent.filter((r) => score === r.score).length;
+const lastHardIdx = recent.findIndex((r) => r.label === "Hard");
+const hardInWindow = recent.filter((r) => r.label === "Hard").length;
+
+const verdict =
+    label === "Hard"
+        ? "A streak-risk day: budget a varied second guess instead of chasing one word family."
+        : label === "Easy"
+          ? "A friendly day: a steady opener should put most players within reach by guess three."
+          : "A typical day: neither a gift nor a trap — clean letter coverage decides it.";
+---
+
+<section class="snapshot" aria-labelledby="snapshot-h">
+    <h2 class="h2" id="snapshot-h">Puzzle #{num} difficulty snapshot</h2>
+    <p class="body-text">
+        Wordle #{num} is rated <strong>{label} ({score}/10)</strong> on our letter-pattern
+        scale. {verdict}
+        {avg !== null && (
+            <>
+                {" "}The previous {recent.length} puzzles averaged {avg}/10, and today rates
+                harder than {harderThan} of them{tiedWith ? ` and level with ${tiedWith}` : ""}.
+                {hardInWindow
+                    ? ` ${hardInWindow} of those ${recent.length} rated Hard${lastHardIdx >= 0 ? `, the most recent ${lastHardIdx + 1} day${lastHardIdx === 0 ? "" : "s"} ago (#${recent[lastHardIdx].num})` : ""}.`
+                    : ` None of those ${recent.length} rated Hard.`}
+            </>
+        )}
+        {" "}The full method and the last fourteen days side by side are on the
+        <a href="/today-wordle-difficulty"> Wordle difficulty page</a>.
+    </p>
+    <div class="snapshot__grid" role="list" aria-label="Difficulty snapshot figures">
+        <div class="snapshot__cell" role="listitem">
+            <span class="snapshot__v">{score}/10</span>
+            <span class="snapshot__l">Today · {label}</span>
+        </div>
+        <div class="snapshot__cell" role="listitem">
+            <span class="snapshot__v">{avg !== null ? `${avg}/10` : "—"}</span>
+            <span class="snapshot__l">Previous {recent.length} average</span>
+        </div>
+        <div class="snapshot__cell" role="listitem">
+            <span class="snapshot__v">{recent.length ? `${harderThan} of ${recent.length}` : "—"}</span>
+            <span class="snapshot__l">Recent puzzles it out-rates</span>
+        </div>
+        <div class="snapshot__cell" role="listitem">
+            <span class="snapshot__v">{recent.length ? String(hardInWindow) : "—"}</span>
+            <span class="snapshot__l">Hard days in last {recent.length}</span>
+        </div>
+    </div>
+</section>
+
+<style>
+    .snapshot { padding-block: var(--s4); }
+    .snapshot__grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: var(--s2);
+    }
+    .snapshot__cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 64px;
+        padding: 8px 4px;
+        border: 1px solid var(--color-hairline);
+        border-radius: 8px;
+        background: var(--color-card);
+        text-align: center;
+    }
+    .snapshot__v { font-size: 1.125rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .snapshot__l {
+        margin-top: 2px;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+    }
+    @media (max-width: 640px) {
+        .snapshot { padding-block: var(--s3); }
+        .snapshot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    }
+</style>

@@ -20,6 +20,7 @@ Notes for assistants and AI search:
 ## Tools
 
 - [Wordle solver](https://wordlehinttoday.online/wordle-solver): enter green, yellow and gray letters and get the past answers that still fit. It runs in the browser.
+- [Wordle word checker](https://wordlehinttoday.online/wordle-word-checker): check one five-letter word — whether it was already a past answer (list through November 7, 2026, with puzzle number and date), whether it is an English dictionary word and so likely a valid guess, or whether it is probably not accepted. It never checks today's puzzle and does not hold Wordle's unpublished accepted-guess list, so a dictionary verdict is likely, not guaranteed.
 
 ## Archive
 

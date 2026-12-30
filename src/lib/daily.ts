@@ -307,7 +307,7 @@ export async function ladderPayload(
     nParam: string | null,
     opts: { withAnswer: boolean }
 ): Promise<{ status: number; body: Record<string, unknown> }> {
-    const ladder = buildClues(daily.analysis, daily.data.days_since_launch).filter((c) => opts.withAnswer || c.kind !== "answer");
+    const ladder = buildClues(daily.analysis, daily.data.days_since_launch).filter((c) => (opts.withAnswer && nParam !== null) || c.kind !== "answer");
     const single = nParam !== null ? ladder.find((c) => String(c.n) === nParam) : undefined;
     if (nParam !== null && !single) return { status: 404, body: { error: "No such clue." } };
     const clues = await resolveClues(single ? [single] : ladder, daily);

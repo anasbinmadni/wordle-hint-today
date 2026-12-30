@@ -16,8 +16,7 @@ export const prerender = false;
  *   ?clues=1   the ladder WITHOUT the answer (used by /today-wordle-clue,
  *              where the answer is never available); with ?n=6 it is 404.
  *
- * With no ?n the full payload is still served, so pages cached before the
- * per-step ladder shipped keep working.
+ * With no ?n only steps 1-5 are served; the answer requires explicit ?n=6.
  */
 const json = (status: number, body: unknown, cache = "private, max-age=120") =>
     new Response(JSON.stringify(body), {

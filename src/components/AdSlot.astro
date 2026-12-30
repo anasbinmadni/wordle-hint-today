@@ -1,0 +1,39 @@
+---
+/**
+ * Reserved advertising space. Fixed height at every breakpoint so a
+ * future ad (or this placeholder) can never shift the page (zero CLS).
+ * No ad network is loaded today; the slot is labelled honestly.
+ */
+interface Props {
+    /** Distinguishes the two homepage slots for future ad units. */
+    slot: string;
+}
+const { slot } = Astro.props;
+---
+
+<aside class="adslot" data-ad-slot={slot} aria-label="Advertisement">
+    <span class="adslot__label">Advertisement</span>
+</aside>
+
+<style>
+    .adslot {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 120px;
+        margin-top: var(--s3);
+        border: 1px dashed var(--color-hairline);
+        border-radius: 8px;
+        background: var(--color-card);
+    }
+    .adslot__label {
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+    }
+    @media (max-width: 640px) {
+        .adslot { height: 100px; }
+    }
+</style>

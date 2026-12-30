@@ -6,7 +6,7 @@ import { icons } from "./icons";
  * One list of six links, rendered once. Two summary-only <details> toggles
  * drive it through CSS :has(), so it works with no JS:
  *   - desktop: the first three links sit inline; "More" (a toggle inside the
- *     list, right after them) shows the last three as a dropdown panel.
+ *     list, right after them) shows the last four as a dropdown panel.
  *   - phones: the list is hidden; the menu button before it shows all six
  *     as one panel.
  * Only one toggle is displayed per breakpoint, and each comes before the
@@ -19,6 +19,7 @@ const links = [
     { href: "/wordle-solver", label: "Solver", tier: "primary" },
     { href: "/past-answers", label: "Past Answers", tier: "secondary" },
     { href: "/today-wordle-difficulty", label: "Difficulty", tier: "secondary" },
+    { href: "/wordle-stats", label: "Statistics", tier: "secondary" },
     { href: "/blog", label: "Guides", tier: "secondary" },
 ];
 
@@ -167,7 +168,7 @@ const secondary = links.filter((l) => l.tier === "secondary");
             --panel-top: calc(100% + var(--s1));
         }
 
-        /* Dropdown: the three secondary items stack in a 200px panel under
+        /* Dropdown: the four secondary items stack in a 200px panel under
            "More" (8px padding, 44px rows). The panel box is the list's
            ::after, drawn behind them. */
         .nav__item--secondary { display: none; }
@@ -180,6 +181,7 @@ const secondary = links.filter((l) => l.tier === "secondary");
         .nav:has(.nav__more[open]) .nav__item--secondary:nth-child(5) { top: calc(var(--panel-top) + var(--s1)); }
         .nav:has(.nav__more[open]) .nav__item--secondary:nth-child(6) { top: calc(var(--panel-top) + var(--s1) + 44px); }
         .nav:has(.nav__more[open]) .nav__item--secondary:nth-child(7) { top: calc(var(--panel-top) + var(--s1) + 88px); }
+        .nav:has(.nav__more[open]) .nav__item--secondary:nth-child(8) { top: calc(var(--panel-top) + var(--s1) + 132px); }
         .nav:has(.nav__more[open]) .nav__list::after {
             content: "";
             position: absolute;
@@ -187,7 +189,7 @@ const secondary = links.filter((l) => l.tier === "secondary");
             right: 0;
             top: var(--panel-top);
             width: var(--panel-w);
-            height: calc(3 * 44px + 2 * var(--s1));
+            height: calc(4 * 44px + 2 * var(--s1));
             box-sizing: border-box;
         }
         .nav__item--secondary .navlink {

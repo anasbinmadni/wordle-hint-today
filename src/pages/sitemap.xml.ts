@@ -22,6 +22,7 @@ const dailyPages = [
 // Single sitemap for the site (the @astrojs/sitemap integration is gone).
 // No <changefreq>/<priority>: Google ignores both; lastmod is what counts.
 const staticPages: { path: string; lastmod?: string }[] = [
+    { path: "/wordle-word-checker", lastmod: "2026-12-30" },
     { path: "/wordle-stats", lastmod: ANSWERS_SNAPSHOT_THROUGH },
     { path: "/past-answers" },
     { path: "/wordle-archive" },

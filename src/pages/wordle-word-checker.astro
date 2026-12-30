@@ -1,0 +1,373 @@
+---
+import { jsonLd } from "../lib/jsonld";
+import { shortDate } from "../lib/daily";
+import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import FAQ from "../components/FAQ.astro";
+import answersData from "../lib/answers.json";
+
+// Static content: prerendered at build time, served from the asset layer.
+// The check itself runs against /api/word-check, which filters the
+// past-answer list to finished puzzles per request (spoiler law), so no
+// word list is embedded in this page.
+export const prerender = true;
+
+interface AnswerEntry {
+    date: string;
+    number: number;
+    solution: string;
+}
+const answers = answersData as AnswerEntry[];
+const answerCount = answers.length;
+const uniqueCount = new Set(answers.map((a) => a.solution)).size;
+const firstDate = shortDate(answers.reduce((min, a) => (a.date < min ? a.date : min), answers[0].date));
+const throughDate = shortDate(answers.reduce((max, a) => (a.date > max ? a.date : max), answers[0].date));
+
+const appSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Wordle Word Checker — Wordle Hint Today",
+    url: "https://wordlehinttoday.online/wordle-word-checker",
+    applicationCategory: "GameApplication",
+    operatingSystem: "Web browser",
+    browserRequirements: "Requires JavaScript",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description:
+        `Check one five-letter word: whether it was already a Wordle answer (past answers through ${throughDate}), whether it is an English dictionary word, or whether it is probably not accepted.`,
+};
+
+const faqItems = [
+    {
+        q: "Is every dictionary word accepted as a Wordle guess?",
+        a: "No. Wordle accepts guesses from its own word list, which is not published, and it is narrower than a full dictionary: names and some word forms can be rejected even though they are real English. That is why a dictionary word here is reported as likely valid, never as guaranteed.",
+    },
+    {
+        q: "Can a past Wordle answer be the answer again?",
+        a: `Yes. The past-answer list through ${throughDate} holds ${answerCount.toLocaleString()} answers but only ${uniqueCount.toLocaleString()} different words, so repeats have already happened. A word that has been used is not ruled out forever, but knowing it was used still helps you judge how likely it is today.`,
+    },
+    {
+        q: "Why does a real word show as probably not accepted?",
+        a: "Two checks run here: the past-answer list and an English dictionary. A word missing from both is usually a misspelling, a name, or a form dictionaries do not list on its own. Check the spelling first; if the word is a name, Wordle will not accept it as a guess.",
+    },
+    {
+        q: "Does this checker reveal today's Wordle answer?",
+        a: `No. It only checks finished puzzles in the past-answer list through ${throughDate}, plus a dictionary. It never looks at today's puzzle, so typing today's word gives the same result as typing any other dictionary word. For help with today, use the hint page instead.`,
+    },
+    {
+        q: "My word is valid — is it a good guess?",
+        a: "Validity is only the first test. A good guess also tests common letters, covers vowels you have not placed yet, and avoids repeating letters the board has ruled out. The strategy guide covers guess quality, and the solver lists which past answers still fit your green, yellow and gray letters.",
+    },
+];
+---
+
+<Layout
+    title="Wordle Word Checker: Is It a Valid Guess?"
+    description="Check a 5-letter word: past Wordle answer, dictionary word, or probably not accepted? Honest list limits, pattern facts, no spoilers."
+>
+    <script is:inline type="application/ld+json" set:html={jsonLd(appSchema)} />
+
+    <div class="wrap page-top">
+        <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Wordle Word Checker" }]} />
+
+        <header>
+            <p class="kicker">Word checker · valid guess · past answers</p>
+            <h1 class="title">Wordle Word Checker</h1>
+            <p class="lede" style="max-width:62ch">
+                Type one five-letter word and this checker tells you whether it was
+                already a Wordle answer, whether it is an English dictionary word
+                that is likely a valid guess, or whether it is probably not
+                accepted. It checks past answers through {throughDate} and never
+                looks at today's puzzle, so there are no spoilers.
+            </p>
+        </header>
+
+        <section class="checker card" aria-label="Wordle word checker tool">
+            <label class="checker__label" for="checker-input">Your five-letter word</label>
+            <div class="checker__row">
+                <input
+                    id="checker-input"
+                    class="checker__input"
+                    type="text"
+                    maxlength="5"
+                    placeholder="CRANE"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    aria-describedby="checker-note"
+                />
+                <button type="button" class="btn btn--primary" id="check-btn">Check word</button>
+                <button type="button" class="btn btn--ghost" id="checker-clear">Clear</button>
+            </div>
+            <p class="checker__examples">
+                Try:
+                <button type="button" class="checker__chip" data-example="CRANE">CRANE</button>
+                <button type="button" class="checker__chip" data-example="ADIEU">ADIEU</button>
+                <button type="button" class="checker__chip" data-example="QWERT">QWERT</button>
+            </p>
+            <div class="checker__result" aria-live="polite">
+                <p class="checker__verdict" id="checker-verdict">Enter a word, then check it against {answerCount.toLocaleString()} past answers and the dictionary.</p>
+                <p class="checker__detail" id="checker-detail"></p>
+                <p class="checker__pattern" id="checker-pattern"></p>
+            </div>
+            <p class="checker__note" id="checker-note">
+                Honest limits: this site holds a past-answers list, not Wordle's
+                full accepted-guess list, which is not published. A dictionary
+                word is likely a valid guess, not a guarantee. If your word is
+                not a past answer, it is sent to dictionaryapi.dev to check it
+                is an English word.
+            </p>
+        </section>
+
+        <div class="reading">
+            <section class="section">
+                <h2 class="h2">How this checker works</h2>
+                <p class="body-text">
+                    One word in, one verdict out. The checker first searches the
+                    answers Wordle has already used. If your word is not among
+                    them, it checks whether the word exists in an English
+                    dictionary. Those two facts give three possible verdicts:
+                </p>
+                <div class="table-scroll">
+                    <table class="checker__table">
+                        <thead>
+                            <tr><th scope="col">Verdict</th><th scope="col">What it means</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Past answer</th>
+                                <td>A real Wordle word: it was the answer to a finished puzzle, and the checker shows the puzzle number and date. Repeats have happened, so it is not ruled out forever.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Likely a valid guess</th>
+                                <td>An English dictionary word that has not been a past answer in the list. Wordle's accepted-guess list is not published, so acceptance is likely, not guaranteed.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Probably not accepted</th>
+                                <td>Not a past answer and no dictionary entry found. Usually a misspelling or a name; check the spelling before spending a guess on it.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="body-text">
+                    This is a different job from the
+                    <a href="/wordle-solver">Wordle solver</a>, which takes the
+                    green, yellow and gray letters already on your board and lists
+                    the past answers that still fit. Use the checker for one word
+                    you are unsure about; use the solver when you want every
+                    candidate your board allows.
+                </p>
+            </section>
+
+            <hr class="rule" />
+
+            <section class="section">
+                <h2 class="h2">What list does it check?</h2>
+                <p class="body-text">
+                    The past-answer list holds {answerCount.toLocaleString()} answers
+                    from {firstDate} through {throughDate} —
+                    {uniqueCount.toLocaleString()} different words, because some
+                    answers have repeated. It is a record of finished puzzles only:
+                    it is not the official NYT guess dictionary, and no such list
+                    is published. A word missing from it can still be a perfectly
+                    valid guess; most guessing words have simply never been the
+                    answer. Browse the full record on the
+                    <a href="/past-answers">past Wordle answers</a> page.
+                </p>
+                <h3 class="checker__h3">Valid guess vs past answer</h3>
+                <p class="body-text">
+                    Every past answer was once a guessable word, but the reverse
+                    does not hold: Wordle accepts far more words as guesses than
+                    it will ever use as answers. Answers skew toward everyday
+                    words, while guesses can be obscure letter-testing words. So
+                    "not a past answer" says nothing against your word as a
+                    guess — it only tells you the word has not been used yet,
+                    which is exactly what many players want to know before
+                    committing a turn to it.
+                </p>
+                <h3 class="checker__h3">Reading the letter pattern</h3>
+                <p class="body-text">
+                    Each result also shows the word's pattern facts: how many
+                    vowels it carries (A E I O U; Y not counted), whether a letter
+                    repeats, its consonant-vowel shape, and any rare letters
+                    (Q, Z, J, X, V, K, W). A valid word with two vowels, five
+                    different letters and no rare letters usually tests more of
+                    the board than one built on repeats — the
+                    <a href="/blog/wordle-strategy-guide">Wordle strategy guide</a>
+                    explains how to spend guesses on information, and the
+                    <a href="/blog/best-wordle-starting-words">best starting words</a>
+                    guide ranks openers by letter coverage. Stuck on today
+                    instead? Start from <a href="/">today's Wordle hint</a> or the
+                    spoiler-free <a href="/today-wordle-clue">clue page</a>, one
+                    clue at a time.
+                </p>
+            </section>
+
+            <hr class="rule" />
+            <FAQ items={faqItems} />
+        </div>
+    </div>
+</Layout>
+
+<script>
+    const input = document.getElementById("checker-input") as HTMLInputElement;
+    const verdictEl = document.getElementById("checker-verdict")!;
+    const detailEl = document.getElementById("checker-detail")!;
+    const patternEl = document.getElementById("checker-pattern")!;
+    const checkBtn = document.getElementById("check-btn") as HTMLButtonElement;
+
+    const clean = (v: string) => v.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 5);
+
+    function patternFacts(word: string): string {
+        const vowels = [...word].filter((l) => "AEIOU".includes(l));
+        const counts = new Map<string, number>();
+        for (const l of word) counts.set(l, (counts.get(l) ?? 0) + 1);
+        const repeated = [...counts.entries()].filter(([, n]) => n > 1).map(([l]) => l);
+        const rare = [...new Set([...word].filter((l) => "QZJXVKW".includes(l)))];
+        const shape = [...word].map((l) => ("AEIOU".includes(l) ? "V" : "C")).join(" ");
+        const parts = [
+            `${vowels.length} vowel${vowels.length === 1 ? "" : "s"}${vowels.length ? ` (${[...new Set(vowels)].join(", ")})` : ""}`,
+            repeated.length ? `repeats ${repeated.join(", ")}` : "all five letters different",
+            `shape ${shape}`,
+        ];
+        if (rare.length) parts.push(`rare letter${rare.length === 1 ? "" : "s"} ${rare.join(", ")}`);
+        return `Pattern: ${parts.join(" · ")}.`;
+    }
+
+    function show(verdict: string, detail: string, word?: string) {
+        verdictEl.textContent = verdict;
+        detailEl.textContent = detail;
+        patternEl.textContent = word ? patternFacts(word) : "";
+    }
+
+    async function check() {
+        const word = clean(input.value);
+        input.value = word;
+        if (word.length !== 5) {
+            show("Enter exactly five letters A-Z.", "Wordle guesses are always five letters long.");
+            input.focus();
+            return;
+        }
+        checkBtn.disabled = true;
+        show(`Checking ${word}…`, "");
+        try {
+            const res = await fetch(`/api/word-check?word=${encodeURIComponent(word)}`, {
+                headers: { Accept: "application/json" },
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                show("Enter exactly five letters A-Z.", data?.error || "That word could not be checked.");
+                return;
+            }
+            const through = data.pastAnswersThrough
+                ? new Date(`${data.pastAnswersThrough}T12:00:00Z`).toLocaleDateString("en-US", {
+                      month: "long",
+                      day: "numeric",
+                      year: "numeric",
+                      timeZone: "UTC",
+                  })
+                : "";
+            if (data.status === "past-answer") {
+                const uses = (data.occurrences || [])
+                    .map((o: { number: number; date: string }) => {
+                        const d = new Date(`${o.date}T12:00:00Z`).toLocaleDateString("en-US", {
+                            month: "long",
+                            day: "numeric",
+                            year: "numeric",
+                            timeZone: "UTC",
+                        });
+                        return `Wordle #${o.number} on ${d}`;
+                    })
+                    .join("; ");
+                show(
+                    `Yes — ${word} is a real Wordle word.`,
+                    `It was the answer to ${uses}. Past answers have repeated before, so it is not ruled out forever, but it has already been used.`,
+                    word
+                );
+            } else if (data.status === "dictionary-word") {
+                show(
+                    `Likely a valid guess: ${word}.`,
+                    `It is an English dictionary word and has not been a past answer in our list through ${through}. Wordle's full accepted-guess list is not published, so this is not a guarantee — names and some word forms may still be rejected.`,
+                    word
+                );
+            } else if (data.status === "not-found") {
+                show(
+                    `Probably not accepted: ${word}.`,
+                    `It is not in the past-answer list through ${through}, and no dictionary entry was found. Check the spelling before spending a guess on it.`,
+                    word
+                );
+            } else {
+                show(
+                    `Could not finish checking ${word}.`,
+                    `It has not been a past answer in our list through ${through}, but the dictionary check is unavailable right now. Try again in a moment.`,
+                    word
+                );
+            }
+        } catch {
+            show(
+                `Could not finish checking ${word}.`,
+                "The checker could not be reached right now. Try again in a moment.",
+                word
+            );
+        } finally {
+            checkBtn.disabled = false;
+        }
+    }
+
+    input.addEventListener("input", () => {
+        input.value = clean(input.value);
+    });
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") check();
+    });
+    checkBtn.addEventListener("click", check);
+    document.getElementById("checker-clear")?.addEventListener("click", () => {
+        input.value = "";
+        show("Enter a word, then check it.", "");
+        input.focus();
+    });
+    document.querySelectorAll<HTMLButtonElement>("[data-example]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+            input.value = chip.dataset.example || "";
+            check();
+        });
+    });
+</script>
+
+<style>
+    .checker { margin-top: 2rem; padding: var(--pad-card-lg); max-width: 820px; }
+    .checker__label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .checker__row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: stretch; }
+    .checker__input {
+        flex: 1 1 180px; min-width: 0; min-height: 52px; padding: 0.5rem 1rem;
+        font-size: 1.4rem; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase;
+        border: 2px solid var(--color-hairline); border-radius: 8px;
+        background: var(--color-card); color: var(--color-ink);
+    }
+    .checker__input:focus { outline: none; border-color: var(--color-yellow); }
+    .checker__row .btn { min-height: 52px; }
+    .checker__row .btn[disabled] { opacity: 0.55; cursor: wait; }
+    .checker__examples { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 0.75rem; color: var(--color-muted); font-size: 0.92rem; }
+    .checker__chip {
+        min-height: 44px; padding: 0.25rem 0.85rem; border-radius: 999px;
+        border: 1px solid var(--color-hairline); background: var(--color-surface-2);
+        color: var(--color-ink); font-weight: 700; letter-spacing: 0.12em; cursor: pointer;
+    }
+    .checker__chip:hover { border-color: var(--color-muted); }
+    .checker__chip:focus-visible, .checker__input:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
+    .checker__result { border-top: 1px solid var(--color-hairline); margin-top: 1.25rem; padding-top: 1.25rem; min-height: 7.5rem; }
+    .checker__verdict { font-weight: 700; font-size: 1.1rem; line-height: 1.45; }
+    .checker__detail { color: var(--color-ink); line-height: 1.65; margin-top: 0.5rem; }
+    .checker__detail:empty, .checker__pattern:empty { display: none; }
+    .checker__pattern { color: var(--color-muted); font-size: 0.92rem; line-height: 1.6; margin-top: 0.5rem; }
+    .checker__note { color: var(--color-muted); font-size: 0.88rem; line-height: 1.6; margin-top: 1rem; }
+    .checker__h3 { font-size: 1.125rem; font-weight: 600; margin: var(--s3) 0 var(--s1); }
+    .checker__table { width: 100%; border-collapse: collapse; margin-bottom: var(--s2); font-size: 0.95rem; line-height: 1.6; }
+    .checker__table th, .checker__table td { text-align: left; vertical-align: top; padding: 0.65rem 0.75rem; border: 1px solid var(--color-hairline); }
+    .checker__table thead th { background: var(--color-surface-2); }
+    .checker__table tbody th { white-space: nowrap; }
+    @media (max-width: 560px) {
+        .checker { padding: 0.75rem; }
+        .checker__input { font-size: 1.2rem; letter-spacing: 0.25em; }
+        .checker__table tbody th { white-space: normal; }
+    }
+</style>

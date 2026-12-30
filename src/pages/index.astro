@@ -11,6 +11,7 @@ import {
     ladderMeta,
     displayDate,
     getDaily,
+    latestFinishedDate,
     puzzleNumberForDate,
     resolvePuzzleDate,
     todayApiDate,
@@ -43,6 +44,11 @@ const num = today?.data.days_since_launch ?? puzzleNumberForDate(apiDate);
 // an explicit tab choice survives and a plain visit stays auto-local.
 const dateQuery = explicitDate ? `?date=${apiDate}` : "";
 const apiUrl = `/api/today?date=${apiDate}`;
+// Crawl path to the current month archive: the month of the newest finished
+// puzzle (on the 1st, the new month has no finished puzzle yet).
+const archiveMonthDate = latestFinishedDate();
+const archiveMonthUrl = `/archive/${archiveMonthDate.slice(0, 4)}/${archiveMonthDate.slice(5, 7)}`;
+const archiveMonthLabel = new Date(`${archiveMonthDate}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
 // Page-level schema. dateModified is honest: the page's content really does
 // change every day with the puzzle. speakable points only at the
@@ -156,6 +162,7 @@ const faqItems = today
                 <div class="more__col">
                     <h2 class="more__h">From the archive</h2>
                     <ul class="rail-list">
+                        <li><a href={archiveMonthUrl}>{archiveMonthLabel} Wordle answers</a></li>
                         <li><a href="/past-answers">Past answers by month</a></li>
                         <li><a href="/wordle-archive">The last 30 days</a></li>
                         <li><a href="/today-wordle-difficulty">Today's difficulty, explained</a></li>

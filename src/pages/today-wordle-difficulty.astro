@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import DifficultyMeter from "../components/DifficultyMeter.astro";
 import FAQ from "../components/FAQ.astro";
+import { ANSWERS_SNAPSHOT_THROUGH } from "../lib/answers-meta";
 import {
     datedSlug,
     displayDate,
@@ -53,7 +54,7 @@ const faqItems = today && a
           },
           {
               q: "Where can I see difficulty for past puzzles?",
-              a: "Every dated page in the archive carries its puzzle's rating, and every month page lists the rating beside each day. The statistics page summarizes the ratings for puzzles from June 2021 through November 7, 2026.",
+              a: `Every dated page in the archive carries its puzzle's rating, and every month page lists the rating beside each day. The statistics page summarizes the ratings for puzzles from June 2021 through ${shortDate(ANSWERS_SNAPSHOT_THROUGH)}.`,
           },
       ]
     : [];
@@ -108,7 +109,7 @@ const webPageSchema = today && a
                         </div>
                         <div>
                             <span class="glance__label">Uncommon letters</span>
-                            <p><strong>{a.rareLetters.length ? `${a.rareLetters.length === 1 ? "One" : a.rareLetters.length}` : "None"}</strong> — {a.rareLetters.length ? "letters most players test late, if at all." : "the word is built entirely from common letters."}</p>
+                            <p><strong>{a.rareLetters.length ? `${a.rareLetters.length === 1 ? "One" : a.rareLetters.length}` : "None"}</strong> — {a.rareLetters.length === 1 ? "a letter most players test late, if at all." : a.rareLetters.length ? "letters most players test late, if at all." : "the word is built entirely from common letters."}</p>
                         </div>
                     </div>
                     <p class="diff-links">
@@ -150,7 +151,7 @@ const webPageSchema = today && a
                         </table>
                     </div>
                     <p class="body-text reading" style="margin-top:var(--s2)">
-                        The distribution from June 2021 through November 7, 2026 (how many
+                        The distribution from June 2021 through {shortDate(ANSWERS_SNAPSHOT_THROUGH)} (how many
                         puzzles rate Easy, Moderate or Hard) is on the
                         <a href="/wordle-stats"> Wordle statistics page</a>.
                     </p>

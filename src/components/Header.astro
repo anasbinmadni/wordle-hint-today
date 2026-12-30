@@ -3,11 +3,11 @@ import Wordmark from "./Wordmark.astro";
 import { icons } from "./icons";
 
 /**
- * One list of six links, rendered once. Two summary-only <details> toggles
+ * One list of eight links, rendered once. Two summary-only <details> toggles
  * drive it through CSS :has(), so it works with no JS:
  *   - desktop: the first three links sit inline; "More" (a toggle inside the
- *     list, right after them) shows the last four as a dropdown panel.
- *   - phones: the list is hidden; the menu button before it shows all six
+ *     list, right after them) shows the last five as a dropdown panel.
+ *   - phones: the list is hidden; the menu button before it shows all eight
  *     as one panel.
  * Only one toggle is displayed per breakpoint, and each comes before the
  * links it reveals, so tab order follows the visual order.
@@ -20,6 +20,7 @@ const links = [
     { href: "/past-answers", label: "Past Answers", tier: "secondary" },
     { href: "/today-wordle-difficulty", label: "Difficulty", tier: "secondary" },
     { href: "/wordle-stats", label: "Statistics", tier: "secondary" },
+    { href: "/connections-hint", label: "Connections", tier: "secondary" },
     { href: "/blog", label: "Guides", tier: "secondary" },
 ];
 
@@ -168,7 +169,7 @@ const secondary = links.filter((l) => l.tier === "secondary");
             --panel-top: calc(100% + var(--s1));
         }
 
-        /* Dropdown: the four secondary items stack in a 200px panel under
+        /* Dropdown: the five secondary items stack in a 200px panel under
            "More" (8px padding, 44px rows). The panel box is the list's
            ::after, drawn behind them. */
         .nav__item--secondary { display: none; }
@@ -182,6 +183,7 @@ const secondary = links.filter((l) => l.tier === "secondary");
         .nav:has(.nav__more[open]) .nav__item--secondary:nth-child(6) { top: calc(var(--panel-top) + var(--s1) + 44px); }
         .nav:has(.nav__more[open]) .nav__item--secondary:nth-child(7) { top: calc(var(--panel-top) + var(--s1) + 88px); }
         .nav:has(.nav__more[open]) .nav__item--secondary:nth-child(8) { top: calc(var(--panel-top) + var(--s1) + 132px); }
+        .nav:has(.nav__more[open]) .nav__item--secondary:nth-child(9) { top: calc(var(--panel-top) + var(--s1) + 176px); }
         .nav:has(.nav__more[open]) .nav__list::after {
             content: "";
             position: absolute;
@@ -189,7 +191,7 @@ const secondary = links.filter((l) => l.tier === "secondary");
             right: 0;
             top: var(--panel-top);
             width: var(--panel-w);
-            height: calc(4 * 44px + 2 * var(--s1));
+            height: calc(5 * 44px + 2 * var(--s1));
             box-sizing: border-box;
         }
         .nav__item--secondary .navlink {

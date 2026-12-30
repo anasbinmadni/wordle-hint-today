@@ -3,7 +3,8 @@ import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FAQ from "../components/FAQ.astro";
-import { datedSlug, isLiveOrFuture, previousPuzzleDates, puzzleNumberForDate, todayApiDate } from "../lib/daily";
+import { datedSlug, isLiveOrFuture, previousPuzzleDates, puzzleNumberForDate, shortDate, todayApiDate } from "../lib/daily";
+import { ANSWERS_SNAPSHOT_THROUGH } from "../lib/answers-meta";
 
 export const prerender = false;
 
@@ -70,7 +71,7 @@ const faqItems = [
     },
     {
         q: "Does Wordle repeat answers?",
-        a: "The game's answers are drawn from a set list, and a word that has been an answer is not expected to return as one. To check a word, look it up in the month pages here; the statistics page covers the answers through November 7, 2026.",
+        a: `The game's answers are drawn from a set list, and a word that has been an answer is not expected to return as one. To check a word, look it up in the month pages here; the statistics page covers the answers through ${shortDate(ANSWERS_SNAPSHOT_THROUGH)}.`,
     },
 ];
 ---

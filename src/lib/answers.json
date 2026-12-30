@@ -11806,5 +11806,311 @@
 "number": 1967,
 "solution": "PRATE",
 "editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-08",
+"number": 1968,
+"solution": "FIRST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-09",
+"number": 1969,
+"solution": "LOAMY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-10",
+"number": 1970,
+"solution": "TRUCE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-11",
+"number": 1971,
+"solution": "BLESS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-12",
+"number": 1972,
+"solution": "KARAT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-13",
+"number": 1973,
+"solution": "MOXIE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-14",
+"number": 1974,
+"solution": "RANDY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-15",
+"number": 1975,
+"solution": "SNARK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-16",
+"number": 1976,
+"solution": "DRAWL",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-17",
+"number": 1977,
+"solution": "ROAST",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-18",
+"number": 1978,
+"solution": "BLURT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-19",
+"number": 1979,
+"solution": "CLOUT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-20",
+"number": 1980,
+"solution": "AROSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-21",
+"number": 1981,
+"solution": "STENT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-22",
+"number": 1982,
+"solution": "UPEND",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-23",
+"number": 1983,
+"solution": "FILTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-24",
+"number": 1984,
+"solution": "SNEER",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-25",
+"number": 1985,
+"solution": "SPICY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-26",
+"number": 1986,
+"solution": "TENSE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-27",
+"number": 1987,
+"solution": "SHEAF",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-28",
+"number": 1988,
+"solution": "WOOZY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-29",
+"number": 1989,
+"solution": "PEONY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-11-30",
+"number": 1990,
+"solution": "WORTH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-01",
+"number": 1991,
+"solution": "SAUCE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-02",
+"number": 1992,
+"solution": "DORKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-03",
+"number": 1993,
+"solution": "RADAR",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-04",
+"number": 1994,
+"solution": "FIGHT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-05",
+"number": 1995,
+"solution": "CRESS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-06",
+"number": 1996,
+"solution": "RALLY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-07",
+"number": 1997,
+"solution": "DIODE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-08",
+"number": 1998,
+"solution": "SMOKY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-09",
+"number": 1999,
+"solution": "QUIET",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-10",
+"number": 2000,
+"solution": "SAPPY",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-11",
+"number": 2001,
+"solution": "ZILCH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-12",
+"number": 2002,
+"solution": "AGAVE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-13",
+"number": 2003,
+"solution": "REMAP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-14",
+"number": 2004,
+"solution": "VISTA",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-15",
+"number": 2005,
+"solution": "AFIRE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-16",
+"number": 2006,
+"solution": "LAYUP",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-17",
+"number": 2007,
+"solution": "VROOM",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-18",
+"number": 2008,
+"solution": "TREAD",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-19",
+"number": 2009,
+"solution": "STUCK",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-20",
+"number": 2010,
+"solution": "NEXUS",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-21",
+"number": 2011,
+"solution": "FLUSH",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-22",
+"number": 2012,
+"solution": "DOZEN",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-23",
+"number": 2013,
+"solution": "HEDGE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-24",
+"number": 2014,
+"solution": "ABODE",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-25",
+"number": 2015,
+"solution": "SWIFT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-26",
+"number": 2016,
+"solution": "REACT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-27",
+"number": 2017,
+"solution": "GUILT",
+"editor": "Tracy Bennett"
+},
+{
+"date": "2026-12-28",
+"number": 2018,
+"solution": "SLEET",
+"editor": "Tracy Bennett"
 }
 ]

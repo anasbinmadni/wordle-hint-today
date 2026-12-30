@@ -25,6 +25,14 @@ build:{ format:"file" },
 redirects:{
 // Status pinned explicitly (permanent) so it cannot drift with Astro defaults.
 "/today-wordle-hint":{ status:301, destination:"/" },
+// Duplicate-intent aliases of the homepage: one canonical ("/"), the rest
+// 301 to it so the today/hint intent never splits across indexed copies.
+// /today-wordle-clue, /today-wordle-answer and /today-wordle-difficulty are
+// distinct intents and keep their own self-canonicals (query-free).
+"/today":{ status:301, destination:"/" },
+"/today-wordle":{ status:301, destination:"/" },
+"/wordle-hint-today":{ status:301, destination:"/" },
+"/connections":{ status:301, destination:"/connections-hint" },
 "/SolverTool":{ status:301, destination:"/wordle-solver" }
 },
 

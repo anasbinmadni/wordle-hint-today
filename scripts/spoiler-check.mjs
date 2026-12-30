@@ -116,6 +116,7 @@ const pages = [
     ...live.map((d) => `/today-wordle-difficulty?date=${d}`),
     "/wordle-archive",
     "/past-answers",
+    "/wordle-word-checker",
     ...[...new Set(live.map((d) => d.slice(0, 7)))].map((ym) => `/archive/${ym.replace("-", "/")}`),
 ];
 for (const path of pages) {
@@ -165,6 +166,16 @@ for (const [d, word] of answers) {
 {
     const r = await get(`/api/today?clues=1&n=6`, { json: true });
     report(r.status === 404, `/api/today?clues=1&n=6: 404`, `got ${r.status}`);
+    // Bare /api/today (no params): clues 1-5 only, never the answer.
+    const bare = await get(`/api/today`, { json: true });
+    let bareBody = null;
+    try { bareBody = JSON.parse(bare.text); } catch {}
+    const bareSteps = (bareBody?.clues || []).map((c) => c.n);
+    report(bare.status === 200 && JSON.stringify(bareSteps) === "[1,2,3,4,5]", `/api/today (bare): returns only clues 1-5`, `status ${bare.status} steps ${bareSteps}`);
+    report(!("answer" in (bareBody || {})), `/api/today (bare): no answer field`);
+    for (const [d, word] of answers) {
+        report(!bare.text.toLowerCase().includes(word), `/api/today (bare): free of ${d} answer`);
+    }
     const o = await get(`/api/today?date=${shift(minDate, -1)}`, { json: true });
     report(o.status === 400, `/api/today?date=<before window>: 400`, `got ${o.status}`);
     const f = await get(`/api/today?date=${shift(maxDate, 1)}`, { json: true });

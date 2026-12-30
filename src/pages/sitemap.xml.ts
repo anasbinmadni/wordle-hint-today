@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { indexableArchiveMonths, indexableDatedRange, puzzleNumberForDate, shiftApiDate, todayApiDate } from "../lib/daily";
+import { ANSWERS_SNAPSHOT_THROUGH } from "../lib/answers-meta";
 
 // Daily pages genuinely change every day: lastmod = the UTC date (the
 // date they render by default).
@@ -14,13 +15,14 @@ const dailyPages = [
     "/today-wordle-clue",
     "/today-wordle-difficulty",
     "/connections-hint",
+    // Solver pool tops up with each finished puzzle, so it changes daily.
+    "/wordle-solver",
 ];
 
 // Single sitemap for the site (the @astrojs/sitemap integration is gone).
 // No <changefreq>/<priority>: Google ignores both; lastmod is what counts.
 const staticPages: { path: string; lastmod?: string }[] = [
-    { path: "/wordle-solver" },
-    { path: "/wordle-stats" },
+    { path: "/wordle-stats", lastmod: ANSWERS_SNAPSHOT_THROUGH },
     { path: "/past-answers" },
     { path: "/wordle-archive" },
     { path: "/blog" },

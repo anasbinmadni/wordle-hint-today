@@ -4,24 +4,54 @@ import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FAQ from "../components/FAQ.astro";
 import answersData from "../lib/answers.json";
+import { getDaily, latestFinishedDate, puzzleNumberForDate, shiftApiDate, shortDate } from "../lib/daily";
 
-// Static content: prerendered at build time, served from the asset layer.
-export const prerender = true;
+// Server-rendered: the pool must stay current without a rebuild. The
+// bundled snapshot (answers.json) covers puzzles through its last row;
+// every FINISHED puzzle after that (latestFinishedDate = the newest date
+// that is no longer "today" anywhere, UTC-12..UTC+14) is fetched through
+// the same KV-cached daily layer as the archive. Live/future answers —
+// today's included — are never fetched into the pool, so the solver can
+// never spoil a puzzle still being played somewhere.
+export const prerender = false;
 
-const words: string[] = (answersData as { solution: string }[]).map((a) => a.solution);
-const generatedOn = "November 7, 2026";
+interface AnswerRow { date: string; number: number; solution: string }
+const snapshot = answersData as AnswerRow[];
+const snapshotLast = snapshot[snapshot.length - 1];
+const finishedThrough = latestFinishedDate();
+const tailDates: string[] = [];
+for (let d = shiftApiDate(snapshotLast.date, 1); d <= finishedThrough; d = shiftApiDate(d, 1)) {
+    tailDates.push(d);
+}
+const tail = await Promise.all(tailDates.map((d) => getDaily(d)));
+// A few answers have repeated over the years; the pool lists each word once.
+const words: string[] = [...new Set(snapshot.map((a) => a.solution))];
+// Through-date = the last contiguous loaded puzzle; if a tail fetch
+// fails, copy stays honest about the coverage actually loaded.
+let throughDate = snapshotLast.date;
+for (let i = 0; i < tail.length; i++) {
+    const day = tail[i];
+    if (!day || day.data.days_since_launch !== puzzleNumberForDate(tailDates[i])) break;
+    if (!words.includes(day.analysis.word)) words.push(day.analysis.word);
+    throughDate = tailDates[i];
+}
+const generatedOn = shortDate(throughDate);
+const throughNumber = puzzleNumberForDate(throughDate);
 
 const appSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
+    "@id": "https://wordlehinttoday.online/wordle-solver#solver",
     name: "Wordle Solver — Wordle Hint Today",
     url: "https://wordlehinttoday.online/wordle-solver",
     applicationCategory: "GameApplication",
     operatingSystem: "Web browser",
     browserRequirements: "Requires JavaScript",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@id": "https://wordlehinttoday.online/#organization" },
+    inLanguage: "en-US",
     description:
-        `A Wordle solver and word finder: enter green, yellow and gray letters from your board and get the past answers (through ${generatedOn}) that still fit.`,
+        `A Wordle solver and word finder: enter green, yellow and gray letters from your board and get the past answers (through puzzle #${throughNumber}, ${generatedOn}) that still fit.`,
 };
 
 const faqItems = [
@@ -31,7 +61,7 @@ const faqItems = [
     },
     {
         q: "Which words does the solver search?",
-        a: `It searches the Wordle answers published through ${generatedOn} — ${words.length.toLocaleString()} words, taken from the official daily data. Wordle answers are drawn from a fixed pool of common words, so if a word has never been an answer, treat it as a guessing word rather than a likely solution.`,
+        a: `It searches the Wordle answers published through puzzle #${throughNumber} on ${generatedOn} — ${words.length.toLocaleString()} words, taken from the official daily data and topped up daily with each puzzle once it has finished everywhere. Wordle answers are drawn from a fixed pool of common words, so if a word has never been an answer, treat it as a guessing word rather than a likely solution.`,
     },
     {
         q: "How do I use the yellow letters row?",
@@ -182,7 +212,7 @@ const faqItems = [
         countEl.textContent =
             matches.length === 0
                 ? "No past answer fits those letters. Check for a gray letter that is also green or yellow."
-                : `${matches.length.toLocaleString()} possible word${matches.length === 1 ? "" : "s"} fit your board.`;
+                : `${matches.length.toLocaleString()} possible word${matches.length === 1 ? " fits" : "s fit"} your board.`;
         noteEl.textContent =
             matches.length > show.length
                 ? `Showing the first ${show.length}. Add more letters to narrow it down.`

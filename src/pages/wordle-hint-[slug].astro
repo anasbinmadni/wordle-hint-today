@@ -137,7 +137,7 @@ const articleSchema = {
                 <p class="body-text">
                     Wordle #{num} was the puzzle for {dateLabel}. Our letter-pattern rating
                     scores it {a.difficultyLabel} ({a.difficultyScore}/10):
-                    the word holds {a.vowels} vowel{a.vowels === 1 ? "" : "s"} (A E I O U; Y is not counted) and {a.consonants} consonants,
+                    the word holds {a.vowels} vowel{a.vowels === 1 ? "" : "s"} (A E I O U; Y is not counted) and {a.consonants} consonant{a.consonants === 1 ? "" : "s"},
                     starts with {a.firstLetter} and ends with {a.lastLetter}.
                     {a.hasRepeating
                         ? ` It repeats the letter ${a.repeatedLetters.join(", ")}, a pattern that proved tricky for many players because standard elimination guesses assume five distinct letters.`

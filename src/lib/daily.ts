@@ -293,8 +293,8 @@ export function buildClues(a: WordAnalysis, puzzleNumber?: number): Clue[] {
             label: "Letter pattern",
             hint: "Repeats, rare letters and the word's shape.",
             text: (a.hasRepeating
-                ? `Watch out: the answer repeats the letter ${a.repeatedLetters.join(", ")}. It has ${a.consonants} consonant slots, and ${a.rareLetters.length ? `it uses the uncommon letter ${a.rareLetters.join(", ")}.` : "it uses common consonants only."}`
-                : `All five letters are different, so there are no repeats to trip you up. The word has ${a.consonants} consonants, and ${a.rareLetters.length ? `one of them is the uncommon ${a.rareLetters.join(", ")}.` : "all of them are common letters."}`) +
+                ? `Watch out: the answer repeats the letter${a.repeatedLetters.length === 1 ? "" : "s"} ${a.repeatedLetters.join(", ")}. It has ${a.consonants} consonant slot${a.consonants === 1 ? "" : "s"}, and ${a.rareLetters.length ? `it uses the uncommon letter${a.rareLetters.length === 1 ? "" : "s"} ${a.rareLetters.join(", ")}.` : "it uses common consonants only."}`
+                : `All five letters are different, so there are no repeats to trip you up. The word has ${a.consonants} consonant${a.consonants === 1 ? "" : "s"}, and ${a.rareLetters.length ? `${a.rareLetters.length === 1 ? "one of them is" : "some of them are"} the uncommon ${a.rareLetters.join(", ")}.` : "all of them are common letters."}`) +
                 ` Its shape is ${shapeOf(a)} (C is a consonant, V a vowel; Y counts as a consonant).`,
             delivery: "api",
             kind: "text",

@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { liveWindow, puzzleNumberForDate, todayApiDate } from "../lib/daily";
+import { indexableArchiveMonths, indexableDatedRange, puzzleNumberForDate, shiftApiDate, todayApiDate } from "../lib/daily";
 
 // Daily pages genuinely change every day: lastmod = the UTC date (the
 // date they render by default).
@@ -54,25 +54,23 @@ export const GET: APIRoute = async () => {
         xml += `  </url>\n`;
     }
 
-    // Month archives, June 2021 -> current month
-    for (let y = 2021; y <= ty; y++) {
-        const startM = y === 2021 ? 6 : 1;
-        const endM = y === ty ? tm : 12;
-        for (let m = startM; m <= endM; m++) {
-            const isCurrent = y === ty && m === tm;
-            const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
-            const lastmod = isCurrent ? today : `${y}-${String(m).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
-            xml += `  <url>\n    <loc>${baseUrl}/archive/${y}/${String(m).padStart(2, "0")}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n`;
-        }
+    // Month archives: only the indexable window (current UTC month + previous
+    // ones, see INDEXABLE_ARCHIVE_MONTHS). Older months are "noindex, follow"
+    // and stay out of the sitemap. Oldest first.
+    for (const { year: y, month: m } of [...indexableArchiveMonths()].reverse()) {
+        const isCurrent = y === ty && m === tm;
+        const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
+        const lastmod = isCurrent ? today : `${y}-${String(m).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
+        xml += `  <url>\n    <loc>${baseUrl}/archive/${y}/${String(m).padStart(2, "0")}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n`;
     }
 
-    // Dated puzzle pages, 2021-06-19 -> the newest finished puzzle. A date
-    // that is still "today" anywhere (>= UTC-12 date) redirects to
-    // /?date=..., so it is not listed.
-    const start = new Date("2021-06-19T12:00:00Z");
-    const end = new Date(`${liveWindow().minDate}T12:00:00Z`);
-    for (let d = new Date(start); d < end; d.setUTCDate(d.getUTCDate() + 1)) {
-        const apiDate = d.toISOString().slice(0, 10);
+    // Dated puzzle pages: only the newest INDEXABLE_DATED_DAYS finished
+    // puzzles. The window ends at the live window's minDate (exclusive): a
+    // date still "today" anywhere redirects to /?date=..., so it is not
+    // listed. Older dated pages are "noindex, follow" and not listed.
+    const { from, toExclusive } = indexableDatedRange();
+    for (let apiDate = from; apiDate < toExclusive; apiDate = shiftApiDate(apiDate, 1)) {
+        if (apiDate < "2021-06-19") continue;
         const id = puzzleNumberForDate(apiDate);
         xml += `  <url>\n    <loc>${baseUrl}/wordle-hint-${id}-${apiDate}</loc>\n    <lastmod>${apiDate}</lastmod>\n  </url>\n`;
     }

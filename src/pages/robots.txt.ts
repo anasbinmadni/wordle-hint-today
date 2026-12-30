@@ -1,29 +1,15 @@
 import type { APIRoute } from "astro";
 
-
-export const GET: APIRoute = () => {
-
-
-const robots = `
-
-User-agent: *
-
+// Everything is crawlable. Deliberately no Disallow for /api/ (it carries an
+// X-Robots-Tag: noindex header, which a Disallow would hide from Google) or
+// for old archive pages (they are "noindex, follow"; Google must crawl them
+// to see that).
+const robots = `User-agent: *
 Allow: /
 
+Sitemap: https://wordlehinttoday.online/sitemap.xml`;
 
-Sitemap: https://wordlehinttoday.online/sitemap.xml
-
-`;
-
-
-return new Response(
-robots.trim(),
-{
-headers:{
-"Content-Type":"text/plain"
-}
-}
-);
-
-
-};
+export const GET: APIRoute = () =>
+    new Response(robots, {
+        headers: { "Content-Type": "text/plain" },
+    });

@@ -1,0 +1,47 @@
+---
+import { icons } from "./icons";
+
+/**
+ * Archive tables show the first 5 answer-tile rows; the rest open from
+ * this expand control. Every row stays in the HTML (SEO + no-JS readers
+ * see the full table, toggle hidden); the inline script collapses the
+ * extra rows before paint. Place inside a `[data-archive]` wrapper that
+ * also contains the table; answer rows carry `data-archive-row` (live
+ * rows without an answer never do, so they are never hidden).
+ */
+interface Props {
+    total: number;
+    visible?: number;
+    controlsId: string;
+}
+
+const { total, visible = 5, controlsId } = Astro.props;
+const extra = Math.max(0, total - visible);
+---
+
+{extra > 0 && (
+    <>
+        <button type="button" class="archive-toggle" aria-expanded="false" aria-controls={controlsId} data-archive-toggle data-more={`Show ${extra} more answers`} hidden>
+            <span data-archive-label>Show {extra} more answers</span><span class="archive-toggle__chev" set:html={icons.chevronDown} />
+        </button>
+        <script is:inline define:vars={{ visible }}>
+            (function () {
+                var btn = document.currentScript.previousElementSibling;
+                var wrap = btn && btn.closest("[data-archive]");
+                if (!wrap) return;
+                var rows = wrap.querySelectorAll("[data-archive-row]");
+                var label = btn.querySelector("[data-archive-label]");
+                function set(open) {
+                    for (var i = visible; i < rows.length; i++) rows[i].hidden = !open;
+                    btn.setAttribute("aria-expanded", String(open));
+                    label.textContent = open ? "Show fewer answers" : btn.getAttribute("data-more");
+                }
+                set(false);
+                btn.hidden = false;
+                btn.addEventListener("click", function () {
+                    set(btn.getAttribute("aria-expanded") !== "true");
+                });
+            })();
+        </script>
+    </>
+)}

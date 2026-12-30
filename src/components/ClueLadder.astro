@@ -41,6 +41,9 @@ const hasAnswer = clues.some((c) => c.kind === "answer");
 const firstClue = clues.find((c) => c.kind !== "answer")?.n;
 
 const revealLabel = (kind: string) => (kind === "answer" ? "Reveal the answer" : `Reveal ${noun}`);
+// One distinct icon per step, in ladder order: meaning, letter pattern,
+// first letter, last letter, tile reveal, answer (lock).
+const stepIcons = [icons.bookOpen, icons.shapes, icons.firstLetter, icons.lastLetter, icons.layoutGrid, icons.lock];
 const blanks = [0, 1, 2, 3, 4];
 const progressText = hasAnswer
     ? `0 of ${total} ${noun}s revealed · answer locked`
@@ -64,7 +67,13 @@ const progressText = hasAnswer
         >
             <div class="clue__num" aria-hidden="true">{clue.n}</div>
             <div class="clue__head">
-                <p class="clue__label">{clue.label}</p>
+                <p class="clue__label">
+                    <span class="clue__ico" set:html={stepIcons[clue.n - 1] ?? icons.eye} />
+                    <span>{clue.label}</span>
+                    {clue.kind === "answer" && (
+                        <span class="clue__locked" data-locked-badge><span class="clue__locked-ico" set:html={icons.lock} /><span data-locked-text>Locked</span></span>
+                    )}
+                </p>
                 <p class="clue__hint">{clue.hint}</p>
             </div>
             <div class="clue__action">
@@ -223,12 +232,15 @@ const progressText = hasAnswer
             const body = card.querySelector<HTMLElement>("[data-clue-body]");
             const clueNum = card.dataset.clue || "";
             const isAnswer = card.dataset.kind === "answer";
+            const badgeText = card.querySelector<HTMLElement>("[data-locked-text]");
             let armed = false;
 
+            const setBadge = (text: string) => { if (badgeText) badgeText.textContent = text; };
             const disarm = () => {
                 armed = false;
                 card.classList.remove("is-armed");
                 label(btn, revealText(card));
+                setBadge("Locked");
             };
 
             btn.addEventListener("click", async () => {
@@ -245,6 +257,7 @@ const progressText = hasAnswer
                     armed = true;
                     card.classList.add("is-armed");
                     label(btn, "Tap again to show");
+                    setBadge("Still locked");
                     updateProgress("Tap the answer button once more to show it.");
                     return;
                 }
@@ -270,6 +283,7 @@ const progressText = hasAnswer
                 card.classList.add("is-open");
                 btn.setAttribute("aria-expanded", "true");
                 label(btn, "Hide");
+                setBadge("Shown");
                 revealed.add(clueNum);
                 updateNext();
                 updateStrip();

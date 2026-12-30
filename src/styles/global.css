@@ -379,9 +379,42 @@ img, svg, video { max-width: 100%; }
 }
 
 .clue__label {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
     font-weight: 600;
     font-size: 0.9375rem;
     line-height: 1.35;
+}
+
+/* One distinct step icon beside each label (Lucide family, 18px here). */
+.clue__ico { display: inline-flex; flex: none; color: var(--color-muted); }
+.clue__ico svg { width: 18px; height: 18px; display: block; }
+.clue.is-open .clue__ico { color: var(--color-tile); }
+.clue--answer .clue__ico { color: var(--color-yellow); }
+
+/* Locked badge on the answer card: visible in server HTML, text updated
+   by the ladder script (Locked -> Still locked -> Shown). */
+.clue__locked {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border: 1px solid color-mix(in srgb, var(--color-yellow) 65%, var(--color-hairline));
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-yellow);
+    white-space: nowrap;
+}
+.clue__locked-ico { display: inline-flex; }
+.clue__locked-ico svg { width: 12px; height: 12px; display: block; }
+.clue--answer.is-open .clue__locked {
+    border-color: color-mix(in srgb, var(--color-tile) 65%, var(--color-hairline));
+    color: var(--color-tile);
 }
 
 .clue__hint {
@@ -407,7 +440,11 @@ img, svg, video { max-width: 100%; }
 
 .clue__body .tiles { margin-top: var(--s1); }
 
-/* The answer step: same row, flagged with a yellow (caution) number tile. */
+/* The answer step: same row, flagged with a yellow (caution) number tile
+   and a dashed caution border, so the locked card reads as locked at a
+   glance. Solid once opened. */
+.clue--answer { border-style: dashed; border-color: color-mix(in srgb, var(--color-yellow) 55%, var(--color-hairline)); }
+.clue--answer.is-open { border-style: solid; border-color: var(--color-hairline); }
 .clue--answer .clue__num {
     border-color: var(--color-yellow);
     color: var(--color-yellow);
@@ -480,8 +517,13 @@ img, svg, video { max-width: 100%; }
 .clue.is-open .clue__ph { display: none; }
 
 /* "Your word so far": a persistent five-tile strip at the top of the
-   ladder, filled only from clues the reader has opened. */
+   ladder, filled only from clues the reader has opened. Sticky under the
+   site header while the ladder scrolls, so the letters already known
+   stay in view; opaque card background, z-index below the header (50). */
 .ladder-strip {
+    position: sticky;
+    top: calc(var(--header-h) + 8px);
+    z-index: 40;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -490,7 +532,12 @@ img, svg, video { max-width: 100%; }
     padding: 4px 10px;
     border: 1px solid var(--color-hairline);
     border-radius: 8px;
+    background: var(--color-card);
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.35);
 }
+
+/* Anchor/scroll landings clear both the header and the sticky strip. */
+.clue { scroll-margin-top: calc(var(--header-h) + 64px); }
 .ladder-strip__label {
     font-size: 0.75rem;
     font-weight: 600;
@@ -693,6 +740,31 @@ img, svg, video { max-width: 100%; }
 .diff-pill--hard { border-color: color-mix(in srgb, var(--color-yellow) 70%, var(--color-hairline)); }
 
 .archive-lede { max-width: 62ch; }
+
+/* Archive tables: first 5 answer rows, rest behind an expand toggle
+   (all rows stay in the HTML; without JS every row shows). */
+.puzzle-table tr[hidden] { display: none !important; }
+.archive-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    margin-top: var(--s2);
+    padding: 0 14px;
+    border: 1px solid var(--color-hairline);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.archive-toggle:hover { border-color: var(--color-muted); background: var(--color-surface-2); }
+.archive-toggle[hidden] { display: none; }
+.archive-toggle__chev { display: inline-flex; transition: transform 160ms ease; }
+.archive-toggle__chev svg { width: var(--icon); height: var(--icon); display: block; }
+.archive-toggle[aria-expanded="true"] .archive-toggle__chev { transform: rotate(180deg); }
 
 /* Puzzle tables (30-day archive, month pages): Date | Puzzle | Answer |
    Difficulty | link. On phones each row becomes a two-line grid instead

@@ -16,8 +16,16 @@ export const prerender = false;
  * 503 and the client falls back to its clearly labelled local record.
  *
  *   GET  /api/poll?date=YYYY-MM-DD        -> { date, puzzleNumber, total, counts, average }
- *   POST /api/poll { date, vote }         -> same shape after recording
+ *   POST /api/poll { date, vote }         -> same shape after recording,
+ *        plus { recorded: true, yourVote } confirming the write landed
  *        vote is "1".."6", "x" (didn't get it), or null (clear my vote)
+ *
+ * Cache discipline: every response is no-store (browser + CDN), the
+ * client fetches with cache:"no-store", and KV reads use the shortest
+ * cacheTtl KV allows (30s), so a recorded vote is reflected on the next
+ * read instead of a stale edge copy. KV itself is eventually consistent
+ * across locations; the POST response carries the counts as written, so
+ * the voter's own screen is never downgraded by a lagging replica.
  */
 
 const VOTES = ["1", "2", "3", "4", "5", "6", "x"] as const;
@@ -29,7 +37,11 @@ const emptyCounts = (): Counts => ({ "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6"
 const json = (status: number, body: unknown) =>
     new Response(JSON.stringify(body), {
         status,
-        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+        headers: {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store",
+            "CDN-Cache-Control": "no-store",
+        },
     });
 
 async function getKv(): Promise<any | null> {
@@ -51,7 +63,7 @@ function pollableDate(date: string | null | undefined): date is string {
 }
 
 async function readCounts(kv: any, date: string): Promise<Counts> {
-    const raw = await kv.get(`poll:${date}`, "json").catch(() => null);
+    const raw = await kv.get(`poll:${date}`, { type: "json", cacheTtl: 30 }).catch(() => null);
     const counts = emptyCounts();
     if (raw && typeof raw === "object") {
         for (const v of VOTES) {
@@ -130,7 +142,7 @@ export const POST: APIRoute = async ({ request }) => {
     if (!kv) return json(503, { error: "Community counts are unavailable right now.", available: false });
 
     const marker = await voterMarker(request, date);
-    const previous: string | null = marker ? await kv.get(marker).catch(() => null) : null;
+    const previous: string | null = marker ? await kv.get(marker, { cacheTtl: 30 }).catch(() => null) : null;
     const counts = await readCounts(kv, date);
 
     if (previous !== vote) {
@@ -143,6 +155,15 @@ export const POST: APIRoute = async ({ request }) => {
             if (vote) await kv.put(marker, vote, { expirationTtl: 60 * 60 * 24 * 60 });
             else await kv.delete(marker);
         }
+        // Write verification: read the counts back at the shortest KV
+        // cacheTtl. The response still carries the counts as written
+        // (a lagging replica must not un-record this vote on screen);
+        // writeVerified simply reports whether the read-back already
+        // matches, which the local gate asserts end-to-end.
+        const readBack = await readCounts(kv, date);
+        const writeVerified = VOTES.every((v) => readBack[v] === counts[v]);
+        return json(200, { ...payload(date, counts), recorded: true, yourVote: vote, writeVerified });
     }
-    return json(200, payload(date, counts));
+    // Same vote again from this connection: already counted once.
+    return json(200, { ...payload(date, counts), recorded: true, yourVote: vote, writeVerified: true });
 };

@@ -10,6 +10,9 @@ import {
     getDaily,
     isIndexableArchiveMonth,
     latestFinishedDate,
+    liveWindow,
+    puzzleNumberForDate,
+    shiftApiDate,
     todayApiDate,
     type DailyPuzzle, tinyDate
 } from "../../../lib/daily";
@@ -53,6 +56,19 @@ const puzzles: DailyPuzzle[] = (await Promise.all(
     )
 )).filter((d): d is DailyPuzzle => d !== null);
 puzzles.reverse();
+
+// Still-live dates in this month (after the newest finished puzzle, up to
+// the newest date that is "today" anywhere): listed by number only, no
+// answer and no letters, linking to that date's hints — so the current
+// month always rolls over to include yesterday's puzzle instead of
+// appearing to stop a day early. They join the answer rows (and the
+// ItemList schema) only once finished everywhere.
+const liveMax = liveWindow().maxDate;
+const liveRows: { d: string; n: number }[] = [];
+for (let d = shiftApiDate(finished, 1); d <= liveMax; d = shiftApiDate(d, 1)) {
+    if (d.slice(0, 7) === `${year}-${month}`) liveRows.push({ d, n: puzzleNumberForDate(d) });
+}
+liveRows.reverse();
 
 const hardCount = puzzles.filter((p) => p.analysis.difficultyLabel === "Hard").length;
 const easyCount = puzzles.filter((p) => p.analysis.difficultyLabel === "Easy").length;
@@ -102,8 +118,8 @@ const noindex = !isIndexableArchiveMonth(numYear, numMonth);
             <h1 class="title">Wordle Answers for {monthName} {year}</h1>
             <p class="lede archive-lede">
                 {puzzles.length > 0
-                    ? `${monthName} ${year} brought ${puzzles.length} puzzles: ${hardCount} rated Hard and ${easyCount} rated Easy by our letter-pattern rating. Every day below links to its own page of clues and analysis.`
-                    : `No puzzle data is available for ${monthName} ${year} yet.`}
+                    ? `${monthName} ${year} brought ${puzzles.length} finished puzzles: ${hardCount} rated Hard and ${easyCount} rated Easy by our letter-pattern rating. Every finished day below links to its own page of clues and analysis.${liveRows.length ? ` ${liveRows.length === 1 ? "One puzzle is" : `${liveRows.length} puzzles are`} still live in some time zones and listed without an answer.` : ""}`
+                    : `No finished puzzle data is available for ${monthName} ${year} yet.${liveRows.length ? " The live puzzle below links to its hints." : ""}`}
             </p>
         </header>
 
@@ -114,6 +130,15 @@ const noindex = !isIndexableArchiveMonth(numYear, numMonth);
                     <tr><th>Date</th><th>Puzzle</th><th>Answer</th><th>Difficulty</th><th></th></tr>
                 </thead>
                 <tbody id="archive-rows">
+                    {liveRows.map(({ d, n }) => (
+                        <tr class="live-row">
+                            <td class="nowrap"><time datetime={d}>{tinyDate(d)}<span class="opt-m">, {d.slice(0, 4)}</span></time></td>
+                            <td>#{n}</td>
+                            <td class="live-note">Live now in some time zones</td>
+                            <td></td>
+                            <td class="nowrap"><a href={`/?date=${d}`}>Wordle #{n} hints</a></td>
+                        </tr>
+                    ))}
                     {puzzles.map((p) => (
                         <tr data-archive-row>
                             <td class="nowrap"><time datetime={p.apiDate}>{tinyDate(p.apiDate)}<span class="opt-m">, {p.apiDate.slice(0, 4)}</span></time></td>
@@ -139,4 +164,5 @@ const noindex = !isIndexableArchiveMonth(numYear, numMonth);
 
 <style>
     .month-nav { display: flex; gap: 1rem; flex-wrap: wrap; padding: 2rem 0 1rem; }
+    .live-note { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.5; }
 </style>

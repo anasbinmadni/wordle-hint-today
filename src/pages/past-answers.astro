@@ -3,22 +3,24 @@ import { jsonLd } from "../lib/jsonld";
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FAQ from "../components/FAQ.astro";
-import { datedSlug, latestFinishedDate, puzzleNumberForDate, shiftApiDate, todayApiDate } from "../lib/daily";
+import { datedSlug, isLiveOrFuture, previousPuzzleDates, puzzleNumberForDate, todayApiDate } from "../lib/daily";
 
 export const prerender = false;
 
 const todayStr = todayApiDate();
 const [ty, tm] = todayStr.split("-").map(Number);
 
-// Depth links: the latest seven finished puzzles (dates no longer live in
-// any time zone), newest first. Built from the date alone (no data fetch)
-// and named by number + date, never by answer.
-const finished = latestFinishedDate();
-const latest = Array.from({ length: 7 }, (_, i) => {
-    const d = shiftApiDate(finished, -i);
+// Depth links: the latest seven puzzles before today's (UTC), newest
+// first — yesterday's puzzle is always first, even while it is still
+// live in some time zones. Built from the date alone (no data fetch)
+// and named by number + date, never by answer; a still-live puzzle
+// links to its hints and is labelled live, finished ones to their
+// dated answer page.
+const latest = previousPuzzleDates(todayStr, 7).map((d) => {
     const n = puzzleNumberForDate(d);
+    const live = isLiveOrFuture(d);
     const label = new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
-    return { url: datedSlug(n, d), name: `Wordle #${n}`, label };
+    return { url: live ? `/?date=${d}` : datedSlug(n, d), name: `Wordle #${n}`, label: live ? `${label} · live now` : label };
 });
 const startYear = 2021;
 const startMonth = 6;
@@ -102,7 +104,7 @@ const faqItems = [
                     <li><a href={l.url}><strong>{l.name}</strong><span>{l.label}</span></a></li>
                 ))}
             </ul>
-            <p class="latest-more">The last 30 days are on the <a href="/wordle-archive">recent Wordle answers</a> page.</p>
+            <p class="latest-more">A puzzle marked live is still being played in some time zones, so it links to hints with the answer hidden. The last 30 days are on the <a href="/wordle-archive">recent Wordle answers</a> page.</p>
         </section>
 
         {archiveTree.map((yearData) => (

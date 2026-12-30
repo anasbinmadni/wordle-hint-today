@@ -37,7 +37,7 @@ const verdict =
         scale. {verdict}
         {avg !== null && (
             <>
-                {" "}The previous {recent.length} puzzles averaged {avg}/10, and today rates
+                {" "}The previous {recent.length} puzzles (#{recent[0].num}–#{recent[recent.length - 1].num}) averaged {avg}/10, and today rates
                 harder than {harderThan} of them{tiedWith ? ` and level with ${tiedWith}` : ""}.
                 {hardInWindow
                     ? ` ${hardInWindow} of those ${recent.length} rated Hard${lastHardIdx >= 0 ? `, the most recent ${lastHardIdx + 1} day${lastHardIdx === 0 ? "" : "s"} ago (#${recent[lastHardIdx].num})` : ""}.`

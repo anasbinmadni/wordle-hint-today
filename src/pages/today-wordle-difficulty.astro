@@ -122,7 +122,7 @@ const webPageSchema = today && a
                     <h2 class="h2">The last fourteen days</h2>
                     <p class="body-text reading">
                         One rating on its own is hard to judge. Here is today beside the
-                        previous two weeks — quote it, cite it, compare your streak against it.
+                        previous two weeks{recent.length ? ` (#${recent[0].data.days_since_launch}–#${recent[recent.length - 1].data.days_since_launch})` : ""} — quote it, cite it, compare your streak against it.
                     </p>
                     <div class="table-scroll">
                         <table class="data-table diff-table">

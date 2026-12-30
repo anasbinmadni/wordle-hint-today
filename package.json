@@ -22,5 +22,9 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "subtlex-word-frequencies": "^2.0.0",
+    "word-list": "^4.1.0"
   }
 }

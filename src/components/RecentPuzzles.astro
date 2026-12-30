@@ -48,7 +48,7 @@ const MASKED = Array.from({ length: 5 }, () => ({ letter: "", state: "blank" as 
             without JS, where every row stays visible); the script below
             rewrites it before paint and keeps it in step with the expand
             control ("showing 5 of 14", then "showing all 14"). */}
-        <p class="recent__sub">Newest first · #{rows[0].num}–#{rows[rows.length - 1].num} · <span data-recent-count>{`${rows.length} puzzles`}</span>{liveRows.length > 0 && <> · {liveRows.map((r) => `#${r.num}`).join(", ")} still live in some time zones, answer hidden</>}</p>
+        <p class="recent__sub">Newest first · #{rows[0].num}–#{rows[rows.length - 1].num} · <span data-recent-count>{`${rows.length} puzzle${rows.length === 1 ? "" : "s"}`}</span>{liveRows.length > 0 && <> · {liveRows.map((r) => `#${r.num}`).join(", ")} still live in some time zones, answer hidden</>}</p>
         <ol class="recent__list" id={`${id}-list`} aria-label={`Recent puzzles, latest ${rows.length} before puzzle #${puzzleNumberForDate(anchorDate)}`}>
             {rows.map((r) => (
                 <li class="recent__row">

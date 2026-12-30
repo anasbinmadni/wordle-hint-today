@@ -126,7 +126,7 @@ const faqItems = today
                         <p class="body-text">
                             Puzzle #{num} was published on {dateLabel}.
                             Its answer, {today.analysis.word}, uses {today.analysis.vowels} vowel{today.analysis.vowels === 1 ? "" : "s"}
-                            and {today.analysis.consonants} consonants.
+                            and {today.analysis.consonants} consonant{today.analysis.consonants === 1 ? "" : "s"}.
                             {today.analysis.hasRepeating
                                 ? ` It repeats the letter ${today.analysis.repeatedLetters.join(", ")}, which is where many players lose a guess — most of us test five different letters at a time.`
                                 : " All five letters are different, so a varied opening guess covers a lot of ground against it."}

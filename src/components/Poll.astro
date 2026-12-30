@@ -14,6 +14,14 @@
  * (this browser's `wht-poll-<date>` localStorage picks, including
  * streaks) still works, clearly labelled as local.
  *
+ * Backup + reminder (also local only, no account, no server): export
+ * downloads every `wht-poll-*` pick plus the reminder setting as JSON;
+ * import validates strictly and merges — a pick already in this browser
+ * always wins, imported picks only fill gaps. The reminder is honest
+ * about its limits: an in-page banner on visits at/after the chosen
+ * time while today is unmarked, plus a downloadable daily calendar
+ * (.ics) reminder. There is no push service behind it.
+ *
  * CLS: stats grid, both distributions, pick/benchmark lines and the
  * button row are all in the server HTML at final height; voting only
  * swaps text and bar heights in place. The section ships `hidden`
@@ -89,6 +97,31 @@ const distLabels = ["1", "2", "3", "4", "5", "6", "X"];
         </button>
         <button type="button" class="poll__change is-off" data-poll-change disabled>Change my pick</button>
         <span class="poll__share-note" data-share-note aria-live="polite"></span>
+    </div>
+    <div class="poll__backup" aria-label="Back up your record and set a reminder">
+        <p class="poll__stats-h">Your record, your copy</p>
+        <p class="poll__backup-sub">Your streak lives only in this browser — no account, nothing on a server. Export a backup file to keep it safe or move it to another browser; importing fills gaps and never overwrites a pick already here.</p>
+        <div class="poll__backup-row">
+            <button type="button" class="poll__tool" data-export>Export backup</button>
+            <button type="button" class="poll__tool" data-import-btn>Import backup</button>
+            <input type="file" accept="application/json,.json" data-import-file hidden aria-label="Choose a backup file to import" />
+        </div>
+        <details class="poll__paste">
+            <summary>Paste a backup instead</summary>
+            <label class="poll__paste-l" for="poll-import-text">Backup JSON</label>
+            <textarea id="poll-import-text" data-import-text rows="3" spellcheck="false" placeholder='{"app":"wordle-hint-today","picks":{"2026-12-30":"4"}}'></textarea>
+            <button type="button" class="poll__tool" data-import-paste>Import pasted backup</button>
+        </details>
+        <div class="poll__reminder">
+            <label class="poll__reminder-l">
+                <input type="checkbox" data-reminder-on /> Remind me daily at
+            </label>
+            <input type="time" data-reminder-time value="08:00" aria-label="Daily reminder time" />
+            <button type="button" class="poll__tool" data-reminder-ics>Calendar reminder (.ics)</button>
+        </div>
+        <p class="poll__backup-sub">The reminder is local and honest about it: this page shows a banner when you visit at or after your time with today unmarked — there is no push service. The calendar file is the reliable route; it repeats daily in your own calendar app.</p>
+        <p class="poll__banner" data-reminder-banner role="status" hidden></p>
+        <p class="poll__backup-note" data-backup-note aria-live="polite"></p>
     </div>
     <ul class="poll__next">
         <li>Next time you are stuck, the <a href="/wordle-solver">Wordle solver narrows the word list from your green, yellow and gray letters</a>.</li>
@@ -182,6 +215,39 @@ const distLabels = ["1", "2", "3", "4", "5", "6", "X"];
         text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
     }
     .poll__share-note { font-size: 0.8125rem; color: var(--color-muted); }
+    .poll__backup { margin-top: var(--s3); border-top: 1px solid var(--color-hairline); padding-top: var(--s2); }
+    .poll__backup-sub { margin-top: 4px; font-size: 0.8125rem; line-height: 1.5; color: var(--color-muted); }
+    .poll__backup-row, .poll__reminder { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s1); }
+    .poll__tool {
+        min-height: 44px; padding: 0 14px;
+        border: 1px solid var(--color-hairline); border-radius: 8px;
+        background: var(--color-surface-2); color: var(--color-ink);
+        font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    }
+    .poll__tool:focus-visible, .poll__paste summary:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+    .poll__paste { margin-top: var(--s1); font-size: 0.875rem; }
+    .poll__paste summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--color-muted); text-decoration: underline; text-underline-offset: 3px; }
+    .poll__paste-l { display: block; font-weight: 600; margin-bottom: 4px; }
+    .poll__paste textarea {
+        width: 100%; box-sizing: border-box; padding: 8px;
+        border: 1px solid var(--color-hairline); border-radius: 8px;
+        background: var(--color-card); color: var(--color-ink);
+        font: inherit; font-size: 0.8125rem;
+    }
+    .poll__paste .poll__tool { margin-top: var(--s1); }
+    .poll__reminder-l { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+    .poll__reminder-l input { width: 20px; height: 20px; }
+    .poll__reminder input[type="time"] {
+        min-height: 44px; padding: 0 8px;
+        border: 1px solid var(--color-hairline); border-radius: 8px;
+        background: var(--color-card); color: var(--color-ink); font: inherit; font-size: 0.875rem;
+    }
+    .poll__banner {
+        margin-top: var(--s2); padding: 10px 12px;
+        border: 1px solid #477A43; border-radius: 8px;
+        background: var(--color-surface-2); font-weight: 600; font-size: 0.9375rem;
+    }
+    .poll__backup-note { margin-top: var(--s1); min-height: 1.5em; font-size: 0.8125rem; color: var(--color-muted); }
     .poll__next { margin: 0; padding-left: 1.1em; font-size: 0.9375rem; line-height: 1.55; color: var(--color-muted); }
     .poll__next li { margin-top: 4px; }
     .poll__next a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
@@ -347,7 +413,7 @@ const distLabels = ["1", "2", "3", "4", "5", "6", "X"];
             const dist = poll.querySelector<HTMLElement>("[data-community-dist]");
             if (dist) {
                 dist.setAttribute("aria-label", total
-                    ? `Community guess distribution from ${total} votes on this site: ${["1", "2", "3", "4", "5", "6"].map((v) => `${counts[v] || 0} in ${v}`).join(", ")}, ${counts.x || 0} not solved.`
+                    ? `Community guess distribution from ${total} vote${total === 1 ? "" : "s"} on this site: ${["1", "2", "3", "4", "5", "6"].map((v) => `${counts[v] || 0} in ${v}`).join(", ")}, ${counts.x || 0} not solved.`
                     : "Community guess distribution: no votes recorded yet.");
             }
             if (benchmark) {
@@ -476,6 +542,125 @@ const distLabels = ["1", "2", "3", "4", "5", "6", "X"];
                 if (shareNote) shareNote.textContent = text;
             }
         });
+
+        // ---- Backup export/import + local reminder (no server) ----
+        const backupNote = poll.querySelector<HTMLElement>("[data-backup-note]");
+        const note = (t: string) => { if (backupNote) backupNote.textContent = t; };
+        const reminderKey = "wht-reminder";
+        type Reminder = { enabled: boolean; time: string };
+        const readReminder = (): Reminder => {
+            try {
+                const r = JSON.parse(localStorage.getItem(reminderKey) || "null");
+                if (r && typeof r.enabled === "boolean" && /^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)) return r;
+            } catch { /* fall through */ }
+            return { enabled: false, time: "08:00" };
+        };
+        const saveReminder = (r: Reminder) => { try { localStorage.setItem(reminderKey, JSON.stringify(r)); } catch { /* private mode */ } };
+
+        poll.querySelector<HTMLButtonElement>("[data-export]")?.addEventListener("click", () => {
+            const picks: Record<string, string> = {};
+            localPicks().forEach((v, d) => { picks[d] = v; });
+            const payload = { app: "wordle-hint-today", version: 1, exportedAt: new Date().toISOString(), picks, reminder: readReminder() };
+            const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `wordle-hint-today-backup-${date}.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            const n = Object.keys(picks).length;
+            note(n ? `Backup downloaded: ${n} marked puzzle${n === 1 ? "" : "s"} plus your reminder setting. Keep the file somewhere safe.` : "Backup downloaded — it holds no marked puzzles yet, just your reminder setting.");
+        });
+
+        function importBackup(text: string) {
+            let data: unknown;
+            try { data = JSON.parse(text); } catch { note("That backup could not be read — it is not valid JSON. Nothing was changed."); return; }
+            const obj = data as { app?: unknown; picks?: unknown; reminder?: unknown };
+            if (!obj || typeof obj !== "object" || obj.app !== "wordle-hint-today" || !obj.picks || typeof obj.picks !== "object") {
+                note("That file is not a Wordle Hint Today backup. Nothing was changed.");
+                return;
+            }
+            const existing = localPicks();
+            let added = 0, kept = 0, skipped = 0;
+            for (const [d, v] of Object.entries(obj.picks as Record<string, unknown>)) {
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || typeof v !== "string" || !["1", "2", "3", "4", "5", "6", "x"].includes(v)) { skipped++; continue; }
+                if (existing.has(d)) { kept++; continue; } // this browser's pick always wins
+                try { localStorage.setItem(`wht-poll-${d}`, v); added++; } catch { skipped++; }
+            }
+            const r = obj.reminder as Reminder | undefined;
+            if (r && typeof r.enabled === "boolean" && /^([01]\d|2[0-3]):[0-5]\d$/.test(r.time) && !localStorage.getItem(reminderKey)) {
+                saveReminder(r);
+                syncReminderInputs();
+            }
+            show(read());
+            checkReminder();
+            note(`Import done: ${added} pick${added === 1 ? "" : "s"} added, ${kept} already here and kept as-is${skipped ? `, ${skipped} entr${skipped === 1 ? "y" : "ies"} skipped as unreadable` : ""}. Your streak above now includes the imported days.`);
+        }
+        const importFile = poll.querySelector<HTMLInputElement>("[data-import-file]");
+        poll.querySelector<HTMLButtonElement>("[data-import-btn]")?.addEventListener("click", () => importFile?.click());
+        importFile?.addEventListener("change", async () => {
+            const f = importFile.files?.[0];
+            importFile.value = "";
+            if (f) importBackup(await f.text());
+        });
+        poll.querySelector<HTMLButtonElement>("[data-import-paste]")?.addEventListener("click", () => {
+            const ta = poll.querySelector<HTMLTextAreaElement>("[data-import-text]");
+            if (ta && ta.value.trim()) importBackup(ta.value);
+            else note("Paste your backup JSON first, then import.");
+        });
+
+        const reminderOn = poll.querySelector<HTMLInputElement>("[data-reminder-on]");
+        const reminderTime = poll.querySelector<HTMLInputElement>("[data-reminder-time]");
+        const banner = poll.querySelector<HTMLElement>("[data-reminder-banner]");
+        function syncReminderInputs() {
+            const r = readReminder();
+            if (reminderOn) reminderOn.checked = r.enabled;
+            if (reminderTime) reminderTime.value = r.time;
+        }
+        function checkReminder() {
+            if (!banner) return;
+            const r = readReminder();
+            const now = new Date();
+            const localToday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+            const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+            const picks = localPicks();
+            const markedToday = picks.has(localToday) || picks.has(date);
+            if (r.enabled && hhmm >= r.time && !markedToday) {
+                const { streak } = streaks(picks);
+                banner.textContent = streak
+                    ? `Reminder: today's puzzle is not marked yet — your ${streak}-day streak is on the line.`
+                    : "Reminder: today's puzzle is not marked yet.";
+                banner.hidden = false;
+            } else {
+                banner.hidden = true;
+            }
+        }
+        const onReminderChange = () => {
+            saveReminder({ enabled: !!reminderOn?.checked, time: reminderTime?.value || "08:00" });
+            checkReminder();
+            note(reminderOn?.checked
+                ? `Daily reminder on for ${reminderTime?.value || "08:00"} — this page will flag it on visits after that time while today is unmarked. For a reminder that reaches you anywhere, add the calendar file too.`
+                : "Daily reminder off.");
+        };
+        reminderOn?.addEventListener("change", onReminderChange);
+        reminderTime?.addEventListener("change", onReminderChange);
+        poll.querySelector<HTMLButtonElement>("[data-reminder-ics]")?.addEventListener("click", () => {
+            const time = (reminderTime?.value || "08:00").replace(":", "") + "00";
+            const today = date.replace(/-/g, "");
+            const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wordle Hint Today//Reminder//EN", "BEGIN:VEVENT",
+                `UID:wordle-hint-today-daily@wordlehinttoday.online`, `DTSTAMP:${today}T${time}`,
+                `DTSTART:${today}T${time}`, "RRULE:FREQ=DAILY", "SUMMARY:Wordle — keep the streak",
+                "DESCRIPTION:Today's spoiler-free hints: https://wordlehinttoday.online/", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+            const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "wordle-daily-reminder.ics";
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            note("Calendar reminder downloaded — open it to add the daily repeat to your calendar app.");
+        });
+        syncReminderInputs();
+        checkReminder();
+        setInterval(checkReminder, 60000);
 
         show(read());
         void fetchCommunity();

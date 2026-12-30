@@ -23,9 +23,11 @@ export const prerender = false;
 // the earliest common rollover). ?date= picks any other date that is
 // "today" somewhere right now; anything else quietly falls back to UTC.
 // The canonical URL stays "/" either way (Layout strips the query).
+// In the browser, DateSwitcher then opens the visitor's own local date when
+// the URL carries no ?date= (crawlers keep the UTC page).
 const defaultDate = todayApiDate();
-const apiDate = resolvePuzzleDate(Astro.url.searchParams.get("date")) ?? defaultDate;
-const isDefault = apiDate === defaultDate;
+const explicitDate = resolvePuzzleDate(Astro.url.searchParams.get("date"));
+const apiDate = explicitDate ?? defaultDate;
 const today = await getDaily(apiDate);
 
 // Labels and hints only: no step's content is in this page's HTML.
@@ -37,7 +39,9 @@ const wdCut = dateLabel.indexOf(", ") + 2;
 const kickerWd = wdCut > 1 ? dateLabel.slice(0, wdCut) : "";
 const kickerDate = dateLabel.slice(kickerWd.length);
 const num = today?.data.days_since_launch ?? puzzleNumberForDate(apiDate);
-const dateQuery = isDefault ? "" : `?date=${apiDate}`;
+// Links to sibling pages carry the date only when the reader chose one, so
+// an explicit tab choice survives and a plain visit stays auto-local.
+const dateQuery = explicitDate ? `?date=${apiDate}` : "";
 const apiUrl = `/api/today?date=${apiDate}`;
 
 // Page-level schema. dateModified is honest: the page's content really does
@@ -69,11 +73,11 @@ const faqItems = today
           },
           {
               q: "What time does the new Wordle puzzle come out?",
-              a: "A new puzzle starts at midnight in your own time zone, so different parts of the world are on different puzzles for part of each day. This page opens on the puzzle for the current date in UTC; if your date differs from the one shown, use the date switcher at the top to open yours.",
+              a: "A new puzzle starts at midnight in your own time zone, so different parts of the world are on different puzzles for part of each day. This page opens on the puzzle for your device's local date automatically. The date tabs at the top list every puzzle that is still live somewhere, if you want a different one.",
           },
           {
               q: "Where can I find previous Wordle answers?",
-              a: "The last 14 finished puzzles are listed further down this page, the last 30 days are on the recent answers page, and every earlier answer is in the past answers archive, organised by month back to the first puzzle on June 19, 2021. A puzzle is only listed once it is no longer live anywhere.",
+              a: "The last 14 finished puzzles are listed further down this page, the last 30 days are on the recent answers page, and every earlier answer is in the past answers archive, organized by month back to the first puzzle on June 19, 2021. A puzzle is only listed once it is no longer live anywhere.",
           },
       ]
     : [];
@@ -96,7 +100,7 @@ const faqItems = today
             <DateSwitcher current={apiDate} basePath="/" />
             <p class="head__lede">
                 {today
-                    ? "Six hints. Open 1 to 5 in any order; the answer stays locked until you ask twice."
+                    ? "Open any hint, in any order. The answer takes two taps."
                     : "Six hints for this puzzle, gentlest first. Open only what you need."}
             </p>
         </section>
@@ -106,7 +110,7 @@ const faqItems = today
                 <ClueLadder clues={clues} apiUrl={apiUrl} noun="hint" />
                 <p class="ladder-links">
                     Prefer <a href={`/today-wordle-clue${dateQuery}`}>clues only, no answer anywhere on the page</a>?
-                    Working from your own board, the <a href="/wordle-solver">Wordle solver narrows the word list from your green, yellow and grey letters</a>.
+                    Working from your own board, the <a href="/wordle-solver">Wordle solver narrows the word list from your green, yellow and gray letters</a>.
                     Out of guesses: <a href={`/today-wordle-answer${dateQuery}`}>the Wordle #{num} answer, stated plainly</a>.
                 </p>
                 <!-- Return-visit hook: filled in the browser from the reader's own clock. Height reserved: no layout shift. -->
@@ -125,14 +129,10 @@ const faqItems = today
                     <h2 class="h2">How the hints work</h2>
                     <p class="body-text">
                         The six hints run gentlest first: what the word means, its letter pattern and shape,
-                        the first letter, the last letter, then a tile reveal that puts the first, centre and
+                        the first letter, the last letter, then a tile reveal that puts the first, center and
                         last letters in place, and finally the answer. Open them in whatever order helps.
                         The difficulty badge is our own letter-pattern rating, not an
                         official one; the method is on the <a href="/today-wordle-difficulty">Wordle difficulty page</a>.
-                    </p>
-                    <p class="body-text">
-                        A new puzzle starts at midnight in your own time zone; use the date switcher if your
-                        date differs from the one shown.
                     </p>
                 </section>
 
@@ -179,8 +179,8 @@ const faqItems = today
 
 <script>
     // "Next puzzle in Xh Ym": time left until midnight on the reader's own
-    // clock. Shown only when the rendered puzzle is the reader's local date;
-    // otherwise the date switcher's notice points them to theirs.
+    // clock. Shown only when the rendered puzzle is the reader's local date
+    // (DateSwitcher normally switches there automatically).
     const el = document.querySelector<HTMLElement>("[data-next-puzzle]");
     if (el) {
         const pad = (v: number) => String(v).padStart(2, "0");
@@ -202,9 +202,10 @@ const faqItems = today
 </script>
 
 <style>
+    /* Compact hero: kicker, H1, facts, date tabs, one lede line. */
     .head { padding-top: var(--s3); }
-    .head__title { font-size: 2.25rem; line-height: 1.1; margin: 4px 0 var(--s1); }
-    .head__lede { margin-top: var(--s1); max-width: 62ch; font-size: 1rem; line-height: 1.5; color: var(--color-muted); }
+    .head__title { font-size: 2.25rem; line-height: 1.1; margin: 4px 0 10px; }
+    .head__lede { margin-top: 10px; max-width: 62ch; font-size: 1rem; line-height: 1.45; color: var(--color-muted); }
 
     .ladder-wrap { margin-top: var(--s2); }
     .ladder-links { margin-top: var(--s1); font-size: 0.875rem; line-height: 1.5; color: var(--color-muted); }
@@ -220,9 +221,9 @@ const faqItems = today
     .rail-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     @media (max-width: 640px) {
-        .head { padding-top: var(--s2); }
-        .head__title { font-size: 1.625rem; margin: 2px 0 6px; }
-        .head__lede { font-size: 0.9375rem; margin-top: 6px; }
+        .head { padding-top: 12px; }
+        .head__title { font-size: 1.625rem; margin: 2px 0 8px; }
+        .head__lede { font-size: 0.9375rem; margin-top: 8px; }
         .ladder-wrap { margin-top: 12px; }
         .more { grid-template-columns: 1fr; }
     }

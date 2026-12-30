@@ -4,14 +4,20 @@ import { liveWindow, puzzleNumberForDate, tinyDate, windowDates } from "../lib/d
 /**
  * Date switcher: one tab per date that is "today" somewhere on Earth right
  * now (UTC-12 .. UTC+14, so 2 or 3 dates). Wordle rolls over at each
- * player's own midnight; the server renders the UTC date by default and
- * the reader picks theirs here. Labels carry date + puzzle number only,
- * never a letter.
+ * player's own midnight. Labels carry date + puzzle number only, never a
+ * letter.
  *
- * A small script compares the visitor's local date with the rendered one
- * and, if they differ and the local date is live, shows a one-line notice
- * linking to it. It never redirects (search engines and readers keep
- * control of the URL).
+ * The server renders the UTC date (what crawlers and no-JS readers get).
+ * The inline script right after the nav runs while the page is still being
+ * parsed, before the ladder below it exists, and opens the visitor's own
+ * puzzle automatically:
+ *   - URL has no ?date=, the visitor's local date is live and differs from
+ *     the rendered one: location.replace to ?date=<local> (no history entry).
+ *   - URL has ?date=: an explicit choice (a tab, a shared link) always wins;
+ *     at most a one-line notice points back to the local puzzle.
+ *   - Loop guard: the redirect target and time go in sessionStorage; the
+ *     same redirect is not repeated within 10 s (and never without storage).
+ * The canonical URL stays query-free (Layout strips the query).
  */
 interface Props {
     current: string;
@@ -25,7 +31,7 @@ const dates = windowDates(liveWindow()).map((d) => ({ d, n: puzzleNumberForDate(
 const href = (d: string) => `${basePath}?date=${d}`;
 ---
 
-<nav class="dsw" aria-label={`Choose your ${noun} date`} data-dsw data-current={current} data-base={basePath} data-dates={JSON.stringify(dates.map(({ d, n, label }) => ({ d, n, label })))}>
+<nav class="dsw" aria-label={`Choose your ${noun} date`} data-dsw data-current={current} data-base={basePath} data-dates={JSON.stringify(dates)}>
     <ul class="dsw__list">
         {dates.map(({ d, n, label }) => (
             <li>
@@ -38,9 +44,46 @@ const href = (d: string) => `${basePath}?date=${d}`;
     </ul>
     <p class="dsw__note" data-dsw-note hidden></p>
 </nav>
+<script is:inline>
+    (function () {
+        var s = document.currentScript, nav = s && s.previousElementSibling;
+        if (!nav || !nav.hasAttribute("data-dsw")) return;
+        var dates;
+        try { dates = JSON.parse(nav.getAttribute("data-dates") || "[]"); } catch (e) { return; }
+        var now = new Date(), p = function (v) { return (v < 10 ? "0" : "") + v; };
+        var local = now.getFullYear() + "-" + p(now.getMonth() + 1) + "-" + p(now.getDate());
+        var match = null;
+        for (var i = 0; i < dates.length; i++) if (dates[i].d === local) match = dates[i];
+        if (!match || local === nav.getAttribute("data-current")) return;
+        var target = nav.getAttribute("data-base") + "?date=" + local;
+        if (!/[?&]date=/.test(location.search)) {
+            var key = "wht-dsw", last = null, ok = true;
+            try { last = sessionStorage.getItem(key); } catch (e) { ok = false; }
+            var prev = last ? last.split("|") : null;
+            var looped = prev && prev[0] === target && now.getTime() - Number(prev[1]) < 10000;
+            if (ok && !looped) {
+                try { sessionStorage.setItem(key, target + "|" + now.getTime()); } catch (e) { ok = false; }
+                if (ok) {
+                    var root = document.documentElement;
+                    root.classList.add("dsw-switching");
+                    setTimeout(function () { root.classList.remove("dsw-switching"); }, 4000);
+                    location.replace(target + location.hash);
+                    return;
+                }
+            }
+        }
+        var note = nav.querySelector("[data-dsw-note]");
+        if (!note) return;
+        var a = document.createElement("a");
+        a.href = target;
+        a.textContent = "open your puzzle, #" + match.n;
+        note.append("It's " + match.label + " where you are: ", a, ".");
+        note.hidden = false;
+    })();
+</script>
 
 <style>
-    .dsw { margin: var(--s1) 0 0; }
+    .dsw { margin: 10px 0 0; }
     .dsw__list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
     .dsw__tab {
         display: inline-flex;
@@ -56,39 +99,16 @@ const href = (d: string) => `${basePath}?date=${d}`;
         font-size: 0.875rem;
         line-height: 1;
         white-space: nowrap;
+        font-variant-numeric: tabular-nums;
     }
     .dsw__tab:hover { border-color: var(--color-ink); }
     .dsw__tab.is-current { border-color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); font-weight: 600; }
-    .dsw__num { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+    .dsw__num { color: var(--color-muted); }
     .dsw__tab.is-current .dsw__num { color: var(--color-ink); }
     .dsw__note { margin-top: 6px; font-size: 0.875rem; line-height: 1.45; color: var(--color-ink); }
     .dsw__note a { text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 640px) {
+        .dsw { margin-top: 8px; }
         .dsw__tab { padding: 0 11px; font-size: 0.8125rem; }
     }
 </style>
-
-<script>
-    document.querySelectorAll<HTMLElement>("[data-dsw]").forEach((nav) => {
-        const note = nav.querySelector<HTMLElement>("[data-dsw-note]");
-        if (!note) return;
-        let dates: { d: string; n: number; label: string }[] = [];
-        try {
-            dates = JSON.parse(nav.dataset.dates || "[]");
-        } catch {
-            return;
-        }
-        const now = new Date();
-        const pad = (v: number) => String(v).padStart(2, "0");
-        const local = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-        const match = dates.find((x) => x.d === local);
-        if (!match || local === nav.dataset.current) return;
-        note.replaceChildren();
-        note.append(`It's ${match.label} where you are: `);
-        const a = document.createElement("a");
-        a.href = `${nav.dataset.base}?date=${local}`;
-        a.textContent = `view puzzle #${match.n}`;
-        note.append(a, ".");
-        note.hidden = false;
-    });
-</script>

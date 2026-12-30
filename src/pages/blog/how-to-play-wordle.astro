@@ -7,9 +7,9 @@ export const prerender = true;
 ---
 
 <Article
-    title="How to Play Wordle: Rules, Colours and a First Win"
+    title="How to Play Wordle: Rules, Colors and a First Win"
     headline="How to Play Wordle: A Beginner's Guide"
-    description="How to play Wordle: the rules, what green, yellow and grey tiles mean, how the six guesses work, and beginner strategies that solve more."
+    description="How to play Wordle: the rules, what green, yellow and gray tiles mean, how the six guesses work, and beginner strategies that solve more."
     standfirst="Wordle gives you six guesses at one hidden five-letter word. The rules take a minute to learn; playing them well is the interesting part. Here is the whole game, plainly explained."
     slug="/blog/how-to-play-wordle"
     published="2026-09-01"
@@ -18,7 +18,7 @@ export const prerender = true;
     toc={[
         { id: "what-is-wordle", label: "What is Wordle?" },
         { id: "how-it-works", label: "How the game works" },
-        { id: "colours", label: "What the colours mean" },
+        { id: "colors", label: "What the colors mean" },
         { id: "rules", label: "The rules, in full" },
         { id: "strategies", label: "Beginner strategies" },
         { id: "mistakes", label: "Mistakes beginners make" },
@@ -41,7 +41,7 @@ export const prerender = true;
     <p>
         Wordle is a daily word puzzle. Every day, one five-letter word is chosen, and every
         player in the world gets the same word. You have six guesses to find it. After each
-        guess, the game colours your letters to tell you how close you are — and that feedback,
+        guess, the game colors your letters to tell you how close you are — and that feedback,
         not vocabulary size, is what the game is really about.
     </p>
     <p>
@@ -56,33 +56,33 @@ export const prerender = true;
         "wrong" in any useful sense — its job is to gather information. Good openers use common
         letters and several vowels (see our <a href="/blog/best-wordle-starting-words">starting words guide</a>).
     </p>
-    <h3>Step 2: Read the coloured tiles</h3>
+    <h3>Step 2: Read the colored tiles</h3>
     <p>
-        Each letter of your guess is coloured green, yellow or grey. Those five verdicts are
+        Each letter of your guess is colored green, yellow or gray. Those five verdicts are
         the raw material for your next guess. Skilled players spend longer reading the board
         than typing the next word.
     </p>
     <h3>Step 3: Narrow it down</h3>
     <p>
         Each round, place the green letters where they belong, move the yellow letters
-        somewhere new, and drop the grey ones. By guess three or four the answer is usually
+        somewhere new, and drop the gray ones. By guess three or four the answer is usually
         one of a handful of candidates — and if you are stuck, our
         <a href="/wordle-solver"> Wordle solver</a> can list them from your tiles.
     </p>
 
-    <h2 id="colours">What the Colours Mean</h2>
-    <div class="colour-key">
-        <div class="colour-key__row">
+    <h2 id="colors">What the Colors Mean</h2>
+    <div class="color-key">
+        <div class="color-key__row">
             <Tiles tiles={[{ letter: "A", state: "green" }]} />
             <p><strong>Green</strong> — the letter is in the word and in exactly this position. Lock it in and build around it.</p>
         </div>
-        <div class="colour-key__row">
+        <div class="color-key__row">
             <Tiles tiles={[{ letter: "B", state: "gold" }]} />
             <p><strong>Yellow</strong> — the letter is in the word but not in this position. It must appear in your next guess, somewhere else.</p>
         </div>
-        <div class="colour-key__row">
-            <Tiles tiles={[{ letter: "C", state: "grey" }]} />
-            <p><strong>Grey</strong> — the letter is not in the word at all (with one catch: if a letter appears twice in your guess and only one copy is coloured, the word holds just one copy).</p>
+        <div class="color-key__row">
+            <Tiles tiles={[{ letter: "C", state: "gray" }]} />
+            <p><strong>Gray</strong> — the letter is not in the word at all (with one catch: if a letter appears twice in your guess and only one copy is colored, the word holds just one copy).</p>
         </div>
     </div>
 
@@ -90,7 +90,7 @@ export const prerender = true;
     <ul>
         <li>You get six attempts to solve the puzzle.</li>
         <li>Every guess must be exactly five letters and a real word.</li>
-        <li>Each guess returns green, yellow or grey feedback for every letter.</li>
+        <li>Each guess returns green, yellow or gray feedback for every letter.</li>
         <li>Answers can contain repeated letters — sometimes the same letter twice.</li>
         <li>A new puzzle appears every day at midnight, local time.</li>
         <li>Optional Hard Mode forces you to reuse every revealed hint in later guesses.</li>
@@ -103,10 +103,10 @@ export const prerender = true;
         possible in one move. Letters such as A, E, R, S, T, L and N appear constantly in
         five-letter words.
     </p>
-    <h3>Do not repeat grey letters</h3>
+    <h3>Do not repeat gray letters</h3>
     <p>
-        If a letter comes back grey, leave it out of your next guess unless you are
-        deliberately testing a suspicion. Every repeated grey letter is a wasted slot.
+        If a letter comes back gray, leave it out of your next guess unless you are
+        deliberately testing a suspicion. Every repeated gray letter is a wasted slot.
     </p>
     <h3>Use information, not random guesses</h3>
     <p>
@@ -130,7 +130,7 @@ export const prerender = true;
 </Article>
 
 <style>
-    .colour-key { display: flex; flex-direction: column; gap: 1rem; margin: 1rem 0 1.5rem; }
-    .colour-key__row { display: flex; gap: 1rem; align-items: flex-start; }
-    .colour-key__row p { margin: 0; }
+    .color-key { display: flex; flex-direction: column; gap: 1rem; margin: 1rem 0 1.5rem; }
+    .color-key__row { display: flex; gap: 1rem; align-items: flex-start; }
+    .color-key__row p { margin: 0; }
 </style>

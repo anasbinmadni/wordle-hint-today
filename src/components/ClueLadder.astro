@@ -74,7 +74,7 @@ const progressText = hasAnswer
             </div>
             {clue.kind === "answer" && (
                 <div class="clue__ph" aria-hidden="true">
-                    <span class="tiles">{blanks.map(() => <span class="tile tile--grey" />)}</span>
+                    <span class="tiles">{blanks.map(() => <span class="tile tile--gray" />)}</span>
                 </div>
             )}
             <div class="clue__body" data-clue-body></div>
@@ -110,7 +110,7 @@ const progressText = hasAnswer
         span.className = "tile";
         if (tile.state === "green") span.classList.add("tile--green");
         if (tile.state === "gold") span.classList.add("tile--gold");
-        if (tile.state === "grey") span.classList.add("tile--grey");
+        if (tile.state === "gray") span.classList.add("tile--gray");
         if (tile.state === "blank") {
             span.classList.add("tile--blank");
             span.textContent = "·";

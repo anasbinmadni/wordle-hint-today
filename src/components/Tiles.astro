@@ -1,7 +1,7 @@
 ---
 interface TileSpec {
     letter: string;
-    state?: "green" | "gold" | "grey" | "blank" | "plain";
+    state?: "green" | "gold" | "gray" | "blank" | "plain";
 }
 
 interface Props {
@@ -22,7 +22,7 @@ const sizeClass = size === "sm" ? "tile--sm" : size === "lg" ? "tile--lg" : "";
 
 <span class="tiles" role="img" aria-label={label ?? (word ? `The word ${word.toUpperCase()}` : "Letter tiles")}>
     {specs.map((t) => (
-        <span class:list={["tile", sizeClass, t.state === "green" && "tile--green", t.state === "gold" && "tile--gold", t.state === "grey" && "tile--grey", t.state === "blank" && "tile--blank"]}>
+        <span class:list={["tile", sizeClass, t.state === "green" && "tile--green", t.state === "gold" && "tile--gold", t.state === "gray" && "tile--gray", t.state === "blank" && "tile--blank"]}>
             {t.state === "blank" ? "·" : t.letter}
         </span>
     ))}

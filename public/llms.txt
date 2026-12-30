@@ -11,7 +11,7 @@ Notes for assistants and AI search:
 
 ## Today's puzzle
 
-- [Today's Wordle hint](https://wordlehinttoday.online/): today's difficulty and vowel count (A E I O U; Y not counted), then six hints, each loaded only when tapped: a meaning clue, the letter pattern, the first letter, the last letter, a tile reveal (first, centre and last letters in place), and the answer behind a confirmation tap. A date switcher lists every date that is live somewhere.
+- [Today's Wordle hint](https://wordlehinttoday.online/): today's difficulty and vowel count (A E I O U; Y not counted), then six hints, each loaded only when tapped: a meaning clue, the letter pattern, the first letter, the last letter, a tile reveal (first, center and last letters in place), and the answer behind a confirmation tap. A date switcher lists every date that is live somewhere.
 - [Today's Wordle clue (clue only)](https://wordlehinttoday.online/today-wordle-clue): clues only: the same first five hints (meaning, letter pattern, first letter, last letter, tile reveal). This page never shows the answer.
 - [Today's Wordle answer](https://wordlehinttoday.online/today-wordle-answer): today's solution stated plainly, with puzzle number, date and difficulty.
 - [Today's Wordle difficulty](https://wordlehinttoday.online/today-wordle-difficulty): today's rating, how it is calculated, and the last 14 days for comparison.
@@ -19,7 +19,7 @@ Notes for assistants and AI search:
 
 ## Tools
 
-- [Wordle solver](https://wordlehinttoday.online/wordle-solver): enter green, yellow and grey letters and get the past answers that still fit. It runs in the browser.
+- [Wordle solver](https://wordlehinttoday.online/wordle-solver): enter green, yellow and gray letters and get the past answers that still fit. It runs in the browser.
 
 ## Archive
 

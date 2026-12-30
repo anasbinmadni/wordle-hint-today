@@ -13,9 +13,11 @@ export const prerender = false;
 // Same date rule as the homepage: UTC date by default, ?date= for any other
 // live date. Self-canonical without the query (Layout strips it): this page
 // owns the clue-only intent, distinct from the homepage's hint ladder.
-const defaultDate = todayApiDate();
-const apiDate = resolvePuzzleDate(Astro.url.searchParams.get("date")) ?? defaultDate;
-const dateQuery = apiDate === defaultDate ? "" : `?date=${apiDate}`;
+// DateSwitcher then opens the visitor's local date in the browser when no
+// ?date= is given. Sibling links carry the date only when it was chosen.
+const explicitDate = resolvePuzzleDate(Astro.url.searchParams.get("date"));
+const apiDate = explicitDate ?? todayApiDate();
+const dateQuery = explicitDate ? `?date=${apiDate}` : "";
 const today = await getDaily(apiDate);
 const num = today?.data.days_since_launch ?? puzzleNumberForDate(apiDate);
 const dateLabel = displayDate(apiDate);
@@ -41,7 +43,7 @@ const faqItems = today
           },
           {
               q: "Which date's clues does this page show?",
-              a: "It opens on the puzzle for the current date in UTC. Wordle changes at midnight in your own time zone, so if your date differs from the one shown, pick yours in the date switcher at the top of the page.",
+              a: "Your own. Wordle changes at midnight in each player's time zone, so this page opens on the puzzle for your device's local date automatically. The date tabs at the top list every puzzle still live somewhere, if you want a different one.",
           },
       ]
     : [];
@@ -80,7 +82,7 @@ const webPageSchema = today
             {today && <Facts num={num} analysis={today.analysis} />}
             <DateSwitcher current={apiDate} basePath="/today-wordle-clue" noun="clue" />
             <p class="clue-head__lede">
-                Unlike the homepage, this page has five clues and no answer step at all: the word is not in the page, its code or the data it loads.
+                Five clues and no answer step: the word is not in this page, its code or the data it loads.
             </p>
         </header>
 
@@ -94,7 +96,7 @@ const webPageSchema = today
             <div class="reading">
                 <p class="clue-note">
                     Open only what you need: the first letter alone settles most boards. Working from your
-                    own board? The <a href="/wordle-solver">Wordle solver filters the word list by your green, yellow and grey letters</a>.
+                    own board? The <a href="/wordle-solver">Wordle solver filters the word list by your green, yellow and gray letters</a>.
                     Finished puzzles, with their answers, are in the <a href="/wordle-archive">Wordle answers from the last 30 days</a>.
                     Want the answer step after all? Use the <a href={`/${dateQuery}`}>full hint ladder for puzzle #{num}</a>.
                 </p>
@@ -125,8 +127,8 @@ const webPageSchema = today
     .clue-note a:hover { text-decoration-color: var(--color-ink); }
 
     @media (max-width: 640px) {
-        .clue-head__title { font-size: 1.625rem; margin: 2px 0 6px; }
-        .clue-head__lede { font-size: 0.9375rem; margin-top: 6px; }
+        .clue-head__title { font-size: 1.5rem; margin: 2px 0 8px; }
+        .clue-head__lede { font-size: 0.9375rem; margin-top: 8px; line-height: 1.45; }
         .clue-tool { margin-top: 12px; }
     }
 </style>

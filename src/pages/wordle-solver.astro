@@ -21,13 +21,13 @@ const appSchema = {
     browserRequirements: "Requires JavaScript",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     description:
-        `A Wordle solver and word finder: enter green, yellow and grey letters from your board and get the past answers (through ${generatedOn}) that still fit.`,
+        `A Wordle solver and word finder: enter green, yellow and gray letters from your board and get the past answers (through ${generatedOn}) that still fit.`,
 };
 
 const faqItems = [
     {
         q: "What is a Wordle clue solver?",
-        a: `A Wordle clue solver takes the clues already on your board — green letters in place, yellow letters in the word, grey letters ruled out — and works out which answers are still possible. That is exactly what this tool does, against the Wordle answers published through ${generatedOn}.`,
+        a: `A Wordle clue solver takes the clues already on your board — green letters in place, yellow letters in the word, gray letters ruled out — and works out which answers are still possible. That is exactly what this tool does, against the Wordle answers published through ${generatedOn}.`,
     },
     {
         q: "Which words does the solver search?",
@@ -39,14 +39,14 @@ const faqItems = [
     },
     {
         q: "Why is my word list empty?",
-        a: "An empty list means the letters contradict each other — usually a grey letter that is also entered as green or yellow, or a yellow letter you also listed as grey. Remove the conflict and search again.",
+        a: "An empty list means the letters contradict each other — usually a gray letter that is also entered as green or yellow, or a yellow letter you also listed as gray. Remove the conflict and search again.",
     },
 ];
 ---
 
 <Layout
     title="Wordle Solver & Word Finder — Help From Your Letters"
-    description={`Free Wordle solver: enter your green, yellow and grey letters to see which past answers (through ${generatedOn}) still fit. No spoilers.`}
+    description={`Free Wordle solver: enter your green, yellow and gray letters to see which past answers (through ${generatedOn}) still fit. No spoilers.`}
 >
     <script is:inline type="application/ld+json" set:html={jsonLd(appSchema)} />
 
@@ -58,7 +58,7 @@ const faqItems = [
             <h1 class="title">Wordle Solver</h1>
             <p class="lede" style="max-width:62ch">
                 Stuck mid-board? Tell the solver what your guesses have already
-                established — greens in place, yellows in the word, greys ruled
+                established — greens in place, yellows in the word, grays ruled
                 out — and it lists the past answers (through {generatedOn}) that still fit. No spoilers:
                 it works from your letters, not from today's solution.
             </p>
@@ -89,8 +89,8 @@ const faqItems = [
             </div>
 
             <div class="solver__group">
-                <label class="solver__label" for="grey-input">Grey letters — not in the word</label>
-                <input id="grey-input" class="solver__input" type="text" placeholder="e.g. RSTLN" autocomplete="off" autocapitalize="characters" />
+                <label class="solver__label" for="gray-input">Gray letters — not in the word</label>
+                <input id="gray-input" class="solver__input" type="text" placeholder="e.g. RSTLN" autocomplete="off" autocapitalize="characters" />
             </div>
 
             <div class="solver__actions">
@@ -114,7 +114,7 @@ const faqItems = [
                     This word finder searches the answers the game used through
                     {generatedOn} and keeps only the words that match every fact you enter: green
                     letters fixed in their positions, yellow letters present somewhere,
-                    grey letters absent entirely.
+                    gray letters absent entirely.
                 </p>
                 <p class="body-text">
                     It is the same job as the old answer-finder tools, done in your browser:
@@ -139,7 +139,7 @@ const faqItems = [
     const WORDS: string[] = wordsEl ? JSON.parse(wordsEl.textContent || "[]") : [];
     const greenInputs = [...document.querySelectorAll<HTMLInputElement>("[data-green]")];
     const yellowInput = document.getElementById("yellow-input") as HTMLInputElement;
-    const greyInput = document.getElementById("grey-input") as HTMLInputElement;
+    const grayInput = document.getElementById("gray-input") as HTMLInputElement;
     const countEl = document.getElementById("result-count")!;
     const listEl = document.getElementById("word-list")!;
     const noteEl = document.getElementById("result-note")!;
@@ -159,7 +159,7 @@ const faqItems = [
     function solve() {
         const green = greenInputs.map((el) => clean(el.value));
         const yellow = [...new Set(clean(yellowInput.value).split(""))];
-        const grey = [...new Set(clean(greyInput.value).split(""))].filter(
+        const gray = [...new Set(clean(grayInput.value).split(""))].filter(
             (l) => !yellow.includes(l) && !green.includes(l)
         );
 
@@ -168,7 +168,7 @@ const faqItems = [
                 if (green[i] && w[i] !== green[i]) return false;
             }
             for (const l of yellow) if (!w.includes(l)) return false;
-            for (const l of grey) if (w.includes(l)) return false;
+            for (const l of gray) if (w.includes(l)) return false;
             return true;
         });
 
@@ -181,7 +181,7 @@ const faqItems = [
         }
         countEl.textContent =
             matches.length === 0
-                ? "No past answer fits those letters. Check for a grey letter that is also green or yellow."
+                ? "No past answer fits those letters. Check for a gray letter that is also green or yellow."
                 : `${matches.length.toLocaleString()} possible word${matches.length === 1 ? "" : "s"} fit your board.`;
         noteEl.textContent =
             matches.length > show.length
@@ -193,13 +193,13 @@ const faqItems = [
     document.getElementById("clear-btn")?.addEventListener("click", () => {
         greenInputs.forEach((el) => (el.value = ""));
         yellowInput.value = "";
-        greyInput.value = "";
+        grayInput.value = "";
         listEl.replaceChildren();
         noteEl.textContent = "";
         countEl.textContent = `Enter your letters, then search ${WORDS.length.toLocaleString()} past answers.`;
         greenInputs[0].focus();
     });
-    [yellowInput, greyInput, ...greenInputs].forEach((el) =>
+    [yellowInput, grayInput, ...greenInputs].forEach((el) =>
         el?.addEventListener("keydown", (e) => {
             if (e.key === "Enter") solve();
         })

@@ -50,7 +50,7 @@ const faqItems = [
     },
     {
         q: "How many days does the recent answers list cover?",
-        a: "The 30 most recent finished puzzles, newest first. The list moves forward once a day, when a puzzle's date has ended in every time zone.",
+        a: "The 30 most recent finished puzzles, newest first. The list moves forward by one puzzle each day.",
     },
     {
         q: "Where can I find Wordle answers older than 30 days?",
@@ -80,8 +80,8 @@ const faqItems = [
             <p class="kicker">Recent answers · Updated daily</p>
             <h1 class="title">Recent Wordle Answers: The Last 30 Days</h1>
             <p class="lede" style="max-width:62ch">
-                Recent answers at a glance, newest finished puzzle first. Puzzles that are
-                still live in some time zone are listed without their answers; get
+                Recent answers at a glance, newest finished puzzle first. Puzzles still live
+                somewhere are listed without their answers; get
                 <a href="/">today's Wordle hints</a> for those instead.
                 For anything older, the <a href="/past-answers">past answers archive</a> runs
                 month by month back to June 2021.
@@ -89,7 +89,7 @@ const faqItems = [
         </header>
 
         <div class="table-scroll" style="margin-top:2rem">
-            <table class="data-table archive-table">
+            <table class="data-table archive-table puzzle-table">
                 <thead>
                     <tr><th>Date</th><th>Puzzle</th><th>Answer</th><th>Difficulty</th><th></th></tr>
                 </thead>
@@ -136,6 +136,6 @@ const faqItems = [
 </Layout>
 
 <style>
-    .archive-table td { padding-top: 1rem; padding-bottom: 1rem; }
+    @media (min-width: 561px) { .archive-table td { padding-top: 1rem; padding-bottom: 1rem; } }
     .live-note { color: var(--color-muted); font-size: 0.875rem; }
 </style>

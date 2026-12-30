@@ -1,5 +1,5 @@
 /**
- * Serialise data for an inline <script type="application/ld+json"> (or
+ * Serialize data for an inline <script type="application/ld+json"> (or
  * application/json) block. JSON.stringify does not escape "<", so text from
  * an outside source (e.g. NYT Connections category titles in FAQ answers)
  * containing "</script>" could close the tag early. "<", ">" and "&" are

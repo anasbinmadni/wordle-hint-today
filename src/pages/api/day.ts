@@ -6,7 +6,7 @@ export const prerender = false;
 /**
  * Same ladder payload as /api/today, for a specific date
  * (?date=YYYY-MM-DD, optional ?n=K for one step, exactly as /api/today;
- * with no ?n the full payload is served for backward compatibility).
+ * with no ?n only steps 1-5 are served; answer requires ?n=6).
  * Used by dated archive pages so their content also stays out of the
  * initial HTML. Dates later than the newest live date (UTC+14) are refused.
  */

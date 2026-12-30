@@ -683,7 +683,10 @@ img, svg, video { max-width: 100%; }
 /* Puzzle tables (30-day archive, month pages): Date | Puzzle | Answer |
    Difficulty | link. On phones each row becomes a small grid instead of
    a sideways-scrolling table: date, number and difficulty on one line,
-   tiles below, then the row link. Nothing is dropped. */
+   tiles below, then the row link. Nothing is dropped.
+   Fixed date and number columns (sized for "December 30, 2026" and
+   "#9999") so every row's number and tiles line up, whatever the date's
+   width; live rows reserve the tile row's height so all rows match. */
 @media (max-width: 560px) {
     .puzzle-table thead {
         position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -692,7 +695,7 @@ img, svg, video { max-width: 100%; }
     .puzzle-table, .puzzle-table tbody { display: block; width: 100%; }
     .puzzle-table tr {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-columns: 9.5rem 3.5rem minmax(0, 1fr);
         align-items: baseline;
         column-gap: var(--s1);
         row-gap: 6px;
@@ -702,8 +705,8 @@ img, svg, video { max-width: 100%; }
     .puzzle-table td { display: block; padding: 0; border: 0; }
     .puzzle-table td:nth-child(1) { grid-column: 1; grid-row: 1; font-weight: 600; }
     .puzzle-table td:nth-child(2) { grid-column: 2; grid-row: 1; color: var(--color-muted); }
-    .puzzle-table td:nth-child(3) { grid-column: 1 / -1; grid-row: 2; }
-    .puzzle-table td:nth-child(4) { grid-column: 3; grid-row: 1; justify-self: end; font-size: 0.875rem; color: var(--color-muted); white-space: nowrap; }
+    .puzzle-table td:nth-child(3) { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; min-height: 1.5rem; }
+    .puzzle-table td:nth-child(4) { grid-column: 3; grid-row: 1; justify-self: end; font-size: 0.8125rem; color: var(--color-muted); white-space: nowrap; }
     .puzzle-table td:nth-child(4):empty { display: none; }
     .puzzle-table td:nth-child(5) { grid-column: 1 / -1; grid-row: 3; }
 }
@@ -760,10 +763,12 @@ img, svg, video { max-width: 100%; }
     .page-top { padding-top: var(--s3); }
     .tile--lg { width: 3rem; height: 3rem; font-size: 1.5rem; }
 
-    .fact { padding: 4px 9px; }
+    /* Compact hero badges on phones (rows of 22px pills). */
+    .facts { gap: 4px; font-size: 0.8125rem; line-height: 1.25; }
+    .fact { padding: 2px 8px; gap: 4px; }
 
     /* Kickers fit one line at 360px. */
-    .kicker { font-size: 0.6875rem; letter-spacing: 0.05em; }
+    .kicker { font-size: 0.6875rem; line-height: 1.35; letter-spacing: 0.05em; }
     /* Optional kicker parts (weekday, full date) leave the visual line on
        phones but stay in the HTML and the accessibility tree. */
     .kicker__opt {

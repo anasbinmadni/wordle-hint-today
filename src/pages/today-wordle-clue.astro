@@ -73,7 +73,7 @@ const webPageSchema = today
 >
     {webPageSchema && <script is:inline type="application/ld+json" set:html={jsonLd(webPageSchema)} />}
 
-    <div class="wrap page-top">
+    <div class="wrap page-top clue-top">
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Wordle Clue Today" }]} />
 
         <header class="clue-head">
@@ -126,9 +126,13 @@ const webPageSchema = today
     .clue-note a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
     .clue-note a:hover { text-decoration-color: var(--color-ink); }
 
+    /* Phones: same tight hero rhythm as the homepage (8px / 6px steps).
+       The breadcrumb link keeps its 44px target; only the gaps shrink. */
     @media (max-width: 640px) {
-        .clue-head__title { font-size: 1.5rem; margin: 2px 0 8px; }
-        .clue-head__lede { font-size: 0.9375rem; margin-top: 8px; line-height: 1.45; }
-        .clue-tool { margin-top: 12px; }
+        .clue-top { padding-top: 0; }
+        .clue-top :global(.crumbs) { margin-bottom: 0; }
+        .clue-head__title { font-size: 1.375rem; line-height: 1.05; margin: 0 0 4px; }
+        .clue-head__lede { font-size: 0.875rem; margin-top: 4px; line-height: 1.35; }
+        .clue-tool { margin-top: 8px; }
     }
 </style>

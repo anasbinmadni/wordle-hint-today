@@ -83,7 +83,7 @@ const faqItems = today
           },
           {
               q: "Where can I find previous Wordle answers?",
-              a: "The last 14 finished puzzles are listed further down this page, the last 30 days are on the recent answers page, and every earlier answer is in the past answers archive, organized by month back to the first puzzle on June 19, 2021. A puzzle is only listed once it is no longer live anywhere.",
+              a: "The 14 most recent finished puzzles are listed under Recent puzzles further down this page, the last 30 days are on the recent answers page, and every earlier answer is in the past answers archive, organized by month back to the first puzzle on June 19, 2021. A puzzle is only listed once it is no longer live anywhere.",
           },
       ]
     : [];
@@ -106,7 +106,7 @@ const faqItems = today
             <DateSwitcher current={apiDate} basePath="/" />
             <p class="head__lede">
                 {today
-                    ? "Open any hint, in any order. The answer takes two taps."
+                    ? "Any hint, any order. The answer takes two taps."
                     : "Six hints for this puzzle, gentlest first. Open only what you need."}
             </p>
         </section>
@@ -227,11 +227,13 @@ const faqItems = today
     .rail-list a { display: flex; align-items: center; min-height: 44px; font-size: 0.9375rem; color: var(--color-ink); text-decoration: none; }
     .rail-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+    /* Phones: the hero rhythm is 8px / 6px steps so the ladder starts as
+       high as possible (kicker, H1, facts, tabs and lede all kept). */
     @media (max-width: 640px) {
-        .head { padding-top: 12px; }
-        .head__title { font-size: 1.625rem; margin: 2px 0 8px; }
-        .head__lede { font-size: 0.9375rem; margin-top: 8px; }
-        .ladder-wrap { margin-top: 12px; }
+        .head { padding-top: 6px; }
+        .head__title { font-size: 1.5rem; line-height: 1.05; margin: 0 0 6px; }
+        .head__lede { font-size: 0.875rem; line-height: 1.4; margin-top: 6px; }
+        .ladder-wrap { margin-top: 8px; }
         .more { grid-template-columns: 1fr; }
     }
 </style>

@@ -8,11 +8,11 @@
 interface Props {
     apiDate: string;
     num: number;
-    /** id of the last-14 archive section on the same page */
+    /** id of the "Recent puzzles" section on the same page */
     archiveAnchor?: string;
 }
 
-const { apiDate, num, archiveAnchor = "last-14" } = Astro.props;
+const { apiDate, num, archiveAnchor = "recent-puzzles" } = Astro.props;
 // Six equal number cells (1-6 guesses) plus a wider "Didn't get it" cell:
 // one row on desktop, 6 + 1 full-width row on phones.
 const options = [
@@ -29,13 +29,17 @@ const options = [
             <button type="button" class:list={["poll__btn", o.v === "x" && "poll__btn--x"]} data-vote={o.v} aria-pressed="false" aria-label={o.aria}>{o.label}</button>
         ))}
     </div>
+    {/* Voting needs JS (the pick lives in localStorage): without it the
+        poll is not shown at all, so no reader meets a dead button. */}
+    <noscript><style is:inline>.poll { display: none; }</style></noscript>
+    {/* "Change my pick" is not in the server HTML: the script adds it only
+        while a pick exists and removes it when the pick is cleared. */}
     <div class="poll__done" data-poll-done hidden>
         <p class="poll__pick" aria-live="polite" data-poll-pick></p>
         <ul class="poll__next">
             <li>Next time you are stuck, the <a href="/wordle-solver">Wordle solver narrows the word list from your green, yellow and gray letters</a>.</li>
-            <li>See how the <a href={`#${archiveAnchor}`}>last 14 finished puzzles</a> went, or the <a href="/wordle-archive">answers from the last 30 days</a>.</li>
+            <li>See how the <a href={`#${archiveAnchor}`}>recent puzzles</a> went, or the <a href="/wordle-archive">answers from the last 30 days</a>.</li>
         </ul>
-        <button type="button" class="poll__change" data-poll-change>Change my pick</button>
     </div>
 </section>
 
@@ -65,7 +69,7 @@ const options = [
         cursor: pointer;
     }
     .poll__btn:hover { border-color: var(--color-ink); }
-    .poll__btn:focus-visible, .poll__change:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+    .poll__btn:focus-visible, .poll :global(.poll__change:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 2px; }
     /* Selected: filled green (AA 5.08:1, same as the ladder button) plus a
        ring, so the pick reads at a glance and without relying on color. */
     .poll__btn[aria-pressed="true"] { background: #477A43; border-color: #477A43; color: #fff; box-shadow: 0 0 0 2px var(--color-card), 0 0 0 3px #fff; }
@@ -74,7 +78,8 @@ const options = [
     .poll__next { margin: var(--s1) 0 0; padding-left: 1.1em; font-size: 0.9375rem; line-height: 1.55; color: var(--color-muted); }
     .poll__next li { margin-top: 4px; }
     .poll__next a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
-    .poll__change {
+    /* Added by the script (not in server HTML), so styled via :global. */
+    .poll :global(.poll__change) {
         margin-top: var(--s1);
         min-height: 44px;
         padding: 0;
@@ -102,7 +107,6 @@ const options = [
         const btns = Array.from(poll.querySelectorAll<HTMLButtonElement>("[data-vote]"));
         const done = poll.querySelector<HTMLElement>("[data-poll-done]");
         const pick = poll.querySelector<HTMLElement>("[data-poll-pick]");
-        const change = poll.querySelector<HTMLButtonElement>("[data-poll-change]");
 
         const read = () => {
             try { return localStorage.getItem(key); } catch { return null; }
@@ -116,11 +120,26 @@ const options = [
         function show(v: string | null) {
             btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vote === v)));
             if (!done || !pick) return;
+            let change = done.querySelector<HTMLButtonElement>("[data-poll-change]");
             if (v) {
                 pick.textContent = describe(v);
+                if (!change) {
+                    change = document.createElement("button");
+                    change.type = "button";
+                    change.className = "poll__change";
+                    change.dataset.pollChange = "";
+                    change.textContent = "Change my pick";
+                    change.addEventListener("click", () => {
+                        write(null);
+                        show(null);
+                        btns[0]?.focus();
+                    });
+                    done.append(change);
+                }
                 done.hidden = false;
             } else {
                 pick.textContent = "";
+                change?.remove();
                 done.hidden = true;
             }
         }
@@ -132,11 +151,6 @@ const options = [
                 show(v);
             })
         );
-        change?.addEventListener("click", () => {
-            write(null);
-            show(null);
-            btns[0]?.focus();
-        });
         show(read());
     });
 </script>

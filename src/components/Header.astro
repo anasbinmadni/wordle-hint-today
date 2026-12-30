@@ -1,85 +1,93 @@
 ---
+import Wordmark from "./Wordmark.astro";
 import { icons } from "./icons";
 
-const primary = [
-    { href: "/", label: "Today's Hint" },
-    { href: "/today-wordle-clue", label: "Clue" },
-    { href: "/wordle-solver", label: "Solver" },
-];
-
-const secondary = [
-    { href: "/past-answers", label: "Past Answers" },
-    { href: "/today-wordle-difficulty", label: "Difficulty" },
-    { href: "/blog", label: "Guides" },
+/**
+ * One list of six links, rendered once. Two summary-only <details> toggles
+ * drive it through CSS :has(), so it works with no JS:
+ *   - desktop: the first three links sit inline; "More" (a toggle inside the
+ *     list, right after them) shows the last three as a dropdown panel.
+ *   - phones: the list is hidden; the menu button before it shows all six
+ *     as one panel.
+ * Only one toggle is displayed per breakpoint, and each comes before the
+ * links it reveals, so tab order follows the visual order.
+ * The answer page is deliberately not in the top nav.
+ */
+const links = [
+    { href: "/", label: "Today's Hint", tier: "primary" },
+    { href: "/today-wordle-clue", label: "Clue", tier: "primary" },
+    { href: "/wordle-solver", label: "Solver", tier: "primary" },
+    { href: "/past-answers", label: "Past Answers", tier: "secondary" },
+    { href: "/today-wordle-difficulty", label: "Difficulty", tier: "secondary" },
+    { href: "/blog", label: "Guides", tier: "secondary" },
 ];
 
 const path = Astro.url.pathname.replace(/\.html$/, ""); // prerendered pages build as /about.html
 const isActive = (href: string) =>
     href === "/" ? path === "/" : path.startsWith(href);
-const secondaryActive = secondary.some((item) => isActive(item.href));
+const secondaryActive = links.some((l) => l.tier === "secondary" && isActive(l.href));
+const primary = links.filter((l) => l.tier === "primary");
+const secondary = links.filter((l) => l.tier === "secondary");
 ---
 
 <header class="masthead">
     <div class="wrap masthead__inner">
-        <a href="/" class="wordmark" aria-label="Wordle Hint Today — home">
-            <svg class="wordmark__mark" viewBox="0 0 40 12" aria-hidden="true" focusable="false">
-                <rect x="0" y="0" width="12" height="12" rx="1.5" fill="#3A3A3C" />
-                <rect x="14" y="0" width="12" height="12" rx="1.5" fill="#B59F3B" />
-                <rect x="28" y="0" width="12" height="12" rx="1.5" fill="#538D4E" />
-            </svg>
-            <span class="wordmark__text">Wordle Hint Today</span>
-        </a>
+        <Wordmark />
 
-        <nav class="nav" aria-label="Main">
-            <ul class="nav__primary">
+        <nav class="nav" aria-label="Main" data-nav>
+            <details class="nav__burger" data-nav-toggle>
+                <summary class="nav__btn" aria-controls="site-nav">
+                    <span class="nav__icon nav__icon--open" set:html={icons.menu} />
+                    <span class="nav__icon nav__icon--close" set:html={icons.x} />
+                    <span class="sr-only">Menu</span>
+                </summary>
+            </details>
+            <ul class="nav__list" id="site-nav">
                 {primary.map((item) => (
-                    <li>
+                    <li class="nav__item nav__item--primary">
+                        <a href={item.href} class:list={["navlink", isActive(item.href) && "navlink--active"]} aria-current={isActive(item.href) ? "page" : undefined}>
+                            {item.label}
+                        </a>
+                    </li>
+                ))}
+                <li class="nav__item nav__item--more">
+                    <details class="nav__more" data-nav-toggle>
+                        <summary class:list={["navlink", "nav__more-btn", secondaryActive && "navlink--active"]} aria-controls="site-nav">
+                            More<span class="nav__chev" set:html={icons.chevronDown} />
+                        </summary>
+                    </details>
+                </li>
+                {secondary.map((item) => (
+                    <li class="nav__item nav__item--secondary">
                         <a href={item.href} class:list={["navlink", isActive(item.href) && "navlink--active"]} aria-current={isActive(item.href) ? "page" : undefined}>
                             {item.label}
                         </a>
                     </li>
                 ))}
             </ul>
-            <details class="nav__more" data-nav-menu>
-                <summary class:list={["navlink", "nav__toggle", secondaryActive && "navlink--active"]}>
-                    <span class="nav__toggle-desk">More</span>
-                    <span class="nav__toggle-desk nav__chev" set:html={icons.chevronDown} />
-                    <span class="nav__toggle-mob nav__icon nav__icon--open" set:html={icons.menu} />
-                    <span class="nav__toggle-mob nav__icon nav__icon--close" set:html={icons.x} />
-                    <span class="sr-only">menu</span>
-                </summary>
-                <ul class="nav__panel">
-                    {primary.map((item) => (
-                        <li class="nav__mob-only">
-                            <a href={item.href} class:list={["panel-link", isActive(item.href) && "panel-link--active"]} aria-current={isActive(item.href) ? "page" : undefined}>
-                                {item.label}
-                            </a>
-                        </li>
-                    ))}
-                    {secondary.map((item) => (
-                        <li>
-                            <a href={item.href} class:list={["panel-link", isActive(item.href) && "panel-link--active"]} aria-current={isActive(item.href) ? "page" : undefined}>
-                                {item.label}
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-            </details>
         </nav>
     </div>
 </header>
 
 <script>
-    // Close the menu on outside click or Escape (it works without JS too).
-    const menu = document.querySelector<HTMLDetailsElement>("[data-nav-menu]");
-    if (menu) {
+    // Enhancements only (the menus open without JS): one toggle open at a
+    // time, close on outside click or Escape.
+    const nav = document.querySelector<HTMLElement>("[data-nav]");
+    if (nav) {
+        const toggles = Array.from(nav.querySelectorAll<HTMLDetailsElement>("[data-nav-toggle]"));
+        toggles.forEach((t) =>
+            t.addEventListener("toggle", () => {
+                if (t.open) toggles.forEach((o) => { if (o !== t) o.open = false; });
+            })
+        );
         document.addEventListener("click", (e) => {
-            if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+            if (!nav.contains(e.target as Node)) toggles.forEach((t) => (t.open = false));
         });
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && menu.open) {
-                menu.open = false;
-                menu.querySelector("summary")?.focus();
+            const open = toggles.find((t) => t.open);
+            if (e.key === "Escape" && open) {
+                open.open = false;
+                open.querySelector("summary")?.focus();
             }
         });
     }
@@ -103,40 +111,12 @@ const secondaryActive = secondary.some((item) => isActive(item.href));
         gap: var(--s2);
     }
 
-    .wordmark {
-        min-height: 44px;
-        border-radius: 4px;
-        display: inline-flex;
-        align-items: center;
-        gap: var(--s1);
-        text-decoration: none;
-        color: var(--color-ink);
-        flex: none;
-    }
+    .nav { position: relative; display: flex; align-items: center; min-width: 0; }
 
-    /* Drawn on whole pixels at 1x (12px tiles, 2px gaps) so edges stay crisp. */
-    .wordmark__mark { width: 40px; height: 12px; flex: none; }
-
-    .wordmark__text {
-        font-family: var(--font-display);
-        font-weight: 600;
-        font-size: 1.0625rem;
-        letter-spacing: -0.01em;
-        white-space: nowrap;
-    }
-
-    .nav {
-        display: flex;
-        align-items: center;
-        min-width: 0;
-    }
-
-    .nav ul { list-style: none; margin: 0; padding: 0; }
-
-    .nav__primary { display: flex; align-items: center; }
+    .nav__list { list-style: none; margin: 0; padding: 0; }
 
     .navlink {
-        display: inline-flex;
+        display: flex;
         align-items: center;
         gap: 4px;
         min-height: 44px;
@@ -151,63 +131,112 @@ const secondaryActive = secondary.some((item) => isActive(item.href));
     }
 
     .navlink:hover { color: var(--color-ink); background: var(--color-card); }
-
     .navlink--active { color: var(--color-ink); font-weight: 600; }
 
-    .nav__more { position: relative; }
-
-    .nav__toggle { list-style: none; }
-    .nav__toggle::-webkit-details-marker { display: none; }
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
 
     .nav__chev { display: inline-flex; transition: transform 160ms ease; }
-    .nav__chev :global(svg) { width: var(--icon); height: var(--icon); display: block; }
-    .nav__more[open] .nav__chev { transform: rotate(180deg); }
+    .nav__chev :global(svg),
     .nav__icon :global(svg) { width: var(--icon); height: var(--icon); display: block; }
+    .nav__more[open] .nav__chev { transform: rotate(180deg); }
 
-    .nav__panel {
-        position: absolute;
-        right: 0;
-        top: calc(100% + var(--s1));
-        min-width: 200px;
-        padding: var(--s1);
+    /* Desktop "More" panel box (drawn only while it is open, see below). */
+    .nav__list::after {
         background: var(--color-card);
         border: 1px solid var(--color-hairline);
         border-radius: 8px;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
-    .panel-link {
-        display: flex;
-        align-items: center;
-        min-height: 44px;
-        padding: 0 12px;
-        border-radius: 6px;
-        font-size: 0.9375rem;
-        color: var(--color-ink);
-        text-decoration: none;
-    }
-
-    .panel-link:hover { background: var(--color-surface-2); }
-    .panel-link--active { font-weight: 600; box-shadow: inset 3px 0 0 var(--color-tile); }
-
-    .nav__toggle-mob,
-    .nav__mob-only { display: none; }
-    .nav__icon--close { display: none; }
-
     .sr-only {
         position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
         overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
 
-    /* Phones and narrow tablets: wordmark + one menu button, nothing else. */
+    /* ---------- Desktop and tablets ---------- */
+    @media (min-width: 641px) {
+        .nav__burger { display: none; }
+
+        .nav__list {
+            position: relative;
+            z-index: 0;
+            display: flex;
+            align-items: center;
+            --panel-w: 200px;
+            --panel-top: calc(100% + var(--s1));
+        }
+
+        /* Dropdown: the three secondary items stack in a 200px panel under
+           "More" (8px padding, 44px rows). The panel box is the list's
+           ::after, drawn behind them. */
+        .nav__item--secondary { display: none; }
+        .nav:has(.nav__more[open]) .nav__item--secondary {
+            display: block;
+            position: absolute;
+            right: var(--s1);
+            width: calc(var(--panel-w) - 2 * var(--s1));
+        }
+        .nav:has(.nav__more[open]) .nav__item--secondary:nth-child(5) { top: calc(var(--panel-top) + var(--s1)); }
+        .nav:has(.nav__more[open]) .nav__item--secondary:nth-child(6) { top: calc(var(--panel-top) + var(--s1) + 44px); }
+        .nav:has(.nav__more[open]) .nav__item--secondary:nth-child(7) { top: calc(var(--panel-top) + var(--s1) + 88px); }
+        .nav:has(.nav__more[open]) .nav__list::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            right: 0;
+            top: var(--panel-top);
+            width: var(--panel-w);
+            height: calc(3 * 44px + 2 * var(--s1));
+            box-sizing: border-box;
+        }
+        .nav__item--secondary .navlink {
+            padding: 0 12px;
+            font-size: 0.9375rem;
+            color: var(--color-ink);
+        }
+        .nav__item--secondary .navlink:hover { background: var(--color-surface-2); }
+        .nav__item--secondary .navlink--active { box-shadow: inset 3px 0 0 var(--color-tile); }
+    }
+
+    /* ---------- Phones: wordmark + one menu button ---------- */
     @media (max-width: 640px) {
-        .nav__primary,
-        .nav__toggle-desk { display: none; }
-        .nav__toggle-mob.nav__icon--open,
-        .nav__mob-only { display: block; }
-        .nav__toggle { width: 44px; height: 44px; justify-content: center; padding: 0; color: var(--color-ink); }
-        .nav__more[open] .nav__icon--open { display: none; }
-        .nav__more[open] .nav__icon--close { display: block; }
-        .nav__panel { right: calc(-1 * var(--s1)); width: min(280px, calc(100vw - var(--s4))); }
+        .nav__item--more { display: none; }
+
+        .nav__btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 6px;
+            color: var(--color-ink);
+            cursor: pointer;
+        }
+        .nav__btn:hover { background: var(--color-card); }
+        .nav__icon--close { display: none; }
+        .nav__burger[open] .nav__icon--open { display: none; }
+        .nav__burger[open] .nav__icon--close { display: block; }
+
+        .nav__list { display: none; }
+        .nav:has(.nav__burger[open]) .nav__list {
+            display: block;
+            position: absolute;
+            right: calc(-1 * var(--s1));
+            top: calc(100% + var(--s1));
+            width: min(280px, calc(100vw - var(--s4)));
+            padding: var(--s1);
+            background: var(--color-card);
+            border: 1px solid var(--color-hairline);
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        .nav__list .navlink {
+            padding: 0 12px;
+            font-size: 0.9375rem;
+            color: var(--color-ink);
+        }
+        .nav__list .navlink:hover { background: var(--color-surface-2); }
+        .nav__list .navlink--active { box-shadow: inset 3px 0 0 var(--color-tile); }
     }
 </style>

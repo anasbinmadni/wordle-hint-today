@@ -111,7 +111,7 @@ const faqItems = [
                             <td class="nowrap">{shortDate(d.apiDate)}</td>
                             <td>#{d.data.days_since_launch}</td>
                             <td><Tiles word={d.analysis.word} size="sm" /></td>
-                            <td>{d.analysis.difficultyLabel} · {d.analysis.difficultyScore}/10</td>
+                            <td class="nowrap">{d.analysis.difficultyLabel} · {d.analysis.difficultyScore}/10</td>
                             <td class="nowrap"><a href={datedSlug(d.data.days_since_launch, d.apiDate)}>Wordle #{d.data.days_since_launch} clues</a></td>
                         </tr>
                     ))}
@@ -141,5 +141,7 @@ const faqItems = [
 
 <style>
     @media (min-width: 561px) { .archive-table td { padding-top: 1rem; padding-bottom: 1rem; } }
-    .live-note { color: var(--color-muted); font-size: 0.875rem; }
+    /* 13px: its two lines stay under the 44px row link, so live rows are
+       exactly as tall as the tile rows. */
+    .live-note { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.5; }
 </style>

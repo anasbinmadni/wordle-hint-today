@@ -7,6 +7,9 @@ import { datedSlug, getDaily, latestFinishedDate, shiftApiDate, tinyDate, type D
  * "Recent puzzles": the latest 14 finished puzzles only. The list starts at the day
  * before the live window (the oldest date that is still "today" anywhere,
  * UTC-12), so no answer that is still being played somewhere is printed.
+ * Tiles are masked (blank) on every row: the list itself never shows an
+ * answer; each row links to its dated page, where the answer is stated.
+ * The first `visible` rows show; the rest open from the expand control.
  */
 interface Props {
     count?: number;
@@ -21,15 +24,20 @@ const rows: DailyPuzzle[] = (await Promise.all(
     Array.from({ length: count }, (_, i) => getDaily(shiftApiDate(start, -i)))
 )).filter((d): d is DailyPuzzle => d !== null);
 const extra = Math.max(0, rows.length - visible);
+// Spoiler mask: five blank tiles per row. No answer letter is rendered,
+// in the visible text or the aria-label; the answer is one tap away on
+// the row's dated page.
+const MASKED = Array.from({ length: 5 }, () => ({ letter: "", state: "blank" as const }));
 ---
 
 {rows.length > 0 && (
     <section class="recent" id={id} aria-labelledby={`${id}-h`}>
         <h2 class="h2" id={`${id}-h`}>Recent puzzles</h2>
-        {/* Short, honest subtitle: the count part is kept in step with the
-            expand control by the script below ("showing all 14" when open,
-            and without JS, where every row stays visible). */}
-        <p class="recent__sub">Newest first · <span data-recent-count>{extra > 0 ? `showing ${visible} of ${rows.length}` : `${rows.length} puzzles`}</span></p>
+        {/* Short, honest subtitle. The server text is the full count (true
+            without JS, where every row stays visible); the script below
+            rewrites it before paint and keeps it in step with the expand
+            control ("showing 5 of 14", then "showing all 14"). */}
+        <p class="recent__sub">Newest first · <span data-recent-count>{`${rows.length} puzzles`}</span></p>
         <ol class="recent__list" id={`${id}-list`} aria-label={`Recent puzzles, latest ${rows.length} finished`}>
             {rows.map((d) => (
                 <li class="recent__row">
@@ -38,7 +46,7 @@ const extra = Math.max(0, rows.length - visible);
                             <strong>#{d.data.days_since_launch}</strong>
                             <time datetime={d.apiDate}>{tinyDate(d.apiDate)}<span class="opt-m">, {d.apiDate.slice(0, 4)}</span></time>
                         </span>
-                        <Tiles word={d.analysis.word} size="sm" />
+                        <Tiles tiles={MASKED} size="sm" label={`Answer hidden — open puzzle #${d.data.days_since_launch}`} />
                         <span class:list={["diff-pill", `diff-pill--${d.analysis.difficultyLabel.toLowerCase()}`]}>{d.analysis.difficultyLabel} {d.analysis.difficultyScore}/10</span>
                     </a>
                 </li>

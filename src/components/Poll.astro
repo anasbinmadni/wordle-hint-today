@@ -49,13 +49,15 @@ const options = [
     .poll__sub { margin-top: 4px; font-size: 0.8125rem; color: var(--color-muted); }
     .poll__opts {
         display: grid;
-        grid-template-columns: repeat(6, minmax(44px, 1fr)) minmax(max-content, 2.4fr);
+        grid-template-columns: repeat(6, minmax(48px, 1fr)) minmax(max-content, 2.4fr);
         gap: 8px;
         margin-top: var(--s2);
     }
+    /* Tap targets: an explicit 48 x 48px floor at every width and pointer
+       type (not var(--tap), which is 44px with a fine pointer). */
     .poll__btn {
-        min-width: 0;
-        min-height: var(--tap);
+        min-width: 48px;
+        min-height: 48px;
         padding: 0 10px;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
@@ -81,7 +83,8 @@ const options = [
     /* Added by the script (not in server HTML), so styled via :global. */
     .poll :global(.poll__change) {
         margin-top: var(--s1);
-        min-height: var(--tap);
+        min-width: 48px;
+        min-height: 48px;
         padding: 0;
         border: 0;
         background: none;
@@ -93,8 +96,10 @@ const options = [
         cursor: pointer;
     }
     @media (max-width: 640px) {
-        .poll { padding: var(--pad-card-lg-m); }
-        .poll__opts { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+        /* 360px budget: 328px wrap - 2px border - 2 x 8px padding = 310px,
+           6 x 48px + 5 x 4px gap = 308px, so six 48px cells always fit. */
+        .poll { padding: 1rem 0.5rem; }
+        .poll__opts { grid-template-columns: repeat(6, minmax(48px, 1fr)); gap: 4px; }
         .poll__btn { padding: 0; }
         .poll__btn--x { grid-column: 1 / -1; }
     }

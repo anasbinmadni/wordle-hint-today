@@ -5,13 +5,33 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Tiles from "../components/Tiles.astro";
 import FAQ from "../components/FAQ.astro";
 import answersData from "../lib/answers.json";
-import { analyzeWord, shortDate } from "../lib/daily";
+import { analyzeWord, getDaily, latestFinishedDate, puzzleNumberForDate, shiftApiDate, shortDate } from "../lib/daily";
 
-// Static content: prerendered at build time, served from the asset layer.
-export const prerender = true;
+// Server-rendered so the cutoff stays in sync with the solver and the
+// archive: the bundled snapshot (answers.json) is topped up with every
+// FINISHED puzzle after it, through latestFinishedDate() (the newest
+// date no longer "today" anywhere, UTC-12..UTC+14), fetched through the
+// same KV-cached daily layer. Live/future answers are never fetched, so
+// no figure here can include a puzzle still being played somewhere. If a
+// tail fetch fails, the set stops at the last contiguous loaded puzzle
+// and every date/count on the page derives from that actual cutoff.
+export const prerender = false;
 
 interface AnswerRow { date: string; number: number; solution: string; editor: string }
-const answers = answersData as AnswerRow[];
+const snapshot = answersData as AnswerRow[];
+const snapshotLast = snapshot[snapshot.length - 1];
+const finishedThrough = latestFinishedDate();
+const tailDates: string[] = [];
+for (let d = shiftApiDate(snapshotLast.date, 1); d <= finishedThrough; d = shiftApiDate(d, 1)) {
+    tailDates.push(d);
+}
+const tail = await Promise.all(tailDates.map((d) => getDaily(d)));
+const answers: AnswerRow[] = [...snapshot];
+for (let i = 0; i < tail.length; i++) {
+    const day = tail[i];
+    if (!day || day.data.days_since_launch !== puzzleNumberForDate(tailDates[i])) break;
+    answers.push({ date: tailDates[i], number: day.data.days_since_launch, solution: day.analysis.word, editor: "" });
+}
 const total = answers.length;
 const first = answers[0];
 const last = answers[answers.length - 1];
@@ -84,7 +104,7 @@ const faqItems = [
     },
     {
         q: "Which puzzles do these Wordle statistics cover?",
-        a: `Puzzle #${first.number} on ${shortDate(first.date)} through puzzle #${last.number} on ${shortDate(last.date)}, from the game's own published data. Later puzzles are not included yet; they are listed in the past answers archive.`,
+        a: `Puzzle #${first.number} on ${shortDate(first.date)} through puzzle #${last.number} on ${shortDate(last.date)}, from the game's own published data. The set is topped up daily through the latest finished puzzle, so it stays in step with the past answers archive; a puzzle still being played somewhere is never counted.`,
     },
 ];
 
@@ -96,7 +116,7 @@ const statsSchema = {
     mainEntity: {
         "@type": "Dataset",
         name: "Wordle answers archive",
-        description: `Wordle solutions from puzzle #${first.number} (${first.date}) through #${last.number} (${last.date}), as published by The New York Times Wordle API. Later puzzles are not included yet.`,
+        description: `Wordle solutions from puzzle #${first.number} (${first.date}) through #${last.number} (${last.date}), as published by The New York Times Wordle API, topped up daily through the latest finished puzzle.`,
         temporalCoverage: `${first.date}/${last.date}`,
     },
 };
@@ -117,8 +137,10 @@ const statsSchema = {
             <p class="lede" style="max-width:64ch">
                 These figures are computed from the answers from puzzle
                 #{first.number} on {shortDate(first.date)} through puzzle #{last.number} on {shortDate(last.date)}, taken
-                from the game's own published data. Later puzzles are not included
-                yet; find them in the <a href="/past-answers">archive</a>.
+                from the game's own published data, topped up daily through the
+                latest finished puzzle — the same cutoff as the
+                <a href="/past-answers">archive</a>. A puzzle still being played
+                somewhere is never counted.
             </p>
         </header>
 

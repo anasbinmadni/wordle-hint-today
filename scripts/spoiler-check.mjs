@@ -7,7 +7,13 @@
  * spoiler-safe page: raw HTML, tag-stripped text, or runs of tile letters.
  * Also checks the meaning clue and the tile reveal are answer-free, that the
  * clue-only API refuses the answer step, and that dated pages for live dates
- * 302 to /?date=D. Prints PASS/FAIL per check and never prints an answer.
+ * 302 to /?date=D. Round-16 additions: live surfaces (home, clue, difficulty)
+ * must not leak a live answer's first/last letter via "starts/ends with the
+ * letter X" phrasing, homepage HTML must contain no "vowel" word at all, and
+ * legacy alias URLs must 301 to their canonicals. (The difficulty page's
+ * vowel COUNT is an intentional spoiler-safe fact and stays allowed; only
+ * letter leaks are checked there.) Prints PASS/FAIL per check and never
+ * prints an answer.
  * No dependencies; Node 18+.
  */
 
@@ -137,6 +143,46 @@ for (const [path, canon] of [["/", "https://wordlehinttoday.online/"], ["/today-
         report(r.text.includes(`datetime="${d}"`) && r.text.includes(`#${puzzleNumber(d)}`), `${path}?date=${d}: renders that date and puzzle number`);
         report(new RegExp(`aria-current="page"[^>]*>|class="dsw__tab is-current"[^>]*aria-current="page"`).test(r.text), `${path}?date=${d}: switcher marks the current tab`);
     }
+}
+
+// 2c) Starts/ends letter leaks + homepage vowel law. The whole-word check
+// above cannot see "starts with the letter X" — a first/last-letter leak
+// that gives away clue steps 3/4. Checked on the live-date surfaces only:
+// archive/past-answers legitimately describe finished puzzles this way.
+for (const path of ["/", "/today-wordle-clue", "/today-wordle-difficulty", ...live.flatMap((d) => [`/?date=${d}`, `/today-wordle-clue?date=${d}`, `/today-wordle-difficulty?date=${d}`])]) {
+    const r = await get(path);
+    if (r.status !== 200) {
+        report(false, `${path}: status 200 (starts/ends check)`, `got ${r.status}`);
+        continue;
+    }
+    const text = stripTags(r.text);
+    for (const [d, word] of answers) {
+        report(!new RegExp(`starts with the letter ${word[0]}\\b`, "i").test(text), `${path}: no starts-with leak of ${d} first letter`);
+        report(!new RegExp(`ends with the letter ${word[4]}\\b`, "i").test(text), `${path}: no ends-with leak of ${d} last letter`);
+    }
+}
+for (const path of ["/", ...live.map((d) => `/?date=${d}`)]) {
+    const r = await get(path);
+    report(r.status === 200 && !/\bvowels?\b/i.test(r.text), `${path}: homepage HTML has no "vowel" word`);
+}
+
+// 2d) Legacy aliases 301 to their canonicals (www->apex is an edge rule,
+// verified separately against the live host).
+for (const [path, dest] of [
+    ["/today-wordle-hint", "/"],
+    ["/SolverTool", "/wordle-solver"],
+    ["/today", "/"],
+    ["/today-wordle", "/"],
+    ["/wordle-hint-today", "/"],
+    ["/connections", "/connections-hint"],
+    ["/blog/", "/blog"],
+    ["/about/", "/about"],
+    ["/wordle-stats/", "/wordle-stats"],
+    ["/wordle-solver/", "/wordle-solver"],
+]) {
+    const r = await get(path);
+    const loc = (r.location || "").replace(/^https?:\/\/[^/]+/, "").split("?")[0];
+    report(r.status === 301 && loc === dest, `legacy ${path}: 301 to ${dest}`, `got ${r.status} ${r.location || ""}`);
 }
 
 // 3) Dated pages for live dates redirect to the homepage for that date.

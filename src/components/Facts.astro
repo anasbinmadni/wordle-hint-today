@@ -2,22 +2,36 @@
 import { VOWEL_NOTE, vowelPhrase, type WordAnalysis } from "../lib/daily";
 
 /**
- * Hero badge row: puzzle number, difficulty and vowel count. These are
- * the only puzzle facts in a daily page's HTML, all spoiler-safe (no
- * letters). The row carries .instant-answer so speakable schema points at
- * it; its text reads as one sentence ("Puzzle #N, rated Moderate 5/10,
- * 1 vowel (A E I O U; Y not counted).").
+ * Hero meta line: date, puzzle number, difficulty and vowel count on one
+ * compact line (it replaces the old eyebrow + badge row). These are the
+ * only puzzle facts in a daily page's HTML, all spoiler-safe (no letters).
+ * The line carries .instant-answer so speakable schema points at it; its
+ * text reads as one sentence ("Tuesday, Dec 30, 2026: Puzzle #N, rated
+ * Moderate 5/10, 1 vowel (A E I O U; Y not counted).").
+ * On phones the weekday, year, "Puzzle", "rated" and the vowel note leave
+ * the visual line (.opt-m) but stay in the HTML and the accessibility tree.
  */
 interface Props {
+    date: string;
     num: number;
-    analysis: WordAnalysis;
+    analysis?: WordAnalysis;
 }
 
-const { num, analysis: a } = Astro.props;
+const { date, num, analysis: a } = Astro.props;
+const d = new Date(`${date}T12:00:00Z`);
+const fmt = (o: Intl.DateTimeFormatOptions) => d.toLocaleDateString("en-US", { ...o, timeZone: "UTC" });
+const weekday = fmt({ weekday: "long" });
+const monthDay = fmt({ month: "short", day: "numeric" });
+const year = fmt({ year: "numeric" });
 ---
 
 <p class="facts instant-answer">
-    <span class="fact">Puzzle <strong>#{num}</strong></span><span class="sep">, </span>
-    <span class:list={["fact", `fact--${a.difficultyLabel.toLowerCase()}`]}>rated <strong>{a.difficultyLabel} {a.difficultyScore}/10</strong></span><span class="sep">, </span>
-    <span class="fact"><strong>{vowelPhrase(a.vowels)}</strong> <span class="fact__note">({VOWEL_NOTE})</span></span><span class="sep">.</span>
+    <time class="fact fact--date" datetime={date}><span class="opt-m">{weekday}, </span>{monthDay}<span class="opt-m">, {year}</span></time><span class="sep">: </span>
+    <span class="fact"><span class="opt-m">Puzzle </span><strong>#{num}</strong></span>{a && (
+        <>
+            <span class="sep">, </span>
+            <span class:list={["fact", "fact--diff", `fact--${a.difficultyLabel.toLowerCase()}`]}><span class="opt-m">rated </span><strong>{a.difficultyLabel} {a.difficultyScore}/10</strong></span><span class="sep">, </span>
+            <span class="fact"><strong>{vowelPhrase(a.vowels)}</strong><span class="opt-m"> <span class="fact__note">({VOWEL_NOTE})</span></span></span>
+        </>
+    )}<span class="sep">.</span>
 </p>

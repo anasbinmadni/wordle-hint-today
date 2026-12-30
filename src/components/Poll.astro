@@ -55,7 +55,7 @@ const options = [
     }
     .poll__btn {
         min-width: 0;
-        min-height: 44px;
+        min-height: var(--tap);
         padding: 0 10px;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
@@ -81,7 +81,7 @@ const options = [
     /* Added by the script (not in server HTML), so styled via :global. */
     .poll :global(.poll__change) {
         margin-top: var(--s1);
-        min-height: 44px;
+        min-height: var(--tap);
         padding: 0;
         border: 0;
         background: none;

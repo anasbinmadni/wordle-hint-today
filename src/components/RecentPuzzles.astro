@@ -1,7 +1,7 @@
 ---
 import Tiles from "./Tiles.astro";
 import { icons } from "./icons";
-import { datedSlug, getDaily, latestFinishedDate, shiftApiDate, shortDate, type DailyPuzzle } from "../lib/daily";
+import { datedSlug, getDaily, latestFinishedDate, shiftApiDate, tinyDate, type DailyPuzzle } from "../lib/daily";
 
 /**
  * "Recent puzzles": the latest 14 finished puzzles only. The list starts at the day
@@ -26,17 +26,20 @@ const extra = Math.max(0, rows.length - visible);
 {rows.length > 0 && (
     <section class="recent" id={id} aria-labelledby={`${id}-h`}>
         <h2 class="h2" id={`${id}-h`}>Recent puzzles</h2>
-        <p class="recent__sub">The latest {rows.length} finished puzzles, newest first.{extra > 0 && ` Showing ${visible} of ${rows.length}; expand to see the rest.`}</p>
+        {/* Short, honest subtitle: the count part is kept in step with the
+            expand control by the script below ("showing all 14" when open,
+            and without JS, where every row stays visible). */}
+        <p class="recent__sub">Newest first · <span data-recent-count>{extra > 0 ? `showing ${visible} of ${rows.length}` : `${rows.length} puzzles`}</span></p>
         <ol class="recent__list" id={`${id}-list`} aria-label={`Recent puzzles, latest ${rows.length} finished`}>
             {rows.map((d) => (
                 <li class="recent__row">
                     <a class="recent__link" href={datedSlug(d.data.days_since_launch, d.apiDate)}>
                         <span class="recent__meta">
                             <strong>#{d.data.days_since_launch}</strong>
-                            <span>{shortDate(d.apiDate)}</span>
+                            <time datetime={d.apiDate}>{tinyDate(d.apiDate)}<span class="opt-m">, {d.apiDate.slice(0, 4)}</span></time>
                         </span>
                         <Tiles word={d.analysis.word} size="sm" />
-                        <span class:list={["recent__diff", `recent__diff--${d.analysis.difficultyLabel.toLowerCase()}`]}>{d.analysis.difficultyLabel} {d.analysis.difficultyScore}/10</span>
+                        <span class:list={["diff-pill", `diff-pill--${d.analysis.difficultyLabel.toLowerCase()}`]}>{d.analysis.difficultyLabel} {d.analysis.difficultyScore}/10</span>
                     </a>
                 </li>
             ))}
@@ -55,10 +58,12 @@ const extra = Math.max(0, rows.length - visible);
                         if (!sec) return;
                         var rows = sec.querySelectorAll(".recent__row");
                         var label = btn.querySelector("[data-recent-label]");
+                        var count = sec.querySelector("[data-recent-count]");
                         function set(open) {
                             for (var i = visible; i < rows.length; i++) rows[i].hidden = !open;
                             btn.setAttribute("aria-expanded", String(open));
                             label.textContent = open ? "Show fewer" : btn.getAttribute("data-more");
+                            if (count) count.textContent = open ? "showing all " + rows.length : "showing " + visible + " of " + rows.length;
                         }
                         set(false);
                         btn.hidden = false;
@@ -82,11 +87,15 @@ const extra = Math.max(0, rows.length - visible);
     .recent__sub { margin-top: 4px; font-size: 0.875rem; color: var(--color-muted); }
     .recent__list { list-style: none; margin: var(--s2) 0 0; padding: 0; border-top: 1px solid var(--color-hairline); }
     .recent__row { border-bottom: 1px solid var(--color-hairline); }
+    /* One column template for every row (fixed meta column, tiles at their
+       fixed size, pill pushed to the right edge), so columns line up down
+       the list and every row is the same height. Same at every width:
+       the whole row fits one line from 360px up. */
     .recent__link {
         display: grid;
-        grid-template-columns: 9.5rem auto 1fr;
+        grid-template-columns: 7rem auto minmax(0, 1fr);
         align-items: center;
-        gap: var(--s2);
+        column-gap: var(--s2);
         min-height: 52px;
         padding: 6px 0;
         font-variant-numeric: tabular-nums;
@@ -94,14 +103,15 @@ const extra = Math.max(0, rows.length - visible);
         text-decoration: none;
     }
     .recent__link:hover .recent__meta strong { text-decoration: underline; text-underline-offset: 3px; }
-    .recent__meta { display: flex; flex-direction: column; line-height: 1.25; }
-    .recent__meta span { font-size: 0.8125rem; color: var(--color-muted); }
-    .recent__diff { justify-self: end; font-size: 0.8125rem; color: var(--color-muted); white-space: nowrap; }
+    .recent__meta { display: flex; flex-direction: column; line-height: 1.25; white-space: nowrap; }
+    .recent__meta time { font-size: 0.8125rem; color: var(--color-muted); }
+    .recent__link :global(.tiles) { flex-wrap: nowrap; }
+    .recent__link .diff-pill { justify-self: end; }
     .recent__toggle {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        min-height: 44px;
+        min-height: var(--tap);
         margin-top: var(--s1);
         padding: 0 14px;
         border: 1px solid var(--color-hairline);
@@ -122,9 +132,6 @@ const extra = Math.max(0, rows.length - visible);
     .recent__more a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
     @media (max-width: 640px) {
         .recent { padding-block: var(--s3) var(--s1); }
-        .recent__link { grid-template-columns: 1fr auto; row-gap: 4px; column-gap: var(--s1); }
-        .recent__meta { flex-direction: row; gap: 8px; align-items: baseline; }
-        .recent__diff { grid-column: 2; grid-row: 1; }
-        .recent__link :global(.tiles) { grid-column: 1 / -1; }
+        .recent__link { grid-template-columns: 3.5rem auto minmax(0, 1fr); column-gap: 10px; }
     }
 </style>

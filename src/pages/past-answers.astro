@@ -83,12 +83,11 @@ const faqItems = [
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Past Wordle Answers" }]} />
 
         <header>
-            <p class="kicker">The archive · June 2021 — today</p>
+            <p class="kicker">Archive · June 2021 to today</p>
             <h1 class="title">Past Wordle Answers</h1>
-            <p class="lede" style="max-width:62ch">
-                Every answer the game has published, organized by month. Open a month
-                to see each day's word with its puzzle number and difficulty rating,
-                or jump to a single day for its full clue ladder.
+            <p class="lede archive-lede">
+                Every answer, month by month: each day's word, puzzle number and
+                difficulty, with a clue page for every day.
             </p>
         </header>
 
@@ -144,7 +143,7 @@ const faqItems = [
     .year-block { margin-top: 2.5rem; scroll-margin-top: 7.5rem; }
     .year-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
     .year-jump a {
-        min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem;
+        min-height: var(--tap); display: inline-flex; align-items: center; padding: 0 1rem;
         border: 1px solid var(--color-hairline); border-radius: 6px; background: var(--color-card);
         color: var(--color-ink); text-decoration: none; font-weight: 600; font-size: 0.95rem;
     }
@@ -152,7 +151,7 @@ const faqItems = [
     .latest { margin-top: 2rem; }
     .latest-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.5rem; }
     .latest-list a {
-        display: flex; flex-direction: column; gap: 0.1rem; min-height: 44px; padding: 0.5rem 1rem;
+        display: flex; flex-direction: column; gap: 0.1rem; min-height: var(--tap); padding: 0.5rem 1rem;
         background: var(--color-card); border: 1px solid var(--color-hairline); border-radius: 8px;
         color: var(--color-ink); text-decoration: none;
     }

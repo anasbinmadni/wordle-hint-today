@@ -10,7 +10,7 @@ import {
     isIndexableArchiveMonth,
     latestFinishedDate,
     todayApiDate,
-    type DailyPuzzle,
+    type DailyPuzzle, tinyDate
 } from "../../../lib/daily";
 
 export const prerender = false;
@@ -97,9 +97,9 @@ const noindex = !isIndexableArchiveMonth(numYear, numMonth);
         />
 
         <header>
-            <p class="kicker">Month archive · {puzzles.length} puzzles</p>
+            <p class="kicker">Archive · {puzzles.length} puzzles</p>
             <h1 class="title">Wordle Answers for {monthName} {year}</h1>
-            <p class="lede" style="max-width:62ch">
+            <p class="lede archive-lede">
                 {puzzles.length > 0
                     ? `${monthName} ${year} brought ${puzzles.length} puzzles: ${hardCount} rated Hard and ${easyCount} rated Easy by our letter-pattern rating. Every day below links to its own page of clues and analysis.`
                     : `No puzzle data is available for ${monthName} ${year} yet.`}
@@ -114,10 +114,10 @@ const noindex = !isIndexableArchiveMonth(numYear, numMonth);
                 <tbody>
                     {puzzles.map((p) => (
                         <tr>
-                            <td class="nowrap">{monthName} {Number(p.apiDate.slice(8))}, {year}</td>
+                            <td class="nowrap"><time datetime={p.apiDate}>{tinyDate(p.apiDate)}<span class="opt-m">, {p.apiDate.slice(0, 4)}</span></time></td>
                             <td>#{p.data.days_since_launch}</td>
                             <td><Tiles word={p.analysis.word} size="sm" /></td>
-                            <td class="nowrap">{p.analysis.difficultyLabel} · {p.analysis.difficultyScore}/10</td>
+                            <td><span class:list={["diff-pill", `diff-pill--${p.analysis.difficultyLabel.toLowerCase()}`]}>{p.analysis.difficultyLabel} {p.analysis.difficultyScore}/10</span></td>
                             <td class="nowrap"><a href={datedSlug(p.data.days_since_launch, p.apiDate)}>Wordle #{p.data.days_since_launch} clues</a></td>
                         </tr>
                     ))}

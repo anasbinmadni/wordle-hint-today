@@ -13,7 +13,7 @@ import {
     shiftApiDate,
     shortDate,
     windowDates,
-    type DailyPuzzle,
+    type DailyPuzzle, tinyDate
 } from "../lib/daily";
 
 export const prerender = false;
@@ -80,14 +80,12 @@ const faqItems = [
         <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Recent Answers" }]} />
 
         <header>
-            <p class="kicker">Recent answers · Updated daily</p>
+            <p class="kicker">Archive · Updated daily</p>
             <h1 class="title">Recent Wordle Answers: The Last 30 Days</h1>
-            <p class="lede" style="max-width:62ch">
-                Recent answers at a glance, newest finished puzzle first. Puzzles still live
-                somewhere are listed without their answers; get
-                <a href="/">today's Wordle hints</a> for those instead.
-                For anything older, the <a href="/past-answers">past answers archive</a> runs
-                month by month back to June 2021.
+            <p class="lede archive-lede">
+                Newest first. Puzzles still live somewhere show no answer: use
+                <a href="/">today's Wordle hints</a>. Older months are in the
+                <a href="/past-answers">past answers archive</a>.
             </p>
         </header>
 
@@ -99,7 +97,7 @@ const faqItems = [
                 <tbody>
                     {liveDates.map(({ d, n }) => (
                         <tr class="live-row">
-                            <td class="nowrap">{shortDate(d)}</td>
+                            <td class="nowrap"><time datetime={d}>{tinyDate(d)}<span class="opt-m">, {d.slice(0, 4)}</span></time></td>
                             <td>#{n}</td>
                             <td class="live-note">Live now in some time zones</td>
                             <td></td>
@@ -108,10 +106,10 @@ const faqItems = [
                     ))}
                     {days.map((d) => (
                         <tr>
-                            <td class="nowrap">{shortDate(d.apiDate)}</td>
+                            <td class="nowrap"><time datetime={d.apiDate}>{tinyDate(d.apiDate)}<span class="opt-m">, {d.apiDate.slice(0, 4)}</span></time></td>
                             <td>#{d.data.days_since_launch}</td>
                             <td><Tiles word={d.analysis.word} size="sm" /></td>
-                            <td class="nowrap">{d.analysis.difficultyLabel} · {d.analysis.difficultyScore}/10</td>
+                            <td><span class:list={["diff-pill", `diff-pill--${d.analysis.difficultyLabel.toLowerCase()}`]}>{d.analysis.difficultyLabel} {d.analysis.difficultyScore}/10</span></td>
                             <td class="nowrap"><a href={datedSlug(d.data.days_since_launch, d.apiDate)}>Wordle #{d.data.days_since_launch} clues</a></td>
                         </tr>
                     ))}

@@ -9,7 +9,6 @@ import Poll from "../components/Poll.astro";
 import RecentPuzzles from "../components/RecentPuzzles.astro";
 import {
     ladderMeta,
-    displayDate,
     getDaily,
     latestFinishedDate,
     puzzleNumberForDate,
@@ -34,11 +33,6 @@ const today = await getDaily(apiDate);
 // Labels and hints only: no step's content is in this page's HTML.
 const clues = today ? ladderMeta(today.analysis, { withAnswer: true }) : [];
 
-const dateLabel = displayDate(apiDate);
-// Kicker: "Tuesday, " is visually dropped on phones (kept for screen readers).
-const wdCut = dateLabel.indexOf(", ") + 2;
-const kickerWd = wdCut > 1 ? dateLabel.slice(0, wdCut) : "";
-const kickerDate = dateLabel.slice(kickerWd.length);
 const num = today?.data.days_since_launch ?? puzzleNumberForDate(apiDate);
 // Links to sibling pages carry the date only when the reader chose one, so
 // an explicit tab choice survives and a plain visit stays auto-local.
@@ -100,15 +94,19 @@ const faqItems = today
 
     <div class="wrap">
         <section class="head">
-            <p class="kicker">The daily Wordle hint · <time datetime={apiDate}><span class="kicker__opt">{kickerWd}</span>{kickerDate}</time></p>
+            {/* One compact meta line (date · puzzle · difficulty · vowels)
+                replaces the old eyebrow + badge row. Without puzzle data the
+                line still carries the date. */}
+            <Facts date={apiDate} num={num} analysis={today?.analysis} />
             <h1 class="head__title">Today's Wordle Hint</h1>
-            {today && <Facts num={num} analysis={today.analysis} />}
-            <DateSwitcher current={apiDate} basePath="/" />
-            <p class="head__lede">
-                {today
-                    ? "Any hint, any order. The answer takes two taps."
-                    : "Six hints for this puzzle, gentlest first. Open only what you need."}
-            </p>
+            <div class="hero-row">
+                <p class="head__lede">
+                    {today
+                        ? "Any hint, any order. The answer takes two taps."
+                        : "Six hints for this puzzle, gentlest first. Open only what you need."}
+                </p>
+                <DateSwitcher current={apiDate} basePath="/" />
+            </div>
         </section>
 
         {today && (
@@ -116,7 +114,6 @@ const faqItems = today
                 <ClueLadder clues={clues} apiUrl={apiUrl} noun="hint" />
                 <p class="ladder-links">
                     Prefer <a href={`/today-wordle-clue${dateQuery}`}>clues only, no answer anywhere on the page</a>?
-                    Working from your own board, the <a href="/wordle-solver">Wordle solver narrows the word list from your green, yellow and gray letters</a>.
                     Out of guesses: <a href={`/today-wordle-answer${dateQuery}`}>the Wordle #{num} answer, stated plainly</a>.
                 </p>
                 <!-- Return-visit hook: filled in the browser from the reader's own clock. Height reserved: no layout shift. -->
@@ -209,10 +206,11 @@ const faqItems = today
 </script>
 
 <style>
-    /* Compact hero: kicker, H1, facts, date tabs, one lede line. */
+    /* Compact hero: meta line, H1, then the lede and the date tabs on one
+       row where the width allows (the tabs wrap under the lede otherwise). */
     .head { padding-top: var(--s3); }
-    .head__title { font-size: 2.25rem; line-height: 1.1; margin: 4px 0 10px; }
-    .head__lede { margin-top: 10px; max-width: 62ch; font-size: 1rem; line-height: 1.45; color: var(--color-muted); }
+    .head__title { font-size: 2.25rem; line-height: 1.1; margin: 6px 0 10px; }
+    .head__lede { flex: 1 1 15rem; max-width: 62ch; font-size: 1rem; line-height: 1.45; color: var(--color-muted); }
 
     .ladder-wrap { margin-top: var(--s2); }
     .ladder-links { margin-top: var(--s1); font-size: 0.875rem; line-height: 1.5; color: var(--color-muted); }
@@ -228,11 +226,11 @@ const faqItems = today
     .rail-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* Phones: the hero rhythm is 8px / 6px steps so the ladder starts as
-       high as possible (kicker, H1, facts, tabs and lede all kept). */
+       high as possible (meta line, H1, lede and tabs all kept). */
     @media (max-width: 640px) {
         .head { padding-top: 6px; }
-        .head__title { font-size: 1.5rem; line-height: 1.05; margin: 0 0 6px; }
-        .head__lede { font-size: 0.875rem; line-height: 1.4; margin-top: 6px; }
+        .head__title { font-size: 1.5rem; line-height: 1.05; margin: 4px 0 6px; }
+        .head__lede { font-size: 0.875rem; line-height: 1.4; }
         .ladder-wrap { margin-top: 8px; }
         .more { grid-template-columns: 1fr; }
     }

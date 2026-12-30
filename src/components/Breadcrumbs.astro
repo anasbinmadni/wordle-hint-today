@@ -1,5 +1,6 @@
 ---
 import { jsonLd } from "../lib/jsonld";
+import { icons } from "./icons";
 interface Props {
     items: {
         name: string;
@@ -33,7 +34,7 @@ const schema = {
             ) : (
                 <span aria-current="page">{item.name}</span>
             )}
-            {index < items.length - 1 && <span class="crumbs__sep" aria-hidden="true">/</span>}
+            {index < items.length - 1 && <span class="crumbs__sep" aria-hidden="true" set:html={icons.chevronRight} />}
         </>
     ))}
 </nav>
@@ -41,7 +42,7 @@ const schema = {
 <style>
     .crumbs {
         display: flex;
-        gap: var(--s1);
+        gap: 4px;
         flex-wrap: wrap;
         align-items: center;
         font-size: 0.875rem;
@@ -54,6 +55,7 @@ const schema = {
         text-decoration: none;
     }
     .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .crumbs__sep { color: var(--color-hairline); }
+    .crumbs__sep { display: inline-flex; color: var(--color-muted); }
+    .crumbs__sep :global(svg) { width: var(--icon); height: var(--icon); display: block; }
     .crumbs a:hover { color: var(--color-ink); }
 </style>

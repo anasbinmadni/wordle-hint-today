@@ -154,7 +154,7 @@ const articleSchema = {
 
             <hr class="rule" />
 
-            <nav class="day-nav" aria-label="Neighbouring puzzles">
+            <nav class="day-nav" aria-label="Neighboring puzzles">
                 {num > 0 && <a href={prevSlug} class="btn btn--ghost"><span set:html={icons.chevronLeft} />Wordle #{num - 1} · {shortDate(prevDate)}</a>}
                 <a href="/" class="btn btn--primary">Today's hint</a>
                 <a href={nextSlug} class="btn btn--ghost">Wordle #{num + 1} · {shortDate(nextDate)}{nextLive && " (live)"}<span set:html={icons.chevronRight} /></a>

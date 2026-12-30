@@ -1,5 +1,6 @@
 ---
 import Tiles from "./Tiles.astro";
+import { icons } from "./icons";
 import { datedSlug, getDaily, latestFinishedDate, shiftApiDate, shortDate, type DailyPuzzle } from "../lib/daily";
 
 /**
@@ -10,20 +11,23 @@ import { datedSlug, getDaily, latestFinishedDate, shiftApiDate, shortDate, type 
 interface Props {
     count?: number;
     id?: string;
+    /** rows shown before the expand control (the rest stay in the HTML) */
+    visible?: number;
 }
 
-const { count = 14, id = "last-14" } = Astro.props;
+const { count = 14, id = "last-14", visible = 5 } = Astro.props;
 const start = latestFinishedDate();
 const rows: DailyPuzzle[] = (await Promise.all(
     Array.from({ length: count }, (_, i) => getDaily(shiftApiDate(start, -i)))
 )).filter((d): d is DailyPuzzle => d !== null);
+const extra = Math.max(0, rows.length - visible);
 ---
 
 {rows.length > 0 && (
     <section class="recent" id={id} aria-labelledby={`${id}-h`}>
-        <h2 class="h2" id={`${id}-h`}>Last {count} puzzles</h2>
-        <p class="recent__sub">Finished puzzles only, newest first. A puzzle appears here once it is no longer live in any time zone.</p>
-        <ol class="recent__list">
+        <h2 class="h2" id={`${id}-h`}>Last {rows.length} puzzles</h2>
+        <p class="recent__sub">Finished puzzles only, newest first.{extra > 0 && ` The latest ${visible} are shown; expand for all ${rows.length}.`}</p>
+        <ol class="recent__list" id={`${id}-list`}>
             {rows.map((d) => (
                 <li class="recent__row">
                     <a class="recent__link" href={datedSlug(d.data.days_since_launch, d.apiDate)}>
@@ -37,6 +41,35 @@ const rows: DailyPuzzle[] = (await Promise.all(
                 </li>
             ))}
         </ol>
+        {extra > 0 && (
+            <>
+                <button type="button" class="recent__toggle" aria-expanded="false" aria-controls={`${id}-list`} data-recent-toggle data-more={`Show ${extra} more`} hidden>
+                    <span data-recent-label>Show {extra} more</span><span class="recent__chev" set:html={icons.chevronDown} />
+                </button>
+                {/* Collapse to the first rows before they paint. Without JS
+                    every row stays visible and the button stays hidden. */}
+                <script is:inline define:vars={{ visible }}>
+                    (function () {
+                        var btn = document.currentScript.previousElementSibling;
+                        var sec = btn && btn.closest(".recent");
+                        if (!sec) return;
+                        var rows = sec.querySelectorAll(".recent__row");
+                        var label = btn.querySelector("[data-recent-label]");
+                        function set(open) {
+                            for (var i = visible; i < rows.length; i++) rows[i].hidden = !open;
+                            btn.setAttribute("aria-expanded", String(open));
+                            label.textContent = open ? "Show fewer" : btn.getAttribute("data-more");
+                        }
+                        set(false);
+                        btn.hidden = false;
+                        btn.addEventListener("click", function () {
+                            var open = btn.getAttribute("aria-expanded") !== "true";
+                            set(open);
+                        });
+                    })();
+                </script>
+            </>
+        )}
         <p class="recent__more">
             More: the <a href="/wordle-archive">Wordle answers from the last 30 days</a>, and
             the <a href="/past-answers">full archive of past answers by month</a>, back to June 2021.
@@ -56,6 +89,7 @@ const rows: DailyPuzzle[] = (await Promise.all(
         gap: var(--s2);
         min-height: 52px;
         padding: 6px 0;
+        font-variant-numeric: tabular-nums;
         color: var(--color-ink);
         text-decoration: none;
     }
@@ -63,6 +97,27 @@ const rows: DailyPuzzle[] = (await Promise.all(
     .recent__meta { display: flex; flex-direction: column; line-height: 1.25; }
     .recent__meta span { font-size: 0.8125rem; color: var(--color-muted); }
     .recent__diff { justify-self: end; font-size: 0.8125rem; color: var(--color-muted); white-space: nowrap; }
+    .recent__toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        margin-top: var(--s1);
+        padding: 0 14px;
+        border: 1px solid var(--color-hairline);
+        border-radius: 6px;
+        background: transparent;
+        color: var(--color-ink);
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .recent__toggle:hover { border-color: var(--color-muted); background: var(--color-surface-2); }
+    .recent__toggle[hidden] { display: none; }
+    .recent__chev { display: inline-flex; transition: transform 160ms ease; }
+    .recent__chev :global(svg) { width: var(--icon); height: var(--icon); display: block; }
+    .recent__toggle[aria-expanded="true"] .recent__chev { transform: rotate(180deg); }
     .recent__more { margin-top: var(--s2); font-size: 0.9375rem; line-height: 1.55; color: var(--color-muted); }
     .recent__more a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
     @media (max-width: 640px) {

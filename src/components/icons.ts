@@ -1,6 +1,6 @@
 /**
- * Inline icons, one family: Lucide (ISC licence, lucide.dev), drawn at
- * stroke-width 1.5 in currentColor so they pick up the text colour.
+ * Inline icons, one family: Lucide (ISC license, lucide.dev), drawn at
+ * stroke-width 1.5 in currentColor so they pick up the text color.
  * Size them in CSS (width/height on the svg).
  */
 const svg = (body: string) =>

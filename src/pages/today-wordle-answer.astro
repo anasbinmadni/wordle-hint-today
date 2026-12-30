@@ -63,7 +63,7 @@ const faqItems = today
                   ? `Yesterday's answer (${shortDate(yesterday.apiDate)}, puzzle #${yesterday.data.days_since_launch}) was ${yesterday.analysis.word}.`
                   : prevLive
                     ? `Puzzle #${(num ?? 1) - 1} is still being played in some time zones, so its answer is not repeated here. It joins the archive once its date has ended everywhere.`
-                    : "Yesterday's answer is in the past answers archive, organised by month.",
+                    : "Yesterday's answer is in the past answers archive, organized by month.",
           },
           {
               q: "How is today's answer rated for difficulty?",
@@ -152,7 +152,7 @@ const faqItems = today
                                 <>Yesterday's answer ({shortDate(yesterday.apiDate)}, puzzle #{yesterday.data.days_since_launch}) was <strong>{yesterday.analysis.word}</strong> — see its <a href={datedSlug(yesterday.data.days_since_launch, yesterday.apiDate)}>clues and analysis</a>. </>
                             )}
                             Every earlier answer is in the <a href="/past-answers">past answers archive</a>,
-                            organised by month back to June 2021, and the last thirty days are listed on the
+                            organized by month back to June 2021, and the last thirty days are listed on the
                             <a href="/wordle-archive"> archive page</a>.
                         </p>
                     </section>

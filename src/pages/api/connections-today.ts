@@ -26,7 +26,7 @@ export const GET: APIRoute = async () => {
             date: displayDate(apiDate),
             apiDate,
             editor: data.editor,
-            // Normalised for the page: groups in difficulty order
+            // Normalized for the page: groups in difficulty order
             // (yellow, green, blue, purple), category title + plain word list.
             groups: data.categories.map((c) => ({
                 category: c.title,

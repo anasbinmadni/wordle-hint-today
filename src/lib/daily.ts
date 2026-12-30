@@ -183,7 +183,7 @@ export interface Clue {
     /** Every step is delivered by the API on request; none ships in HTML. */
     delivery: "api";
     kind: "text" | "tiles" | "answer";
-    tiles?: { letter: string; state: "green" | "gold" | "grey" | "blank" }[];
+    tiles?: { letter: string; state: "green" | "gold" | "gray" | "blank" }[];
 }
 
 /** Vowel clarifier shown once per page wherever the count appears. */
@@ -201,7 +201,7 @@ function shapeOf(a: WordAnalysis): string {
 /**
  * The six-step clue ladder, gentlest first:
  *   1 meaning, 2 letter pattern, 3 first letter, 4 last letter,
- *   5 tile reveal (first, centre and last letters in place), 6 answer.
+ *   5 tile reveal (first, center and last letters in place), 6 answer.
  * Difficulty and vowel count are static, spoiler-safe facts shown in the
  * page header, not a step. No step's content is ever in initial HTML:
  * pages render only n/label/hint/kind, and the API returns one step per
@@ -211,7 +211,7 @@ function shapeOf(a: WordAnalysis): string {
 export function buildClues(a: WordAnalysis, puzzleNumber?: number): Clue[] {
     const blank = { letter: "", state: "blank" as const };
     const green = (letter: string) => ({ letter, state: "green" as const });
-    const centre = a.letters[2];
+    const center = a.letters[2];
     return [
         {
             n: 1,
@@ -258,11 +258,11 @@ export function buildClues(a: WordAnalysis, puzzleNumber?: number): Clue[] {
             n: 5,
             key: "tiles",
             label: "Tile reveal",
-            hint: "First, centre and last letters in place.",
-            text: `Three of five letters are now in place: ${a.firstLetter} in square 1, ${centre} in the centre (square 3) and ${a.lastLetter} in square 5. Squares 2 and 4 are still yours to find.`,
+            hint: "First, center and last letters in place.",
+            text: `Three of five letters are now in place: ${a.firstLetter} in square 1, ${center} in the center (square 3) and ${a.lastLetter} in square 5. Squares 2 and 4 are still yours to find.`,
             delivery: "api",
             kind: "tiles",
-            tiles: [green(a.firstLetter), blank, green(centre), blank, green(a.lastLetter)],
+            tiles: [green(a.firstLetter), blank, green(center), blank, green(a.lastLetter)],
         },
         {
             n: 6,

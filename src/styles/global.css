@@ -1,30 +1,9 @@
 @import "tailwindcss";
 
-/* Self-hosted fonts (latin subsets, variable; SIL OFL 1.1, see
-   /fonts/LICENSE.txt). No third-party font request, no extra DNS/TLS.
-   Inter's weight range matches the file's own wght axis (100-900). */
-@font-face {
-    font-family: "Inter";
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-    src: url("/fonts/inter-latin.woff2") format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* Display face: H1/H2 and the wordmark only. A static Fraunces SemiBold
-   (wght 600, optical size 72), instanced from the variable Fraunces
-   (wght 100-900, opsz 9-144; the 67 KB source file is not shipped) to 18 KB
-   so it can be preloaded without competing with Inter. Being static, its
-   optical size is fixed at the display cut; font-optical-sizing: auto is
-   still set on headings so any future variable build picks it up. */
-@font-face {
-    font-family: "Fraunces";
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-    src: url("/fonts/fraunces-600-latin.woff2") format("woff2");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+/* Fonts: the two @font-face rules (self-hosted Inter + Fraunces 600,
+   SIL OFL 1.1, see /fonts/LICENSE.txt) are inlined at the top of <head> in
+   layouts/Layout.astro, right after their preloads, so the served HTML
+   declares them before any stylesheet. The stacks below name them. */
 
 @theme {
     /* Neutral dark chrome. The only accents are the game's own tile states:
@@ -54,11 +33,18 @@
     --s6: 3rem;    /* 48 */
     --s8: 4rem;    /* 64 */
     --header-h: 56px;
+    /* Minimum hit height for every stand-alone link and button: 44px with
+       a fine pointer, 48px on phones and touch screens (see the media
+       query below and the tap-target block further down). */
+    --tap: 44px;
     /* Card padding, ~30% tighter than the old 24px / 32px insets. */
     --pad-card: 1rem;          /* was 1.5rem */
     --pad-card-lg: 1.375rem;   /* was 2rem */
     --pad-card-lg-m: 1rem 0.75rem; /* phones; was 1.5rem 1rem */
     color-scheme: dark;
+}
+@media (max-width: 640px), (pointer: coarse) {
+    :root { --tap: 48px; }
 }
 
 /* ---------- Base ---------- */
@@ -182,38 +168,44 @@ img, svg, video { max-width: 100%; }
 .table-scroll { overflow-x: auto; }
 .nowrap { white-space: nowrap; }
 
-/* ---------- Hero fact badges ---------- */
-/* Spoiler-safe static facts (puzzle, difficulty, vowels) as one row of
-   badges. Separators are real text so the row also reads as a sentence. */
+/* ---------- Hero meta line ---------- */
+/* Date · puzzle · difficulty · vowels (spoiler-safe, no letters) on one
+   compact line above the H1. The "·" separators are drawn by CSS; the real
+   punctuation in .sep is for the sentence reading only. Only the difficulty
+   keeps a pill, tinted by its rating. */
 .facts {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    row-gap: 4px;
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.3;
+    color: var(--color-muted);
 }
-/* Punctuation for the sentence reading only; the pill borders separate visually. */
 .facts .sep {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
-.fact {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 5px 10px;
-    border: 1px solid var(--color-hairline);
-    border-radius: 999px;
-    color: var(--color-ink);
-    white-space: nowrap;
-}
-.fact strong { font-weight: 700; }
-.fact--easy { border-color: color-mix(in srgb, var(--color-tile) 70%, var(--color-hairline)); }
-.fact--moderate,
-.fact--hard { border-color: color-mix(in srgb, var(--color-yellow) 70%, var(--color-hairline)); }
+.fact { display: block; white-space: nowrap; }
+.fact:not(:first-child)::before { content: "\00B7" / ""; margin-inline: 8px; color: var(--color-muted); }
+.fact strong { font-weight: 600; color: var(--color-ink); }
+.fact--date { color: var(--color-ink); font-weight: 600; }
+.fact--diff strong { padding: 1px 8px; border: 1px solid var(--color-hairline); border-radius: 999px; }
+.fact--easy strong { border-color: color-mix(in srgb, var(--color-tile) 70%, var(--color-hairline)); }
+.fact--moderate strong,
+.fact--hard strong { border-color: color-mix(in srgb, var(--color-yellow) 70%, var(--color-hairline)); }
 .fact__note { color: var(--color-muted); font-size: 0.75rem; }
+
+/* Hero row: lede and date tabs side by side when they fit; the tabs wrap
+   under the lede otherwise (homepage and clue page). */
+.hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px var(--s2);
+}
+.hero-row > .dsw { margin: 0; }
 
 /* ---------- Tiles (game motif) ---------- */
 
@@ -302,7 +294,7 @@ img, svg, video { max-width: 100%; }
     align-items: center;
     justify-content: center;
     gap: var(--s1);
-    min-height: 44px;
+    min-height: var(--tap);
     padding: var(--s1) var(--s2);
     border-radius: 6px;
     font-weight: 600;
@@ -426,7 +418,7 @@ img, svg, video { max-width: 100%; }
     align-items: center;
     justify-content: center;
     gap: var(--s1);
-    min-height: 44px;
+    min-height: var(--tap);
     min-width: 7.5rem;
     padding: 0 var(--s2);
     border: 1px solid var(--color-hairline);
@@ -680,13 +672,36 @@ img, svg, video { max-width: 100%; }
 
 .data-table td a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
 
+/* Difficulty pill: one fixed-width pill wherever a puzzle row shows its
+   rating (Recent puzzles, 30-day archive, month pages), so the right-hand
+   column lines up row after row. */
+.diff-pill {
+    display: inline-block;
+    min-width: 7rem;
+    padding: 2px 8px;
+    border: 1px solid var(--color-hairline);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+}
+.diff-pill--easy { border-color: color-mix(in srgb, var(--color-tile) 70%, var(--color-hairline)); }
+.diff-pill--moderate,
+.diff-pill--hard { border-color: color-mix(in srgb, var(--color-yellow) 70%, var(--color-hairline)); }
+
+.archive-lede { max-width: 62ch; }
+
 /* Puzzle tables (30-day archive, month pages): Date | Puzzle | Answer |
-   Difficulty | link. On phones each row becomes a small grid instead of
-   a sideways-scrolling table: date, number and difficulty on one line,
-   tiles below, then the row link. Nothing is dropped.
-   Fixed date and number columns (sized for "December 30, 2026" and
-   "#9999") so every row's number and tiles line up, whatever the date's
-   width; live rows reserve the tile row's height so all rows match. */
+   Difficulty | link. On phones each row becomes a two-line grid instead
+   of a sideways-scrolling table, with ONE fixed template for every row
+   (columns and both row heights are fixed, nothing sized by content):
+     line 1: short date | #number | difficulty pill (right)
+     line 2: tiles (spans date + number)  | row link (right, tap height)
+   Live rows put their note where the tiles go and have no pill, so they
+   are exactly as tall as answer rows. Nothing is dropped. */
 @media (max-width: 560px) {
     .puzzle-table thead {
         position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -695,20 +710,23 @@ img, svg, video { max-width: 100%; }
     .puzzle-table, .puzzle-table tbody { display: block; width: 100%; }
     .puzzle-table tr {
         display: grid;
-        grid-template-columns: 9.5rem 3.5rem minmax(0, 1fr);
-        align-items: baseline;
+        grid-template-columns: 4.5rem 4.5rem minmax(0, 1fr);
+        grid-template-rows: 1.5rem var(--tap, 44px);
+        align-items: center;
         column-gap: var(--s1);
-        row-gap: 6px;
-        padding: 10px 0 2px;
+        row-gap: 2px;
+        padding: 8px 0 2px;
         border-bottom: 1px solid var(--color-hairline);
     }
-    .puzzle-table td { display: block; padding: 0; border: 0; }
+    .puzzle-table td { display: block; padding: 0; border: 0; white-space: nowrap; }
     .puzzle-table td:nth-child(1) { grid-column: 1; grid-row: 1; font-weight: 600; }
     .puzzle-table td:nth-child(2) { grid-column: 2; grid-row: 1; color: var(--color-muted); }
-    .puzzle-table td:nth-child(3) { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; min-height: 1.5rem; }
-    .puzzle-table td:nth-child(4) { grid-column: 3; grid-row: 1; justify-self: end; font-size: 0.8125rem; color: var(--color-muted); white-space: nowrap; }
+    .puzzle-table td:nth-child(3) { grid-column: 1 / 3; grid-row: 2; display: flex; align-items: center; }
+    .puzzle-table td:nth-child(3) .tiles { flex-wrap: nowrap; }
+    .puzzle-table td.live-note { white-space: normal; }
+    .puzzle-table td:nth-child(4) { grid-column: 3; grid-row: 1; justify-self: end; }
     .puzzle-table td:nth-child(4):empty { display: none; }
-    .puzzle-table td:nth-child(5) { grid-column: 1 / -1; grid-row: 3; }
+    .puzzle-table td:nth-child(5) { grid-column: 3; grid-row: 2; justify-self: end; }
 }
 
 /* ---------- Motion ---------- */
@@ -725,13 +743,30 @@ img, svg, video { max-width: 100%; }
 }
 
 /* ---------- Tap targets ---------- */
-/* Stand-alone links (tables, lists, breadcrumbs) get a 44px target;
-   links inside running text keep their natural line height. */
+/* Stand-alone links and buttons (tables, lists, breadcrumbs, nav, tabs,
+   rails, footer) use min-height: var(--tap): 44px with a fine pointer,
+   48px on phones and touch screens. */
 .data-table td a,
 .crumbs a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: var(--tap);
+}
+
+/* Links inside running text, on phones and touch screens: vertical
+   padding on the inline box grows its hit area (and its client rect) to
+   48px per line without moving a single line of text: padding on an
+   inline box does not change the line box, so no reflow and no layout
+   shift. 24px - 0.6em is half of (48px - Inter's 1.21em content area),
+   so it holds at any text size. Not inline-flex: that would turn a
+   long link into an unbreakable block inside the sentence. Links with a
+   class are stand-alone controls with their own min-height. */
+@media (max-width: 640px), (pointer: coarse) {
+    p a:not([class]),
+    .prose li a:not([class]),
+    .poll__next a {
+        padding-block: calc(24px - 0.6em);
+    }
 }
 
 /* One focus ring everywhere: reveal buttons, nav, FAQ summaries, footer
@@ -764,14 +799,15 @@ img, svg, video { max-width: 100%; }
     .tile--lg { width: 3rem; height: 3rem; font-size: 1.5rem; }
 
     /* Compact hero badges on phones (rows of 22px pills). */
-    .facts { gap: 4px; font-size: 0.8125rem; line-height: 1.25; }
-    .fact { padding: 2px 8px; gap: 4px; }
+    .facts { font-size: 0.8125rem; line-height: 1.25; }
+    .fact:not(:first-child)::before { margin-inline: 6px; }
 
     /* Kickers fit one line at 360px. */
     .kicker { font-size: 0.6875rem; line-height: 1.35; letter-spacing: 0.05em; }
     /* Optional kicker parts (weekday, full date) leave the visual line on
        phones but stay in the HTML and the accessibility tree. */
-    .kicker__opt {
+    .kicker__opt,
+    .opt-m {
         position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
         overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }

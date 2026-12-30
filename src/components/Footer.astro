@@ -1,4 +1,6 @@
 ---
+import Wordmark from "./Wordmark.astro";
+
 const currentYear = new Date().getFullYear();
 
 const daily = [
@@ -30,7 +32,7 @@ const site = [
 <footer class="footer">
     <div class="wrap footer__grid">
         <div class="footer__brand">
-            <p class="footer__wordmark">Wordle Hint <em>Today</em></p>
+            <div class="footer__wordmark"><Wordmark /></div>
             <p class="footer__blurb">
                 A daily Wordle companion: progressive hints that keep the
                 puzzle yours, a spoiler-free clue page, a solver for when
@@ -73,15 +75,8 @@ const site = [
 
     .footer__brand { grid-column: 1 / -1; }
 
-    .footer__wordmark {
-        font-family: var(--font-display);
-        font-size: 1.0625rem;
-        font-weight: 600;
-        color: var(--color-ink);
-        margin-bottom: var(--s1);
-    }
-
-    .footer__wordmark em { font-style: normal; }
+    /* Same Wordmark component and size as the header; only spacing here. */
+    .footer__wordmark { margin-bottom: 4px; }
 
     .footer__blurb {
         font-size: 0.875rem;

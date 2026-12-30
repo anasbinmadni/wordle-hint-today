@@ -4,7 +4,7 @@ import { icons } from "./icons";
 import { datedSlug, getDaily, latestFinishedDate, shiftApiDate, shortDate, type DailyPuzzle } from "../lib/daily";
 
 /**
- * "Last 14 puzzles": finished puzzles only. The list starts at the day
+ * "Recent puzzles": the latest 14 finished puzzles only. The list starts at the day
  * before the live window (the oldest date that is still "today" anywhere,
  * UTC-12), so no answer that is still being played somewhere is printed.
  */
@@ -15,7 +15,7 @@ interface Props {
     visible?: number;
 }
 
-const { count = 14, id = "last-14", visible = 5 } = Astro.props;
+const { count = 14, id = "recent-puzzles", visible = 5 } = Astro.props;
 const start = latestFinishedDate();
 const rows: DailyPuzzle[] = (await Promise.all(
     Array.from({ length: count }, (_, i) => getDaily(shiftApiDate(start, -i)))
@@ -25,9 +25,9 @@ const extra = Math.max(0, rows.length - visible);
 
 {rows.length > 0 && (
     <section class="recent" id={id} aria-labelledby={`${id}-h`}>
-        <h2 class="h2" id={`${id}-h`}>Last {rows.length} puzzles</h2>
-        <p class="recent__sub">Finished puzzles only, newest first.{extra > 0 && ` The latest ${visible} are shown; expand for all ${rows.length}.`}</p>
-        <ol class="recent__list" id={`${id}-list`}>
+        <h2 class="h2" id={`${id}-h`}>Recent puzzles</h2>
+        <p class="recent__sub">The latest {rows.length} finished puzzles, newest first.{extra > 0 && ` Showing ${visible} of ${rows.length}; expand to see the rest.`}</p>
+        <ol class="recent__list" id={`${id}-list`} aria-label={`Recent puzzles, latest ${rows.length} finished`}>
             {rows.map((d) => (
                 <li class="recent__row">
                     <a class="recent__link" href={datedSlug(d.data.days_since_launch, d.apiDate)}>

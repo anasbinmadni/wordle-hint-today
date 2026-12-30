@@ -111,7 +111,7 @@ const mm = (n: number) => String(n).padStart(2, "0");
                             <td class="nowrap">{monthName} {Number(p.apiDate.slice(8))}, {year}</td>
                             <td>#{p.data.days_since_launch}</td>
                             <td><Tiles word={p.analysis.word} size="sm" /></td>
-                            <td>{p.analysis.difficultyLabel} · {p.analysis.difficultyScore}/10</td>
+                            <td class="nowrap">{p.analysis.difficultyLabel} · {p.analysis.difficultyScore}/10</td>
                             <td class="nowrap"><a href={datedSlug(p.data.days_since_launch, p.apiDate)}>Wordle #{p.data.days_since_launch} clues</a></td>
                         </tr>
                     ))}

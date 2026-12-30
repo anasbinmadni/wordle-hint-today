@@ -4,6 +4,7 @@ import { jsonLd } from "../../../lib/jsonld";
 import Layout from "../../../layouts/Layout.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import Tiles from "../../../components/Tiles.astro";
+import ArchiveExpand from "../../../components/ArchiveExpand.astro";
 import {
     datedSlug,
     getDaily,
@@ -106,14 +107,15 @@ const noindex = !isIndexableArchiveMonth(numYear, numMonth);
             </p>
         </header>
 
+        <div data-archive>
         <div class="table-scroll" style="margin-top:2rem">
             <table class="data-table puzzle-table">
                 <thead>
                     <tr><th>Date</th><th>Puzzle</th><th>Answer</th><th>Difficulty</th><th></th></tr>
                 </thead>
-                <tbody>
+                <tbody id="archive-rows">
                     {puzzles.map((p) => (
-                        <tr>
+                        <tr data-archive-row>
                             <td class="nowrap"><time datetime={p.apiDate}>{tinyDate(p.apiDate)}<span class="opt-m">, {p.apiDate.slice(0, 4)}</span></time></td>
                             <td>#{p.data.days_since_launch}</td>
                             <td><Tiles word={p.analysis.word} size="sm" /></td>
@@ -123,6 +125,8 @@ const noindex = !isIndexableArchiveMonth(numYear, numMonth);
                     ))}
                 </tbody>
             </table>
+        </div>
+        <ArchiveExpand total={puzzles.length} controlsId="archive-rows" />
         </div>
 
         <nav class="month-nav" aria-label="Neighboring months">

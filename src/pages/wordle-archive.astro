@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FAQ from "../components/FAQ.astro";
 import Tiles from "../components/Tiles.astro";
+import ArchiveExpand from "../components/ArchiveExpand.astro";
 import {
     datedSlug,
     getDaily,
@@ -89,12 +90,13 @@ const faqItems = [
             </p>
         </header>
 
+        <div data-archive>
         <div class="table-scroll" style="margin-top:2rem">
             <table class="data-table archive-table puzzle-table">
                 <thead>
                     <tr><th>Date</th><th>Puzzle</th><th>Answer</th><th>Difficulty</th><th></th></tr>
                 </thead>
-                <tbody>
+                <tbody id="archive-rows">
                     {liveDates.map(({ d, n }) => (
                         <tr class="live-row">
                             <td class="nowrap"><time datetime={d}>{tinyDate(d)}<span class="opt-m">, {d.slice(0, 4)}</span></time></td>
@@ -105,7 +107,7 @@ const faqItems = [
                         </tr>
                     ))}
                     {days.map((d) => (
-                        <tr>
+                        <tr data-archive-row>
                             <td class="nowrap"><time datetime={d.apiDate}>{tinyDate(d.apiDate)}<span class="opt-m">, {d.apiDate.slice(0, 4)}</span></time></td>
                             <td>#{d.data.days_since_launch}</td>
                             <td><Tiles word={d.analysis.word} size="sm" /></td>
@@ -115,6 +117,8 @@ const faqItems = [
                     ))}
                 </tbody>
             </table>
+        </div>
+        <ArchiveExpand total={days.length} controlsId="archive-rows" />
         </div>
 
         <div class="reading">

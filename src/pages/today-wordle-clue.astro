@@ -73,7 +73,7 @@ const webPageSchema = today
 
         <header class="clue-head">
             <Facts date={apiDate} num={num} analysis={today?.analysis} />
-            <h1 class="title clue-head__title">Wordle Clue Today: Clues Only, No Answer on This Page</h1>
+            <h1 class="title clue-head__title">{today ? `Wordle Clue Today — Puzzle #${num}: No Answer on This Page` : "Wordle Clue Today: Clues Only, No Answer on This Page"}</h1>
             <div class="hero-row">
                 <p class="clue-head__lede">
                     Five clues and no answer step: the word is not in this page, its code or the data it loads.

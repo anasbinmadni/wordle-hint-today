@@ -2,8 +2,14 @@
 /**
  * "How did today's puzzle go?" A private, client-only check-in: the vote
  * is kept in this browser's localStorage, keyed by puzzle date, and never
- * sent anywhere. No counts or percentages are shown because none are
- * collected; the reader sees their own pick plus a few useful next links.
+ * sent anywhere. No global counts are shown because none are collected;
+ * the stats grid below is computed only from this browser's own stored
+ * picks (every `wht-poll-<date>` key), and says so.
+ *
+ * CLS: the stats grid, distribution bars, pick line and "Change my pick"
+ * slot are all in the server HTML at their final height, so voting,
+ * changing or clearing a pick only swaps text/bar widths in place and
+ * shifts nothing below the poll.
  */
 interface Props {
     apiDate: string;
@@ -19,6 +25,7 @@ const options = [
     ...["1", "2", "3", "4", "5", "6"].map((v) => ({ v, label: v, aria: `${v} guess${v === "1" ? "" : "es"}` })),
     { v: "x", label: "Didn't get it", aria: undefined },
 ];
+const distLabels = ["1", "2", "3", "4", "5", "6", "X"];
 ---
 
 <section class="poll card" aria-labelledby="poll-h" data-poll data-date={apiDate} data-num={num}>
@@ -32,15 +39,32 @@ const options = [
     {/* Voting needs JS (the pick lives in localStorage): without it the
         poll is not shown at all, so no reader meets a dead button. */}
     <noscript><style is:inline>.poll { display: none; }</style></noscript>
-    {/* "Change my pick" is not in the server HTML: the script adds it only
-        while a pick exists and removes it when the pick is cleared. */}
-    <div class="poll__done" data-poll-done hidden>
-        <p class="poll__pick" aria-live="polite" data-poll-pick></p>
-        <ul class="poll__next">
-            <li>Next time you are stuck, the <a href="/wordle-solver">Wordle solver narrows the word list from your green, yellow and gray letters</a>.</li>
-            <li>See how the <a href={`#${archiveAnchor}`}>recent puzzles</a> went, or the <a href="/wordle-archive">answers from the last 30 days</a>.</li>
-        </ul>
+
+    <div class="poll__stats" aria-label="Your record in this browser">
+        <p class="poll__stats-h">Your record in this browser</p>
+        <div class="poll__grid">
+            <div class="poll__cell"><span class="poll__cell-v" data-stat="marked">0</span><span class="poll__cell-l">Marked</span></div>
+            <div class="poll__cell"><span class="poll__cell-v" data-stat="solved">—</span><span class="poll__cell-l">Solved</span></div>
+            <div class="poll__cell"><span class="poll__cell-v" data-stat="avg">—</span><span class="poll__cell-l">Avg guesses</span></div>
+            <div class="poll__cell"><span class="poll__cell-v" data-stat="best">—</span><span class="poll__cell-l">Best</span></div>
+        </div>
+        <div class="poll__dist" role="img" aria-label="Your guess distribution" data-poll-dist>
+            {distLabels.map((l) => (
+                <div class="poll__dist-col" data-dist={l.toLowerCase()}>
+                    <span class="poll__dist-n">0</span>
+                    <span class="poll__dist-track"><span class="poll__dist-bar"></span></span>
+                    <span class="poll__dist-l">{l}</span>
+                </div>
+            ))}
+        </div>
     </div>
+
+    <p class="poll__pick" aria-live="polite" data-poll-pick>No puzzles marked yet — tap a number above to start your record.</p>
+    <button type="button" class="poll__change is-off" data-poll-change disabled>Change my pick</button>
+    <ul class="poll__next">
+        <li>Next time you are stuck, the <a href="/wordle-solver">Wordle solver narrows the word list from your green, yellow and gray letters</a>.</li>
+        <li>See how the <a href={`#${archiveAnchor}`}>recent puzzles</a> went, or the <a href="/wordle-archive">answers from the last 30 days</a>.</li>
+    </ul>
 </section>
 
 <style>
@@ -71,30 +95,58 @@ const options = [
         cursor: pointer;
     }
     .poll__btn:hover { border-color: var(--color-ink); }
-    .poll__btn:focus-visible, .poll :global(.poll__change:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+    .poll__btn:focus-visible, .poll__change:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
     /* Selected: filled green (AA 5.08:1, same as the ladder button) plus a
        ring, so the pick reads at a glance and without relying on color. */
     .poll__btn[aria-pressed="true"] { background: #477A43; border-color: #477A43; color: #fff; box-shadow: 0 0 0 2px var(--color-card), 0 0 0 3px #fff; }
-    .poll__done { margin-top: var(--s2); }
-    .poll__pick { font-weight: 600; }
-    .poll__next { margin: var(--s1) 0 0; padding-left: 1.1em; font-size: 0.9375rem; line-height: 1.55; color: var(--color-muted); }
+
+    /* Personal stats grid: fixed-height cells and bar tracks, so filling
+       in real numbers never moves anything (zero CLS on vote). */
+    .poll__stats { margin-top: var(--s3); }
+    .poll__stats-h {
+        font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+        text-transform: uppercase; color: var(--color-muted);
+    }
+    .poll__grid {
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px; margin-top: var(--s1);
+    }
+    .poll__cell {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        min-height: 64px; padding: 8px 4px;
+        border: 1px solid var(--color-hairline); border-radius: 8px;
+        background: var(--color-surface-2); text-align: center;
+    }
+    .poll__cell-v { font-size: 1.25rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .poll__cell-l { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); }
+    .poll__dist {
+        display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 8px; margin-top: var(--s2);
+    }
+    .poll__dist-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .poll__dist-n { font-size: 0.8125rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .poll__dist-track {
+        display: flex; align-items: flex-end; width: 100%; max-width: 40px; height: 48px;
+        border-bottom: 2px solid var(--color-hairline);
+    }
+    .poll__dist-bar { display: block; width: 100%; height: 0; min-height: 0; background: var(--color-stone); border-radius: 3px 3px 0 0; transition: height 240ms ease; }
+    .poll__dist-col.is-today .poll__dist-bar { background: #477A43; }
+    .poll__dist-col.is-today .poll__dist-l { color: var(--color-ink); font-weight: 700; }
+    .poll__dist-l { font-size: 0.75rem; font-weight: 600; line-height: 1.2; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+
+    /* Reserved lines: pick text and the change button keep their height
+       whether or not a pick exists, so the links below never shift. */
+    .poll__pick { margin-top: var(--s2); min-height: 1.55em; font-weight: 600; }
+    .poll__change {
+        min-width: 48px; min-height: 48px; padding: 0;
+        border: 0; background: none; color: var(--color-muted);
+        font: inherit; font-size: 0.875rem;
+        text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+    }
+    .poll__change.is-off { visibility: hidden; }
+    .poll__next { margin: 0; padding-left: 1.1em; font-size: 0.9375rem; line-height: 1.55; color: var(--color-muted); }
     .poll__next li { margin-top: 4px; }
     .poll__next a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-muted); }
-    /* Added by the script (not in server HTML), so styled via :global. */
-    .poll :global(.poll__change) {
-        margin-top: var(--s1);
-        min-width: 48px;
-        min-height: 48px;
-        padding: 0;
-        border: 0;
-        background: none;
-        color: var(--color-muted);
-        font: inherit;
-        font-size: 0.875rem;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        cursor: pointer;
-    }
     @media (max-width: 640px) {
         /* 360px budget: 328px wrap - 2px border - 2 x 8px padding = 310px,
            6 x 48px + 5 x 4px gap = 308px, so six 48px cells always fit. */
@@ -102,6 +154,13 @@ const options = [
         .poll__opts { grid-template-columns: repeat(6, minmax(48px, 1fr)); gap: 4px; }
         .poll__btn { padding: 0; }
         .poll__btn--x { grid-column: 1 / -1; }
+        .poll__grid { gap: 6px; }
+        .poll__dist { gap: 6px; }
+        /* Pick line wraps to two lines at phone widths in both states. */
+        .poll__pick { min-height: 3.1em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .poll__dist-bar { transition: none; }
     }
 </style>
 
@@ -110,8 +169,10 @@ const options = [
         const key = `wht-poll-${poll.dataset.date}`;
         const num = poll.dataset.num;
         const btns = Array.from(poll.querySelectorAll<HTMLButtonElement>("[data-vote]"));
-        const done = poll.querySelector<HTMLElement>("[data-poll-done]");
         const pick = poll.querySelector<HTMLElement>("[data-poll-pick]");
+        const change = poll.querySelector<HTMLButtonElement>("[data-poll-change]");
+        const stat = (name: string) => poll.querySelector<HTMLElement>(`[data-stat="${name}"]`);
+        const distCols = Array.from(poll.querySelectorAll<HTMLElement>("[data-dist]"));
 
         const read = () => {
             try { return localStorage.getItem(key); } catch { return null; }
@@ -122,30 +183,56 @@ const options = [
         const describe = (v: string) =>
             v === "x" ? `You marked puzzle #${num} as not solved this time.` : `You solved puzzle #${num} in ${v} guess${v === "1" ? "" : "es"}.`;
 
+        // Personal stats from this browser's stored picks only.
+        function renderStats(todayPick: string | null) {
+            const counts: Record<string, number> = { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, x: 0 };
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (!k || !k.startsWith("wht-poll-")) continue;
+                    const v = localStorage.getItem(k);
+                    if (v && v in counts) counts[v]++;
+                }
+            } catch { /* storage unavailable: zeros stand */ }
+            const solvedNums = ["1", "2", "3", "4", "5", "6"].flatMap((v) => Array(counts[v]).fill(Number(v)));
+            const marked = solvedNums.length + counts.x;
+            const set = (name: string, text: string) => { const el = stat(name); if (el) el.textContent = text; };
+            set("marked", String(marked));
+            set("solved", marked ? `${Math.round((solvedNums.length / marked) * 100)}%` : "—");
+            set("avg", solvedNums.length ? (solvedNums.reduce((a, b) => a + b, 0) / solvedNums.length).toFixed(1) : "—");
+            set("best", solvedNums.length ? String(Math.min(...solvedNums)) : "—");
+            const max = Math.max(1, ...Object.values(counts));
+            distCols.forEach((col) => {
+                const v = col.dataset.dist || "";
+                const n = counts[v] || 0;
+                const nEl = col.querySelector<HTMLElement>(".poll__dist-n");
+                const bar = col.querySelector<HTMLElement>(".poll__dist-bar");
+                if (nEl) nEl.textContent = String(n);
+                if (bar) bar.style.height = n ? `${Math.max(8, Math.round((n / max) * 100))}%` : "0";
+                col.classList.toggle("is-today", todayPick === v);
+            });
+            const dist = poll.querySelector<HTMLElement>("[data-poll-dist]");
+            if (dist) {
+                dist.setAttribute("aria-label", marked
+                    ? `Your guess distribution: ${["1", "2", "3", "4", "5", "6"].map((v) => `${counts[v]} in ${v}`).join(", ")}, ${counts.x} not solved.`
+                    : "Your guess distribution: no puzzles marked yet.");
+            }
+            return marked;
+        }
+
         function show(v: string | null) {
             btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vote === v)));
-            if (!done || !pick) return;
-            let change = done.querySelector<HTMLButtonElement>("[data-poll-change]");
-            if (v) {
-                pick.textContent = describe(v);
-                if (!change) {
-                    change = document.createElement("button");
-                    change.type = "button";
-                    change.className = "poll__change";
-                    change.dataset.pollChange = "";
-                    change.textContent = "Change my pick";
-                    change.addEventListener("click", () => {
-                        write(null);
-                        show(null);
-                        btns[0]?.focus();
-                    });
-                    done.append(change);
-                }
-                done.hidden = false;
-            } else {
-                pick.textContent = "";
-                change?.remove();
-                done.hidden = true;
+            const marked = renderStats(v);
+            if (pick) {
+                pick.textContent = v
+                    ? describe(v)
+                    : marked
+                      ? `Puzzle #${num} is not marked yet.`
+                      : "No puzzles marked yet — tap a number above to start your record.";
+            }
+            if (change) {
+                change.classList.toggle("is-off", !v);
+                change.disabled = !v;
             }
         }
 
@@ -156,6 +243,11 @@ const options = [
                 show(v);
             })
         );
+        change?.addEventListener("click", () => {
+            write(null);
+            show(null);
+            btns[0]?.focus();
+        });
         show(read());
     });
 </script>

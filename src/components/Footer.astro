@@ -40,15 +40,15 @@ const site = [
             </p>
         </div>
         <nav aria-label="Daily tools">
-            <h2 class="footer__h">Daily</h2>
+            <h3 class="footer__h">Daily</h3>
             <ul>{daily.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
         </nav>
         <nav aria-label="Archive and guides">
-            <h2 class="footer__h">Archive & Guides</h2>
+            <h3 class="footer__h">Archive & Guides</h3>
             <ul>{archive.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
         </nav>
         <nav aria-label="Site information">
-            <h2 class="footer__h">Site</h2>
+            <h3 class="footer__h">Site</h3>
             <ul>{site.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
         </nav>
     </div>

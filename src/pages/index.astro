@@ -92,7 +92,7 @@ const faqItems = today
                 replaces the old eyebrow + badge row. Without puzzle data the
                 line still carries the date. */}
             <Facts date={apiDate} num={num} analysis={today?.analysis} />
-            <h1 class="head__title">Today's Wordle Hint</h1>
+            <h1 class="head__title">{today ? `Today's Wordle Hint — Puzzle #${num}` : "Today's Wordle Hint"}</h1>
             <div class="hero-row">
                 <p class="head__lede">
                     {today

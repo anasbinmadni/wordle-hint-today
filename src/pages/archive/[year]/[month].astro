@@ -7,6 +7,7 @@ import Tiles from "../../../components/Tiles.astro";
 import {
     datedSlug,
     getDaily,
+    isIndexableArchiveMonth,
     latestFinishedDate,
     todayApiDate,
     type DailyPuzzle,
@@ -73,11 +74,16 @@ const nextMonth = numMonth === 12 ? { y: numYear + 1, m: 1 } : { y: numYear, m: 
 const hasPrev = !(prevMonth.y === 2021 && prevMonth.m < 6) && prevMonth.y >= 2021;
 const hasNext = nextMonth.y < ty || (nextMonth.y === ty && nextMonth.m <= tm);
 const mm = (n: number) => String(n).padStart(2, "0");
+// Only the current month and the previous ones in INDEXABLE_ARCHIVE_MONTHS
+// are indexable (same window as the sitemap, see lib/daily.ts). Older months:
+// "noindex, follow", self-canonical, still crawlable.
+const noindex = !isIndexableArchiveMonth(numYear, numMonth);
 ---
 
 <Layout
     title={`Wordle Answers for ${monthName} ${year} — Full Month Archive`}
     description={`Every Wordle answer for ${monthName} ${year}: each day's solution, puzzle number and difficulty rating, with a clue page for every puzzle.`}
+    noindex={noindex}
 >
     <script is:inline type="application/ld+json" set:html={jsonLd(itemListSchema)} />
 

@@ -73,6 +73,57 @@ export function latestFinishedDate(now: Date = new Date()): string {
     return shiftApiDate(liveWindow(now).minDate, -1);
 }
 
+/*
+ * Indexation window: the single source of truth for which archive pages are
+ * indexable and listed in the sitemap (used by sitemap.xml.ts,
+ * wordle-hint-[slug].astro and archive/[year]/[month].astro; never copy these
+ * numbers elsewhere).
+ *
+ * Why (GSC, 2026-12-30): 5 pages indexed vs ~2,100 "not indexed". The sitemap
+ * listed every dated puzzle page since 2021-06-19 (~2,000 thin, near-duplicate
+ * pages) plus all 67 month archives, so crawl budget and the site's quality
+ * signal went to old archive pages instead of the daily money pages. Old pages
+ * stay live and crawlable ("noindex, follow", self-canonical, NOT blocked in
+ * robots.txt, so Google can see the noindex and still follow their links);
+ * only the recent window is indexable and in the sitemap.
+ */
+
+/** Dated puzzle pages: the most recent N finished puzzles are indexable. */
+export const INDEXABLE_DATED_DAYS = 30;
+/** Month archives: the current month (UTC) plus the previous N-1 are indexable. */
+export const INDEXABLE_ARCHIVE_MONTHS = 3;
+
+/**
+ * The indexable dated-page range: [from, toExclusive). toExclusive is the
+ * live window's minDate (dates still "today" somewhere 302 to the homepage
+ * and are never listed), so the range is exactly the newest
+ * INDEXABLE_DATED_DAYS finished puzzles.
+ */
+export function indexableDatedRange(now: Date = new Date()): { from: string; toExclusive: string } {
+    const toExclusive = liveWindow(now).minDate;
+    return { from: shiftApiDate(toExclusive, -INDEXABLE_DATED_DAYS), toExclusive };
+}
+
+/** True if a finished dated puzzle page should be indexable. */
+export function isIndexableDatedPage(apiDate: string, now: Date = new Date()): boolean {
+    const r = indexableDatedRange(now);
+    return apiDate >= r.from && apiDate < r.toExclusive;
+}
+
+/** The indexable month archives, newest first: the current UTC month and the previous ones. */
+export function indexableArchiveMonths(now: Date = new Date()): { year: number; month: number }[] {
+    const [y, m] = todayApiDate(now).split("-").map(Number);
+    return Array.from({ length: INDEXABLE_ARCHIVE_MONTHS }, (_, i) => {
+        const idx = y * 12 + (m - 1) - i;
+        return { year: Math.floor(idx / 12), month: (idx % 12) + 1 };
+    }).filter((x) => x.year > 2021 || (x.year === 2021 && x.month >= 6));
+}
+
+/** True if /archive/{year}/{month} should be indexable. */
+export function isIndexableArchiveMonth(year: number, month: number, now: Date = new Date()): boolean {
+    return indexableArchiveMonths(now).some((x) => x.year === year && x.month === month);
+}
+
 /** "Dec 29" */
 export function tinyDate(apiDate: string): string {
     return new Date(`${apiDate}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });

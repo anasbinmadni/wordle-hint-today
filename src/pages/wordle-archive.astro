@@ -23,6 +23,9 @@ export const prerender = false;
 // dates are listed by number only, with no answer and no letters, linking
 // to the homepage for that date.
 const start = latestFinishedDate();
+// Crawl path to the current month archive (month of the newest finished puzzle).
+const monthUrl = `/archive/${start.slice(0, 4)}/${start.slice(5, 7)}`;
+const monthLabel = new Date(`${start}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const liveDates = windowDates(liveWindow()).reverse().map((d) => ({ d, n: puzzleNumberForDate(d) }));
 // 30 independent lookups in parallel (order preserved by Promise.all).
 const days: DailyPuzzle[] = (await Promise.all(
@@ -126,7 +129,8 @@ const faqItems = [
                     also use it to check a word they are about to guess has not already
                     been an answer — the game works from a fixed list, and used answers
                     are not expected to come back. Open any day for its clue ladder and
-                    a short analysis of the word.
+                    a short analysis of the word, or see the whole month on the
+                    <a href={monthUrl}>{monthLabel} Wordle answers</a> page.
                 </p>
             </section>
             <hr class="rule" />

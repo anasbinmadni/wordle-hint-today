@@ -66,7 +66,7 @@ const webPageSchema = today
 ---
 
 <Layout
-    title={today ? `Wordle Clue Today — Clues Only, No Answer | #${num}, ${shortDate(apiDate)}` : "Wordle Clue Today — Clues Only, No Answer on This Page"}
+    title={today ? `Wordle Clue Today — ${shortDate(apiDate)} | No Answer` : "Wordle Clue Today — Clues Only, No Answer on This Page"}
     description={today
         ? `Wordle clue today, puzzle #${num} (${shortDate(apiDate)}): five clues only, from meaning to three-tile reveal. No answer on this page.`
         : "Wordle clue today: five clues only, from a meaning clue to a three-tile reveal. No answer anywhere on this page."}

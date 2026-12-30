@@ -73,6 +73,20 @@ export function latestFinishedDate(now: Date = new Date()): string {
     return shiftApiDate(liveWindow(now).minDate, -1);
 }
 
+/**
+ * The `count` puzzle dates immediately before an anchor date, newest first
+ * (anchor-1, anchor-2, ...). This is the "latest N" rollover window for
+ * recent-puzzle lists: it always includes yesterday's puzzle relative to
+ * the anchor, even while that puzzle is still "today" somewhere
+ * (UTC-12) and its answer may not be printed yet. Callers must mask /
+ * hints-link any row that isLiveOrFuture() and only print answers for
+ * finished rows. Dates are pure calendar arithmetic, so the window is
+ * always exactly `count` long even if a data lookup fails.
+ */
+export function previousPuzzleDates(anchorDate: string, count: number): string[] {
+    return Array.from({ length: count }, (_, i) => shiftApiDate(anchorDate, -(i + 1)));
+}
+
 /*
  * Indexation window: the single source of truth for which archive pages are
  * indexable and listed in the sitemap (used by sitemap.xml.ts,

@@ -118,7 +118,7 @@ const faqItems = today
           },
           {
               q: "Where can I find previous Wordle answers?",
-              a: "The 14 most recent finished puzzles are listed under Recent puzzles further down this page, each one tap from its answer on its own dated page; the last 30 days are on the recent answers page, and every earlier answer is in the past answers archive, organized by month back to the first puzzle on June 19, 2021. A puzzle is only listed once it is no longer live anywhere.",
+              a: "The 14 puzzles before today's are listed under Recent puzzles further down this page, newest first — yesterday's puzzle is always the first row. Finished puzzles are one tap from their answer on their own dated page; a puzzle still live in some time zones is labelled Live with its answer hidden until it has finished everywhere. The last 30 days are on the recent answers page, and every earlier answer is in the past answers archive, organized by month back to the first puzzle on June 19, 2021.",
           },
           {
               q: `Is today's Wordle (#${num}) hard?`,
@@ -185,6 +185,7 @@ const faqItems = today
                 <p class="ladder-links">
                     Prefer <a href={`/today-wordle-clue${dateQuery}`}>clues only, no answer anywhere on the page</a>?
                     Out of guesses: <a href={`/today-wordle-answer${dateQuery}`}>the Wordle #{num} answer, stated plainly</a>.
+                    Finished already? <a href="#poll-section">Vote first in the poll below</a> to see how you compare.
                 </p>
                 <!-- Return-visit hook: filled in the browser from the reader's own clock. Height reserved: no layout shift. -->
                 <p class="next-puzzle" data-next-puzzle data-date={apiDate}></p>
@@ -196,7 +197,7 @@ const faqItems = today
 
         {today ? (
             <>
-                <RecentPuzzles />
+                <RecentPuzzles anchorDate={apiDate} />
 
                 <hr class="rule" />
 

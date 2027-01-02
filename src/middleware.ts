@@ -5,8 +5,9 @@ import { defineMiddleware } from "astro:middleware";
 // public/_headers — change both together. CSP is scoped to what the site
 // actually uses: self (fonts are self-hosted) + small inline scripts (ladder, solver,
 // countdown). 'unsafe-inline' stays for those scripts: no user input is ever
-// rendered unescaped and there is no third-party script, so the residual
-// risk is low; nonces/hashes are a follow-up (handover).
+// rendered unescaped and the only third-party script is the Google tag
+// (GA4: googletagmanager.com loads it, google-analytics.com receives hits),
+// so the residual risk is low; nonces/hashes are a follow-up (handover).
 export const onRequest = defineMiddleware(async (context, next) => {
   const response = await next();
   const h = response.headers;
@@ -35,11 +36,11 @@ export const onRequest = defineMiddleware(async (context, next) => {
     "Content-Security-Policy",
     [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline'",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self'",
-      "img-src 'self' data:",
-      "connect-src 'self'",
+      "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com",
+      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
       "manifest-src 'self'",
       "object-src 'none'",
       "frame-ancestors 'self'",

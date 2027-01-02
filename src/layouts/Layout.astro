@@ -82,6 +82,18 @@ const websiteSchema = {
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+        <!-- Google tag (GA4). async: never blocks parsing or rendering. Every
+             page (Article.astro wraps this layout too) gets it. CSP allows
+             googletagmanager.com / google-analytics.com in src/middleware.ts
+             and public/_headers; the privacy policy describes it. -->
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-JWLJ4NQYWQ"></script>
+        <script is:inline>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag("js", new Date());
+            gtag("config", "G-JWLJ4NQYWQ");
+        </script>
+
         <!-- Typography, declared first so the font requests start before any
              stylesheet: self-hosted Inter (UI/body, variable 100-900, 48 KB)
              and a static Fraunces SemiBold 600 (display: H1/H2, 18 KB). Both
